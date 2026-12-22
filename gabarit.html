@@ -462,7 +462,7 @@ function goToFederal(evt){
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
            updateMinistresSortLabel (commun/dq.js). -->
       <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2><span class="tri-vote" id="triVoteMinistres"></span></div>
-      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (assembly.pe.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
+      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
     <!--PRERENDU:ministresGrid-->
@@ -476,7 +476,7 @@ function goToFederal(evt){
     </div>
     <div class="grid" id="deputesList"></div>
     <!--PRERENDU:deputesList-->
-    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent directement de la liste officielle des député·e·s en fonction à l’Assemblée législative de l’Île-du-Prince-Édouard. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
+    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent des sources publiques de l’Île, lues à chaque mise à jour — pas d'un fil en direct de l’Assemblée, dont la liste est derrière un pare-robot. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
   </section>
 
   <!-- PROJETS DE LOI -->
@@ -900,7 +900,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
-        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : cinq secondes entre deux lectures sur assembly.pe.ca, même si le site ne demande rien. On ne contourne jamais un CAPTCHA ni une protection contre les robots. Quand l'accès est bloqué, on écrit à l'organisme pour demander la permission.</p>
+        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : cinq secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots. Quand l'accès est bloqué, on écrit à l'organisme pour demander la permission.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>

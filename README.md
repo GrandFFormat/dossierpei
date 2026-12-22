@@ -37,19 +37,40 @@ les quatre jetons d'accent, comme la charte le demande.
   choisi pour l'Île, donc c'est un aplat d'accent, sans emblème. La bascule, elle, ne montre aucun
   drapeau côté anglais : la charte interdit les drapeaux officiels des gouvernements.
 
+## Fait le 22 décembre 2026
+
+- **Nom et domaine** : `dossierpei.ca`, marque **DossierPEI**. 488 occurrences remplacées dans
+  49 fichiers, il n'en reste aucune.
+- **Icône** : monogramme « PEI » (choix de Martin), crème sur l'accent de l'Île, 5,16:1.
+  `commun/pe.svg`, `pe-48/180/512.png`, `favicon.ico`, `dossierpei-partage.png`.
+- **Données de la Nouvelle-Écosse retirées du gabarit** (il passe de 8 777 à ~1 230 lignes) et
+  remplacées par des fichiers `data/` vides à la bonne forme. Rien d'emprunté, rien d'inventé.
+- **Trois blocs retirés plutôt que renommés**, parce que les renommer aurait attribué à l'Île les
+  faits d'une autre province : les six fiches de titulaires de charge, le tableau des
+  19 municipalités néo-écossaises avec leurs prix, et la section du registre des lobbyistes.
+- **Supabase** : préfixe `pe_` (72 tables), `CODE_SITE = 'pe'`, stockage local `dossierpei:`.
+- **IndexNow** : clé propre au site, engendrée ici, avec son fichier `.txt` à la racine.
+  L'ancienne était celle de la Nouvelle-Écosse et son fichier manquait.
+- **Parti vert** ajouté ; aucun rôle de gouvernement n'est accolé, faute de source lisible.
+- La construction complète passe : 12 pages françaises, 10 anglaises, sitemap, llms.txt.
+
 ## Ce qui reste
 
-1. **Le nom et le domaine** : 150 occurrences de `dossierpei.ca` et 457 mentions de
-   « Nouvelle-Écosse » / « Nova Scotia », dans 50 fichiers.
-2. **Les trois icônes** `commun/pe.svg`, `pe-48.png`, `pe-512.png` sont appelées partout et
-   n'existent pas. Elles se fabriquent avec `scripts/fabriquer-images.mjs` (Playwright), qui
-   dessine un monogramme — « DQ », « NL », « NS ». Il faut les lettres de l'Île et le nom de
-   domaine avant de le lancer. Jamais d'armoiries ni de drapeau officiel.
-3. **`commun/mesure.js` est appelé par `commun/dq.js` et n'existe pas** — déjà le cas en
-   Nouvelle-Écosse : le défaut vient de la famille, pas de la copie.
-4. **Les scrapers** : `scrapers/pe-commun.js` garde le garde-fou robots.txt et l'User-Agent
-   honnête. Les adapter aux Order Papers, pas les réécrire. Les `build-*-data.js` produisent
-   déjà le format du réseau.
+1. **Les scrapers.** `scripts/refresh.js` **refuse de tourner** (`SCRAPERS_PRETS = false`) : ceux
+   qui sont là viennent de la Nouvelle-Écosse et lisent des pages qui n'existent pas à l'Île.
+   À réécrire autour des Order Papers (voir plus bas). Lever le garde-fou ensuite.
+2. **Les municipalités** : la liste de l'Île, leurs populations au recensement de 2021, puis le
+   robots.txt et les conditions de chaque site municipal, un par un. La page
+   `/represente-ta-ville` dit pour l'instant qu'on prend les demandes, sans prix par ville.
+3. **Les titulaires de charge** : présidence, lieutenant-gouverneur, vérification générale,
+   ombudsman, élections, conflits d'intérêts. Chacun lu sur une source officielle de l'Île,
+   avec sa date et son lien. Le site de l'Assemblée est derrière un pare-robot : c'est le nœud.
+4. **Le registre des lobbyistes** : on ne sait pas encore ce que l'Île a. Phase 2 du réseau.
+5. **Supabase** : créer les tables `pe_` dans le projet de DossierQuébec, avec les GRANT, et
+   ajouter l'adresse aux Redirect URLs.
+6. **La lettre au Greffier**, à la fin, comme d'habitude.
+7. **La contradiction du guide sur `/archives`** : l'exception du 7 nov. la retire d'une nouvelle
+   province, l'étape 9 l'exige avant la première élection (au plus tard le 4 oct. 2027).
 
 ## Les sources, et ce qu'on s'interdit
 

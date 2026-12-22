@@ -39,7 +39,40 @@ const doPetitions = false;
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
 // leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// assembly.pe.ca impose 10 secondes entre deux lectures (robots.txt, Crawl-delay) : pe-commun.js les respecte.
+// Î.-P.-É. (22 déc. 2026) : le robots.txt d'assembly.pe.ca ne demande AUCUN délai — les 10 secondes
+// étaient celles de la Nouvelle-Écosse. On garde un rythme lent par politesse, pas par obligation.
+// ======================================================================================
+// LES SCRAPERS NE SONT PAS ENCORE CEUX DE L'ÎLE (22 déc. 2026). GARDE-FOU VOLONTAIRE.
+//
+// Tout ce qui suit a été copié de DossierNovaScotia : ce sont des analyseurs écrits pour les pages
+// HTML de nslegislature.ca. Le renommage a changé l'hôte pour assembly.pe.ca, mais PAS les chemins
+// ni la façon de lire. Les lancer tels quels, ce serait cogner sur un site protégé par un pare-robot
+// (Radware) avec des chemins qui n'existent pas chez lui, et écrire n'importe quoi dans data/.
+//
+// L'Île se lit autrement : le Feuillet des travaux (Order Paper) en PDF, un fichier par jour de
+// séance, à l'adresse
+//   https://www.assembly.pe.ca/sites/www.assembly.pe.ca/files/{Tuesday,Wednesday,Thursday,Friday}-Order-Paper.pdf
+// (la Chambre siège du mardi au vendredi ; Monday rend 404). Le fichier est ÉCRASÉ à chaque séance :
+// il faut se fier à la DATE ÉCRITE DANS LE PDF, pas au nom du fichier, et garder nos copies
+// (data/order-papers/). Un projet sanctionné SORT du Feuillet : la liste n'est jamais complète à elle
+// seule. « Ordered for » donne l'étape À VENIR, sans date : toute date déduite doit être marquée
+// comme déduite.
+//
+// Pour lever le garde-fou : réécrire les scrapers, puis mettre SCRAPERS_PRETS à true.
+// ======================================================================================
+const SCRAPERS_PRETS = false;
+if (!SCRAPERS_PRETS) {
+  console.error([
+    '',
+    'ARRÊT : les scrapers de DossierPEI ne sont pas écrits.',
+    'Ceux qui sont ici viennent de la Nouvelle-Écosse et lisent des pages qui n’existent pas à l’Île.',
+    'Les lancer donnerait des données fausses, ou rien du tout.',
+    'Voir le commentaire juste au-dessus dans scripts/refresh.js.',
+    '',
+  ].join('\n'));
+  process.exit(1);
+}
+
 const SCRAPERS = [
   ['Scrape : député·e·s et Conseil exécutif (assembly.pe.ca)', ['scrapers/deputes.js']],
   ['Scrape : projets de loi (assembly.pe.ca)', ['scrapers/bills.js']],

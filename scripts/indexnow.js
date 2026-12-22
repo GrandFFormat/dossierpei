@@ -14,9 +14,9 @@
 import { readFileSync } from 'node:fs';
 
 const HOTE = 'dossierpei.ca';
-const CLE = '9954fd95ffdd8de03dd55a7fc4ca9dd8';   // Île-du-Prince-Édouard : clé propre au site (21 déc. 2026), fichier 9954fd95ffdd8de03dd55a7fc4ca9dd8.txt à la racine.
-// Elle etait restée celle de l'Alberta (7f57f0…), copiée avec le cadre, et son fichier manquait : IndexNow
-// aurait refusé chaque annonce.
+const CLE = 'eecb4bfeb972f64b9639c9aa2df4586b';   // Île-du-Prince-Édouard : clé PROPRE au site, engendrée le 22 déc. 2026. Fichier eecb4bfeb972f64b9639c9aa2df4586b.txt à la racine.
+// Elle était restée celle de la Nouvelle-Écosse, copiée avec le cadre, et son fichier manquait :
+// IndexNow aurait refusé chaque annonce, ou pire, on aurait parlé au nom d'un autre site.
 
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 if (!/<loc>/.test(sitemap)) throw new Error('sitemap.xml ne contient aucune adresse');

@@ -9,7 +9,9 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Halifax"/* 00ce.-P.-00c9. : c'est bien le bon fuseau. L'00cele est 00e0 l'heure de l'Atlantique et IANA n'a pas de zone America/Charlottetown : America/Halifax est la zone de l'00cele. Ne pas 00ab corriger 00bb. */,"source":{"fr":"l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca)","en":"the Legislative Assembly of Prince Edward Island (assembly.pe.ca)"}};
+// FUSEAU (Î.-P.-É., 22 déc. 2026) : America/Halifax est BIEN le bon fuseau. L'Île est à l'heure de
+// l'Atlantique et IANA n'a pas de zone America/Charlottetown. Ne pas « corriger ».
+const CONFIG = {"fuseau":"America/Halifax","source":{"fr":"l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca)","en":"the Legislative Assembly of Prince Edward Island (assembly.pe.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };

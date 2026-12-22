@@ -193,7 +193,7 @@ const translations = {
     'ph.searchVotes':"Mot-clé : sujet, numéro de projet de loi…",
     'btn.follow':"+ Suivre",'btn.following':"✓ Suivi",
     'btn.viewSummary':"+ Voir le résumé",'btn.hideSummary':"− Masquer le résumé",
-    'btn.viewFull':"Voir la fiche officielle sur assembly.pe.ca →",
+    'btn.viewFull':"Ouvrir le texte officiel (PDF) →",
     'footer.left':"Site non officiel — données publiques de l’Assemblée législative de l’Île-du-Prince-Édouard ·",
     'footer.right':"Une réalisation de",
     'footer.source':"Code source",
@@ -201,7 +201,7 @@ const translations = {
   en: {
     'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Prince Edward Island's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Prince Edward Island law given Royal Assent in 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
-    'signales.avis':"<b>No online petitions in Prince Edward Island.</b> The Assembly only accepts paper petitions, tabled by an MLA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
+    'signales.avis':"<b>No online petition on this site.</b> To petition the Legislative Assembly, go through your MLA: what the Assembly accepts has not been read at the source yet. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
     'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
     'nav.votes':"Votes",'nav.quoideneuf':"What's new",'nav.compte':"Account & about",'nav.trouve':"Find your MLA",
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.petitions':"Petitions",'nav.apropos':"Where this data comes from",
@@ -211,7 +211,7 @@ const translations = {
     'h.ministres':"Ministers and MLAs",
     'h.ministres2':"The ministers",
     'min.merged.sub':"The Cabinet, then all 125 MNAs from every party — one search box for both",
-    'min.sub2b':" members of the Executive Council in office (assembly.pe.ca)",
+    'min.sub2b':" members of the Executive Council in office",
     'min.legende43':"Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.",
     'min.restTitle':"The rest of the Assembly",
     'min.restNote':"Every party",
@@ -241,7 +241,7 @@ const translations = {
     'hero.cta2':"The members",
     'projhero.l1':"Bills,",
     'projhero.l2':"translated plainly.",
-    'projhero.sub':"Every bill with its real stage and the date of each reading. The full text is always one click away on assembly.pe.ca.",
+    'projhero.sub':"Every bill with its number, its promoter and the next stage written on the Assembly’s Order Paper. <b>The full text is not one click away: the Assembly publishes it as a PDF at addresses with no index.</b>",
     'votehero.l1':"Who voted",
     'votehero.l2':"for or against.",
     'votehero.sub':"The recorded divisions as read in the Hansard, as is. We don't interpret — we show. The Hansard names only those who rise: anyone in neither column may be on official business, ill, held up elsewhere, or may have chosen not to rise. Nothing tells them apart.",
@@ -280,7 +280,7 @@ const translations = {
     'ph.searchVotes':"Keyword: subject, bill number…",
     'btn.follow':"+ Follow",'btn.following':"✓ Following",
     'btn.viewSummary':"+ View summary",'btn.hideSummary':"− Hide summary",
-    'btn.viewFull':"See the official page on assembly.pe.ca →",
+    'btn.viewFull':"Open the official text (PDF) →",
     'footer.left':"Unofficial site — public data from Prince Edward Island's Legislative Assembly ·",
     'footer.right':"A project by",
     'footer.source':"Source code",
@@ -298,7 +298,7 @@ const translations = {
     'votes.info.text':"— names are read in the Hansard, the word-for-word record of the debates, during a recorded division, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. We check the names against the Clerk's count. When they differ, the totals shown are the Clerk's and the card says so. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.",
     // Find your MNA
     'trouve.sub':"125 ridings — full list, real National Assembly data",
-    'trouve.info':"These entries come directly from the official list of sitting MLAs at Prince Edward Island's Legislative Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
+    'trouve.info':"These entries come from the Island’s public sources, read at each update — not from a live feed of the Assembly, whose own list is behind a bot wall. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
     // What's new / calendar
     'cal.status':"● Legislative Assembly of Prince Edward Island",
     'cal.title':"Sitting calendar",
@@ -324,7 +324,7 @@ const translations = {
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
     'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Prince Edward Island, the Hansard prints each recorded vote as a two-column table, “Yeas” and “Nays”, then the Clerk announces the count out loud. That is where this site reads the votes. Many bills pass by voice vote, with no recorded vote.",
     'lex.8.t':"Journals", 'lex.8.d':"The official record of the House's daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site does not use them: recorded votes are read in the Hansard.",
-    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. In Prince Edward Island, each sitting has its own page, with the video and the PDF.",
+    'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. In Prince Edward Island the Hansard comes out as a PDF, one file per sitting. There is no public index of those files: you cannot browse them, only open the one whose address you already know.",
     'lex.10.t':"House leader", 'lex.10.d':"The MLA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
@@ -338,7 +338,7 @@ const translations = {
     'pers.attente':"The Island’s office holders — Speaker, Lieutenant Governor, Auditor General, Ombudsman, elections, conflict of interest — are not listed here yet. We will only add them once each one is read on an official Island source, with the date of appointment and a link to that source.",
     'h.lobby':"The lobbyist registry",
     // Petitions
-    'pet.sub':"In Prince Edward Island, on paper only",
+    'pet.sub':"Through your MLA",
     'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
@@ -440,7 +440,7 @@ const translations = {
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
-    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: five seconds between two reads on assembly.pe.ca, even though the site asks for nothing. We never work around a CAPTCHA or an anti-bot protection. When access is blocked, we write to the organization to ask for permission.",
+    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: five seconds between two reads on assembly.pe.ca, which its robots.txt does not ask for. We never work around a CAPTCHA or an anti-bot protection. When access is blocked, we write to the organization to ask for permission.",
     'regles.8.h':"The official text always prevails",
     'regles.8.p':"Plain-language summaries are made from the official text and the full text is always one click away. If anything differs, the original document is the one that counts. The site is independent and has no official status.",
     'regles.9.h':"We explain what is missing",
@@ -3176,7 +3176,10 @@ async function adminReset(billId){
 
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
-const deputesDirectoryUrl = 'https://www.assembly.pe.ca/members/profiles-table';   // N.-B. : les courriels sont masqués sur assembly.pe.ca, la fiche reste le chemin
+// Î.-P.-É. (22 déc. 2026) : le chemin /members/profiles-table était celui de la Nouvelle-Écosse, recollé
+// sur l'hôte de l'Île par le renommage. On n'a jamais pu l'ouvrir : le site est derrière un pare-robot.
+// On pointe donc la racine, la seule adresse vérifiée (robots.txt lu, 200). À préciser plus tard.
+const deputesDirectoryUrl = 'https://www.assembly.pe.ca/';   // N.-B. : les courriels sont masqués sur assembly.pe.ca, la fiche reste le chemin
 
 
 
@@ -3514,7 +3517,7 @@ function renderPetitions(targetId){
     // signées à la main et déposées par un·e député·e ; ses procès-verbaux n'en donnent que le numéro et l'objet.
     const emptyMsg = isEn
       ? "There is no online petition on this site. To petition the Legislative Assembly, go through your MLA: what the Assembly accepts has not been read at the source yet. No button, here or elsewhere, has official value: the way in is through your MLA."
-      : "Il n'y a pas de pétition en ligne sur ce site. Pour pétitionner l’Assemblée législative, passez par votre député·e : ce que l’Assemblée accepte n'a pas encore été lu à la source. Déposées par un·e député·e. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
+      : "Il n'y a pas de pétition en ligne sur ce site. Pour pétitionner l’Assemblée législative, passez par votre député·e : ce que l’Assemblée accepte n'a pas encore été lu à la source. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
     const emptyLinkText = isEn ? "Find your MLA →" : "Trouver votre député·e →";
     const emptyUrl = isEn ? "/ministres?lang=en" : "/ministres";
     el.innerHTML = `<div class="no-results">${emptyMsg}</div>

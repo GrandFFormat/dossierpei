@@ -1,6 +1,6 @@
 {
-  "_pourquoi": "Vidé le 17 déc. 2026. Ce fichier contenait encore 441 ko de données de DossierQuébec : des projets de loi de l'Assemblée nationale et leurs mandats de consultation, lus sur assnat.qc.ca. Rien à voir avec Île-du-Prince-Édouard, et son robot (scrapers/consultations.js) n'existe pas ici. La Legislative Assembly publie ses travaux sur assembly.pe.ca, que notre robot lit déjà pour les projets de loi et le Hansard. Personne n'a encore vérifié si elle publie des consultations avec dépôt de mémoires, ni sous quelle forme. Les lecteurs de ce fichier (api/_consultations.js et les alertes du matin) traitent un objet vide sans broncher.",
-  "source": null,
-  "misAJour": null,
-  "projets": {}
+ "_pourquoi": "Vidé le 17 déc. 2026, puis remis à jour pour l'Île le 22 déc. 2026. Ce fichier contenait des projets de loi de l'Assemblée nationale du Québec et leurs mandats de consultation, lus sur assnat.qc.ca. Rien à voir avec l'Île-du-Prince-Édouard, et son robot (scrapers/consultations.js) n'existe pas ici. Personne n'a encore vérifié si la Legislative Assembly publie des consultations avec dépôt de mémoires, ni sous quelle forme ; son site est de toute façon derrière un pare-robot. Les lecteurs de ce fichier (api/_consultations.js et les alertes du matin) traitent un objet vide sans broncher.",
+ "source": null,
+ "misAJour": null,
+ "projets": {}
 }
