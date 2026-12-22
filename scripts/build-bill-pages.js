@@ -40,8 +40,11 @@ const copier = (de, vers) => {
 // La législature en direct, recopiée dans data/archives/<législature>/ : ce que le site affiche
 // (data/site/bills.json), les résumés, et les données brutes dont ces pages ont besoin.
 function archiverLegislature(bills) {
+  // Î.-P.-É. (22 déc. 2026) : sur une liste vide, Math.max() rend -Infinity, qui passe le test
+  // « !leg » et créait un dossier data/archives/-Infinity/. On sort d'abord si la liste est vide.
+  if (!bills.length) return null;
   const leg = Math.max(...bills.map((b) => Number(b.legislature) || 0));
-  if (!leg) return null;
+  if (!Number.isFinite(leg) || leg <= 0) return null;
   const dossier = `${ARCHIVES}/${leg}`;
   mkdirSync(dossier, { recursive: true });
   copier('data/bills.json', `${dossier}/bills-brut.json`);
