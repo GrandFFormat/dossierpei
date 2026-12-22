@@ -187,7 +187,7 @@ function main() {
     // gens comprennent »). Le mode exact (unanimité ou majorité) est sur la fiche de l'Assemblée.
     // Un projet non sanctionné sans vote nominal n'a pas de case : il n'y a rien à expliquer.
     // ⚠ Î.-P.-É. : tant qu'AUCUN vote n'a été récolté, « pas de vote nominal » veut dire « pas
-    // encore cherché », pas « il n'en existe pas ». Les appels nominaux de Î.-P.-É. ne sont que
+    // encore cherché », pas « il n'en existe pas ». Les appels nominaux de l’Î.-P.-É. ne sont que
     // dans le Hansard, en prose, et le scraper reste à écrire : la recherche du 19 sept. 2026 en a
     // relevé sur les PL 5 et 9 de CETTE session. On n'affirme donc rien avant de les avoir lus.
     if (!votesNominaux.length) return b.status !== 'sanctionne' ? '' : `<details class="bill-votes"><summary>${titre}</summary><p class="bill-votes-note">${en

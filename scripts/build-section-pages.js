@@ -194,14 +194,14 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L’Assemblée législative de Î.-P.-É. en clair — DossierPEI",
+    title: "L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI",
     desc: "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de Î.-P.-É. — DossierPEI',
+    title: 'Le Conseil exécutif de l’Î.-P.-É. — DossierPEI',
     desc: "Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
@@ -236,7 +236,7 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois de Î.-P.-É., mois par mois — DossierPEI",
+    title: "Nouvelles lois de l’Î.-P.-É., mois par mois — DossierPEI",
     desc: "Chaque loi de l’Île-du-Prince-Édouard sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
@@ -244,7 +244,7 @@ const PAGES = [
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
     title: "Lexique de l’Assemblée législative — DossierPEI",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de Î.-P.-É. expliqué simplement, sources à l'appui.",
+    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Î.-P.-É. expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {

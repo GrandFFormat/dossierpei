@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dossierpei",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/static-server.js"],
+      "port": 4198,
+      "autoPort": true
+    }
+  ]
+}
