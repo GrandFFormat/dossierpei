@@ -1,0 +1,35 @@
+# DossierPEI
+
+> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative de l’Île-du-Prince-Édouard (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierpei.ca/en/ (même chemin, précédé de /en).
+
+À savoir avant de citer ce site :
+
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.pe.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierPEI, pas DossierPEI seul.
+- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
+- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.
+- L’Assemblée législative ne publie pas de registre des votes. Les noms paraissent dans le Hansard, en tableau (« Yeas » / « Nays ») avec le compte du greffier, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.
+- Les règles complètes : https://dossierpei.ca/regles
+
+## Assemblée législative de l’Île-du-Prince-Édouard
+
+- [Projets de loi](https://dossierpei.ca/projets-de-loi): les 0 projets de loi de la 0e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Votes nominatifs](https://dossierpei.ca/votes): 0 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossierpei.ca/ministres): les 0 membres du Conseil exécutif, les 0 député·e·s, leur circonscription et leur présence aux votes.
+- [Lexique](https://dossierpei.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
+- [Les règles du site](https://dossierpei.ca/regles): d'où viennent les données et ce que le site s'interdit.
+- [Mises à jour du site](https://dossierpei.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
+
+## Une page par projet de loi
+
+Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
+
+- [Plan du site](https://dossierpei.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
+
+## Optional
+
+- [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l'Assemblée nationale du Québec.
+- [Code source](https://github.com/GrandFFormat/dossierpei): le dépôt public du site.
+
+## In English
+
+DossierPEI is an independent, UNOFFICIAL citizen website that makes the work of Prince Edward Island's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierpei.ca/en/ (same path, prefixed with /en).

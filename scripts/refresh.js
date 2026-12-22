@@ -39,31 +39,26 @@ const doPetitions = false;
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
 // leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// nslegislature.ca impose 10 secondes entre deux lectures (robots.txt, Crawl-delay) : ns-commun.js les respecte.
+// assembly.pe.ca impose 10 secondes entre deux lectures (robots.txt, Crawl-delay) : pe-commun.js les respecte.
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (nslegislature.ca)', ['scrapers/deputes.js']],
-  ['Scrape : projets de loi (nslegislature.ca)', ['scrapers/bills.js']],
+  ['Scrape : député·e·s et Conseil exécutif (assembly.pe.ca)', ['scrapers/deputes.js']],
+  ['Scrape : projets de loi (assembly.pe.ca)', ['scrapers/bills.js']],
   // Le parrain vient de la FICHE de chaque projet (bills.js). textes.js lit le texte officiel pour la
   // note explicative et la longueur, et joint les parrains qui manqueraient encore. Doux : si la
   // forme du texte change, le reste du rafraîchissement continue.
   ['Textes officiels : parrain, titre long, note explicative', ['scrapers/textes.js'], { soft: true }],
-  // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
-  // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
-  // bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/ns-resumes.js'], { soft: true }],
-  // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
-  // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
-  // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
-  // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
-  // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
-  // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
-  ['« En bref » des projets qui n’en ont pas', ['scrapers/ns-enbref.js'], { soft: true }],
-  ['Scrape : votes nominatifs (Hansard, nslegislature.ca)', ['scrapers/votes.js']],
+  // PAS DE RÉSUMÉS IA NI DE « En bref » (Î.-P.-É., 22 déc. 2026). Décision de Martin : on part sans.
+  // La raison tient à la source : les textes des projets sont servis ouvertement sur
+  // docs.assembly.pe.ca, mais leurs adresses sont des UUID sans index, donc on ne peut pas les
+  // récolter de façon fiable. Sans texte, pas de résumé ; et sans résumé, pas de « En bref »,
+  // qui n'en est que le récap. Les deux étapes de l’Île-du-Prince-Édouard ont été retirées, avec leurs
+  // scrapers (ns-resumes.js, ns-enbref.js). À remettre si l'Assemblée nous ouvre un index.
+  ['Scrape : votes nominatifs (Hansard, assembly.pe.ca)', ['scrapers/votes.js']],
   // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
   // les inscriptions sur ses pages de projets de loi. Le scraper était arrivé tel quel avec le reste du
   // cadre albertain et pointait encore sur albertalobbyistregistry.ca : un passage du robot aurait
   // publié des déclarations ALBERTAINES sous dossierpei.ca. Le fichier est supprimé.
-  // Le registre de la Nouvelle-Écosse existe, mais sa recherche n'offre aucun champ de projet de
+  // Le registre de l’Île-du-Prince-Édouard existe, mais sa recherche n'offre aucun champ de projet de
   // loi : la méthode albertaine ne s'y transpose pas. Le lexique dit déjà qu'aucune inscription n'est
   // affichée sur les pages de projets de loi, et c'est l'état voulu. remplirLobby (commun/dq.js) reste
   // en place et ne montre rien tant que data/site/lobby-projets.json est absent.
@@ -113,7 +108,7 @@ function sanityCheck() {
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Nouvelle-Écosse : 56 sièges (quelques-uns peuvent être vacants), pas de régions. 48, soit
+    // Île-du-Prince-Édouard : 56 sièges (quelques-uns peuvent être vacants), pas de régions. 48, soit
     // 8 sièges vacants tolérés. Le Conseil exécutif compte une vingtaine de personnes.
     ['député·e·s', deputes.length, 48],
     ['député·e·s avec parti', deputes.filter((d) => d.party).length, 48],

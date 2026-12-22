@@ -154,7 +154,7 @@ function entete(mois) {
     <td style="${POLICE};font-size:21px;font-weight:800;color:${ENCRE};padding:0 10px 0 0">Pour les abonné·e·s</td>
     <td style="${POLICE};font-size:12px;font-weight:700;color:${ENCRE};background:${OR};border-radius:999px;padding:3px 10px;white-space:nowrap">Abonné·e</td>
   </tr></table></td></tr>
-  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l’Assemblée législative, en chiffres et en liens. Source : Assemblée législative de la Nouvelle-Écosse.</span>`)}`;
+  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l’Assemblée législative, en chiffres et en liens. Source : Assemblée législative de l’Île-du-Prince-Édouard.</span>`)}`;
 }
 // Un tableau autonome (pas une rangée) : il se glisse aussi bien dans une cellule que dans un div.
 const enveloppe = (contenu) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:660px;margin:8px 0 18px;text-align:left">${contenu}</table>`;

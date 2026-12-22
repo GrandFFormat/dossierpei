@@ -1,10 +1,10 @@
-// Ce que les scrapers de la Nouvelle-Écosse partagent (cadre repris de Terre-Neuve-et-Labrador, 21 déc. 2026).
+// Ce que les scrapers de l’Île-du-Prince-Édouard partagent (cadre repris de Terre-Neuve-et-Labrador, 21 déc. 2026).
 //
 // Règle n° 1 : jamais de donnée inventée, jamais de protection contournée. Le robot se présente
 // pour ce qu'il est (USER_AGENT). Un 403, un 404 ou un défi anti-robot est une réponse : lire()
 // lève une erreur, le scraper s'arrête sans écrire et les données de la veille restent.
 //
-// nslegislature.ca : robots.txt relu le 21 déc. 2026 — Crawl-delay: 10, et il n'interdit que les
+// assembly.pe.ca : robots.txt relu le 21 déc. 2026 — Crawl-delay: 10, et il n'interdit que les
 // dossiers techniques de Drupal (/includes/, /misc/, /modules/, /search/, /user/…). Les dix
 // secondes sont tenues en file, pour tous les scrapers à la fois.
 //
@@ -15,7 +15,7 @@
 // d'erreur). Une seule reprise après le délai, puis l'erreur. Les pages qui échouent sont listées
 // dans la sortie de chaque scraper, jamais remplacées par une supposition.
 //
-// ⚠ USAGE : les conditions de nslegislature.ca permettent la reproduction pour un usage NON
+// ⚠ USAGE : les conditions de assembly.pe.ca permettent la reproduction pour un usage NON
 // COMMERCIAL seulement ; le reste demande l'accord écrit de la présidence. Les textes de loi sont
 // un droit exclusif de la Province : on résume et on lie, on ne republie pas le texte.
 //
@@ -29,14 +29,14 @@ import { load } from 'cheerio';
 
 export const USER_AGENT =
   'dossier-novascotia-scraper/0.1 (projet citoyen independant; +https://dossierpei.ca)';
-export const HOTE = 'https://nslegislature.ca';
+export const HOTE = 'https://assembly.pe.ca';
 export const LEGISLATURE = 65;   // ⚠ lu aussi dans la page des projets : voir bills.js, qui vérifie
 const DELAI_MS = 10_000;         // le Crawl-delay du robots.txt, jamais moins
 
 // Les seuls domaines que les scrapers de ce site ont le droit de lire.
 const HOTES_PERMIS = {
-  'nslegislature.ca': true,
-  'www.nslegislature.ca': true,
+  'assembly.pe.ca': true,
+  'www.assembly.pe.ca': true,
 };
 
 function hotePermis(url) {
@@ -79,8 +79,8 @@ function interdit(regles, chemin) {
 }
 
 /**
- * Lit une adresse de nslegislature.ca, en file, au rythme du robots.txt.
- * @param {string} chemin  chemin absolu sur nslegislature.ca, ou adresse complète
+ * Lit une adresse de assembly.pe.ca, en file, au rythme du robots.txt.
+ * @param {string} chemin  chemin absolu sur assembly.pe.ca, ou adresse complète
  * @param {{ binaire?: boolean }} options
  */
 export function lire(chemin, options = {}) {
@@ -146,7 +146,7 @@ export const absolue = (href, base = HOTE) => {
 
 const MOIS_EN = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 /**
- * Les dates de nslegislature.ca s'écrivent en toutes lettres, « September 17, 2026 », ou en
+ * Les dates de assembly.pe.ca s'écrivent en toutes lettres, « September 17, 2026 », ou en
  * abrégé dans la liste du Hansard, « 2026-Sep-18 ». Tout ce qui n'est pas une date vaut null.
  */
 export function dateNS(s) {
@@ -172,7 +172,7 @@ export function plierNom(nom) {
     .replace(/[-–—'’.\\]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Les titres que nslegislature.ca intercale dans un nom (« Adams, Hon. Barbara », « Hon. Iain Rankin »). */
+/** Les titres que assembly.pe.ca intercale dans un nom (« Adams, Hon. Barbara », « Hon. Iain Rankin »). */
 const TITRES = /^(The|Hon\.?|Honourable|The Honourable|K\.C\.|Q\.C\.|C\.M\.|O\.C\.|M\.D\.|Ph\.D\.|LL\.D\.|Dr\.?|Mr\.?|Mrs\.?|Ms\.?|Premier)$/i;
 
 /** Retire les titres de courtoisie d'un nom déjà dans l'ordre courant : « Hon. Brian Comer » → « Brian Comer ». */
@@ -200,17 +200,22 @@ export function cleNom(nom) {
 }
 
 /**
- * Les partis siégeant à la House of Assembly, tels que /members/profiles-table les écrit, relevés le
+ * Les partis siégeant à la Legislative Assembly, tels que /members/profiles-table les écrit, relevés le
  * 21 déc. 2026 : PC 43, NDP 9, Liberal 3, Independent 1 = 56. Le nom français est une TRADUCTION —
- * la N.-É. ne publie aucun nom de parti en français. Un parti absent de cette table arrête
+ * la Î.-P.-É. ne publie aucun nom de parti en français. Un parti absent de cette table arrête
  * deputes.js : on n'étiquette personne au hasard.
  */
 export const PARTIS = {
   'PC':          { code: 'PC',  en: 'Progressive Conservative', fr: 'Parti progressiste-conservateur' },
   'Liberal':     { code: 'LIB', en: 'Liberal',                  fr: 'Parti libéral' },
   'NDP':         { code: 'NPD', en: 'New Democratic Party',     fr: 'Nouveau Parti démocratique' },
+  'Green':       { code: 'VERT', en: 'Green',                    fr: 'Parti vert' },
   'Independent': { code: 'IND', en: 'Independent',              fr: 'Indépendant·e' },
 };
+// Î.-P.-É. (22 déc. 2026) : le Parti vert a été ajouté — il siège à l'Île, pas en Nouvelle-Écosse.
+// Le NPD est gardé : il n'a pas de siège, mais une partielle peut en donner un, et le scraper doit
+// reconnaître l'étiquette plutôt que de lever une erreur. Si l'Assemblée en écrit une autre, elle
+// s'ajoute ICI, jamais en étiquetant au hasard.
 
 /**
  * L’apostrophe française. Les modèles de langage écrivent la droite, « l'alcool », alors que tout le

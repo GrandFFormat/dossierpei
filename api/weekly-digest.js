@@ -31,7 +31,7 @@ function unsubscribeToken(userId) {
 // jamais (22 441 à 28 041 au Québec, 5 101 001 et plus ici), alors la recherche ne trouvait rien :
 // le courriel écrivait « #5101023 » au lieu du numéro et du titre. L'avis « ce projet est devenu
 // loi » ne partait jamais non plus, faute de connaître l'étape. Aucun projet québécois n'a pu
-// s'afficher dans un courriel de la Nouvelle-Écosse.
+// s'afficher dans un courriel de l’Île-du-Prince-Édouard.
 
 // Étape, numéro et titre par projet, depuis /data/site/bills.json (clé = id).
 // Le titre français est une traduction non officielle quand il existe. Sinon on sert l'anglais, le
@@ -149,7 +149,7 @@ export default async function handler(req, res) {
   try {
     // 1. Comptes actuels par projet + état des projets (CSV) + état de campagne.
     const counts = new Map(
-      (await supaFetch('/rest/v1/rpc/ns_flag_counts_all', { method: 'POST', body: {} }))
+      (await supaFetch('/rest/v1/rpc/pe_flag_counts_all', { method: 'POST', body: {} }))
         .map((r) => [Number(r.bill_id), Number(r.cnt)])
     );
     if (counts.size === 0) return res.status(200).json({ ok: true, emailsSent: 0, reason: 'no flags' });
@@ -160,7 +160,7 @@ export default async function handler(req, res) {
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const billInfo = computeCurrentBills(Array.isArray(lois) ? lois : lois && lois.bills);
 
-    const campaignRows = await supaFetch('/rest/v1/ns_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
+    const campaignRows = await supaFetch('/rest/v1/pe_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
     const campaign = new Map(campaignRows.map((r) => [Number(r.bill_id), r]));
 
     // 2. Pour chaque projet flaggé : y a-t-il une « nouvelle » depuis le dernier digest ?
@@ -197,7 +197,7 @@ export default async function handler(req, res) {
       };
     });
     if (upsert.length) {
-      await supaFetch('/rest/v1/ns_bill_campaign?on_conflict=bill_id', {
+      await supaFetch('/rest/v1/pe_bill_campaign?on_conflict=bill_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: upsert,
@@ -208,7 +208,7 @@ export default async function handler(req, res) {
 
     // 4. Qui a demandé quoi (bill_flags) — seulement les projets avec une nouvelle.
     const newsIds = [...reportByBill.keys()];
-    const flags = await supaFetch(`/rest/v1/ns_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
+    const flags = await supaFetch(`/rest/v1/pe_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
     const userBills = new Map(); // user_id -> [billId]
     for (const f of flags) {
       if (!userBills.has(f.user_id)) userBills.set(f.user_id, []);

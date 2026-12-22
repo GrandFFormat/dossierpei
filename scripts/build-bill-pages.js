@@ -59,7 +59,7 @@ function archiverLegislature(bills) {
 // supprimé : il aurait publié des déclarations albertaines sous dossierpei.ca, et le rendu
 // portait « Source : registre des lobbyistes de l'Alberta » en toutes lettres.
 //
-// Le registre de la Nouvelle-Écosse existe, mais sa recherche n'offre aucun champ de projet de
+// Le registre de l’Île-du-Prince-Édouard existe, mais sa recherche n'offre aucun champ de projet de
 // loi : on ne peut pas rattacher une inscription à un projet par la même méthode. Le lexique dit déjà
 // qu'aucune inscription n'est affichée sur les pages de projets de loi, et c'est l'état voulu.
 //
@@ -136,7 +136,7 @@ export function construirePagesProjets() {
     const resume = texte(vraiResume(resumeHtml));
     const resumeEn = texte(vraiResume(resumeHtmlEn));
     const titreEn = b.titleEn || b.title;
-    // Le titre français d'un projet de loi n'existe pas : N.-É. ne publie qu'en anglais.
+    // Le titre français d'un projet de loi n'existe pas : Î.-P.-É. ne publie qu'en anglais.
     // Sans ce repli, les pages affichaient « Projet de loi 1 : null ».
     const titreFr = b.title || b.titleEn;
     const doublon = (parNumero.get(`${b.legislature}-${b.num}`) ?? 0) > 1;
@@ -144,13 +144,13 @@ export function construirePagesProjets() {
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (N.-É.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierPEI`;
+    const titre = `${nomFr} (Î.-P.-É.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierPEI`;
     const titreEnPage = `${nomEn} (N.S.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierPEI`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative de la Nouvelle-Écosse.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'House of Assembly of Nova Scotia.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative de l’Île-du-Prince-Édouard.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Prince Edward Island.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
@@ -160,7 +160,7 @@ export function construirePagesProjets() {
       name: en ? titreEn : titreFr,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
-      legislationJurisdiction: en ? 'Nova Scotia' : 'Nova Scotia',
+      legislationJurisdiction: en ? 'Prince Edward Island' : 'Prince Edward Island',
       legislationType: en ? (b.typeEn || 'Bill') : (b.type || 'Projet de loi'),
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
@@ -222,7 +222,7 @@ export function construirePagesProjets() {
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the House of Assembly website (nslegislature.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (nslegislature.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (assembly.pe.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (assembly.pe.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

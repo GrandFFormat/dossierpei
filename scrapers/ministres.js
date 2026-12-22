@@ -1,4 +1,4 @@
-// Le Conseil exécutif de la Nouvelle-Écosse : écrit par scrapers/deputes.js, qui lit les
+// Le Conseil exécutif de l’Île-du-Prince-Édouard : écrit par scrapers/deputes.js, qui lit les
 // responsabilités au cabinet dans le profil officiel de chaque député·e. Ce fichier ne lit rien :
 // il vérifie seulement que data/ministers.json est là et dit ce qu'il contient.
 import { existsSync, readFileSync } from 'node:fs';

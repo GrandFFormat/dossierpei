@@ -1,4 +1,4 @@
-// Les votes nominatifs (« recorded votes ») de la House of Assembly de la Nouvelle-Écosse.
+// Les votes nominatifs (« recorded votes ») de la Legislative Assembly de l’Île-du-Prince-Édouard.
 //
 // LA SOURCE EST LE HANSARD, EN HTML (21 déc. 2026). La Chambre ne publie pas de registre des
 // votes ; le compte rendu mot à mot de chaque séance, à
@@ -25,7 +25,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { lire, texte, dateNS, sansTitres, HOTE, LEGISLATURE } from './ns-commun.js';
+import { lire, texte, dateNS, sansTitres, HOTE, LEGISLATURE } from './pe-commun.js';
 
 const OUT_PATH = 'data/votes.json';
 const CACHE_PATH = 'data/votes-hansard.json';
@@ -380,7 +380,7 @@ async function main() {
     legislature: leg,
     source: `${HOTE}${LISTE(leg, sesCourante ?? Math.max(...sessions))}`,
     scrapedAt: new Date().toISOString(),
-    note: "Votes nominatifs lus dans le Hansard de la House of Assembly de la Nouvelle-Écosse, séance par séance. La plupart des projets de loi y sont adoptés de vive voix : l’absence de vote nominatif ne veut pas dire l’absence de vote. Quand le Hansard nomme moins de personnes que le greffier n’en a comptées, les totaux sont ceux du greffier et la carte le dit.",
+    note: "Votes nominatifs lus dans le Hansard de la Legislative Assembly de l’Île-du-Prince-Édouard, séance par séance. La plupart des projets de loi y sont adoptés de vive voix : l’absence de vote nominatif ne veut pas dire l’absence de vote. Quand le Hansard nomme moins de personnes que le greffier n’en a comptées, les totaux sont ceux du greffier et la carte le dit.",
     seancesLues: Object.values(cache.seances).filter((s) => !s.illisible).length,
     seancesIllisibles: illisibles,
     votesNonPublies: rejetes,

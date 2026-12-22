@@ -48,12 +48,12 @@ const START_MARKER = '/* VOTES_DATA_START */';
 const END_MARKER = '/* VOTES_DATA_END */';
 
 // Les partis pris en compte pour juger qu'un vote « divise ».
-// ⚠ N.-É. (17 déc. 2026) : cette liste était restée albertaine, ['UCP', 'NPD', 'PTP'].
+// ⚠ Î.-P.-É. (17 déc. 2026) : cette liste était restée albertaine, ['UCP', 'NPD', 'PTP'].
 // Deux de ces trois partis n'existent pas ici, et les 20 sièges PC comme les 15 LIB n'y étaient
 // pas. Comme un seul parti réel (NPD) était reconnu, le calcul ne voyait jamais qu'un camp :
 // les 15 votes ressortaient « divisés 0 » alors que les 15 le sont. Les sigles viennent de
-// data/deputes.json, lu sur nslegislature.ca : PC 43, NPD 9, LIB 3, IND 1 (21 déc. 2026).
-const PARTIS = ['PC', 'LIB', 'NPD'];   // N.-É. : les partis. IND n'est pas un parti — trois
+// data/deputes.json, lu sur assembly.pe.ca : PC 43, NPD 9, LIB 3, IND 1 (21 déc. 2026).
+const PARTIS = ['PC', 'LIB', 'NPD'];   // Î.-P.-É. : les partis. IND n'est pas un parti — trois
                                        // indépendant·e·s peuvent voter chacun·e de son côté sans
                                        // qu'aucune ligne ne soit cassée.
 
@@ -77,7 +77,7 @@ function voteDivise(nominal) {
 // Député·e·s arrivé·e·s en cours de législature, par élection partielle : identifiant → jour de
 // l'élection. Leur présence se compte à partir de là, pas du premier vote de la législature.
 // VIDE tant qu'aucune date officielle d'élection partielle de la 65e n'a été relevée.
-// Ne rien y mettre sans la date officielle, prise à Elections Nova Scotia.
+// Ne rien y mettre sans la date officielle, prise à Elections Prince Edward Island.
 // (L'exemple qui vivait ici nommait une circonscription du Nouveau-Brunswick et citait assembly.ab.ca.)
 const ELU_LE = {};
 
@@ -110,7 +110,7 @@ function calculerPresences(out) {
     // Alberta (3 déc. 2026) : une personne arrivée par élection partielle a une fiche de l'Assemblée
     // plus récente (numéro plus haut) que toutes celles du premier jour de votes. Pour elle, le compte part
     // de son premier vote ; pour les autres, du premier vote de la législature.
-    // N.-É. (21 déc. 2026) : nos numéros sont ALPHABÉTIQUES jusqu'à 56 (première récolte), pas
+    // Î.-P.-É. (21 déc. 2026) : nos numéros sont ALPHABÉTIQUES jusqu'à 56 (première récolte), pas
     // chronologiques : seul un numéro ajouté ensuite (57 et plus) peut être une nouvelle arrivée.
     const nouvelle = Number(id) > Math.max(56, premiersIds);
     if (!nouvelle && !ELU_LE[id] && (new Date(siens[0].date) - new Date(parDate[0].date)) > 60 * 864e5)

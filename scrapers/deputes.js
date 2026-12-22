@@ -1,4 +1,4 @@
-// Les 56 député·e·s de la House of Assembly de la Nouvelle-Écosse, et le Conseil exécutif.
+// Les 56 député·e·s de la Legislative Assembly de l’Île-du-Prince-Édouard, et le Conseil exécutif.
 //
 // Source : /members/profiles-table, le tableau officiel (nom avec lien vers le profil, parti,
 // circonscription, crochet « Cabinet »), puis LE PROFIL de chaque personne, pour ce que le tableau
@@ -19,7 +19,7 @@
 // sièges) »), une source distincte du tableau : c'est le contrôle de l'étape 4.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, lirePage, texte, absolue, nomCourant, cleNom, PARTIS, HOTE } from './ns-commun.js';
+import { lire, lirePage, texte, absolue, nomCourant, cleNom, PARTIS, HOTE } from './pe-commun.js';
 
 const SOURCE = '/members/profiles-table';
 const ACCUEIL_FR = '/fr';
@@ -122,7 +122,7 @@ async function main() {
       officiel: m.officiel,
       cle: cleNom(m.officiel),
       riding: m.district,
-      ridingEn: m.district,          // la N.-É. ne publie pas de nom de circonscription en français
+      ridingEn: m.district,          // la Î.-P.-É. ne publie pas de nom de circonscription en français
       region: null,
       party: parti.code,
       partyFull: parti.fr,           // traduction non officielle
@@ -139,7 +139,7 @@ async function main() {
     });
   }
   if (inconnus.size) {
-    throw new Error(`parti inconnu dans le tableau : ${[...inconnus].join(', ')} — ajoute-le à PARTIS dans ns-commun.js plutôt que d'étiqueter au hasard`);
+    throw new Error(`parti inconnu dans le tableau : ${[...inconnus].join(', ')} — ajoute-le à PARTIS dans pe-commun.js plutôt que d'étiqueter au hasard`);
   }
 
   // --- Les profils ---------------------------------------------------------------------------
@@ -162,7 +162,7 @@ async function main() {
     if ((lus + rates.length) % 10 === 0) writeFileSync(PROFILS, JSON.stringify(profils, null, 1) + '\n');
   }
   try {
-    const m = texte(await lire('/members/speaker')).match(/current Speaker of the Nova Scotia House of Assembly is (?:the )?(?:Honourable |Hon\. )?([^.]{4,60})\./i);
+    const m = texte(await lire('/members/speaker')).match(/current Speaker of the Legislative Assembly of Prince Edward Island is (?:the )?(?:Honourable |Hon\. )?([^.]{4,60})\./i);
     if (m) profils.presidence = { nom: m[1].trim(), luLe: new Date().toISOString() };
     else console.log('  ⚠ /members/speaker : phrase de la présidence introuvable, dernière lecture gardée');
   } catch (e) { console.log(`  présidence : ${e.message.slice(-20)}, dernière lecture gardée`); }
@@ -201,7 +201,7 @@ async function main() {
     sieges: sieges ?? districts.size,
     siegesVerifie: sieges != null,
     avis: sieges != null
-      ? `Nombre de sièges (${sieges}) lu sur la page d’accueil de nslegislature.ca/fr, une source distincte du tableau des membres. Les noms de parti en français sont des traductions non officielles.`
+      ? `Nombre de sièges (${sieges}) lu sur la page d’accueil de assembly.pe.ca/fr, une source distincte du tableau des membres. Les noms de parti en français sont des traductions non officielles.`
       : 'Nombre de sièges DÉRIVÉ du nombre de circonscriptions distinctes du tableau : la page d’accueil n’a pas pu être lue. Les noms de parti en français sont des traductions non officielles.',
     count: deputes.length,
     parParti,
@@ -212,7 +212,7 @@ async function main() {
   writeFileSync(CONTACTS, JSON.stringify({
     source: HOTE + SOURCE,
     scrapedAt: new Date().toISOString(),
-    note: 'Courriel et téléphone du bureau de circonscription, tels que publiés sur le profil officiel de nslegislature.ca. Jamais de réseaux sociaux.',
+    note: 'Courriel et téléphone du bureau de circonscription, tels que publiés sur le profil officiel de assembly.pe.ca. Jamais de réseaux sociaux.',
     count: deputes.length,
     contacts: deputes.map((d) => ({ name: d.name, email: d.courriel, telephone: d.telephone, fiche: d.fiche })),
   }, null, 1) + '\n');
@@ -242,7 +242,7 @@ async function main() {
     source: HOTE + SOURCE,
     sourceFr: null,
     scrapedAt: new Date().toISOString(),
-    avis: 'Conseil exécutif lu dans « Current cabinet responsibilities » du profil officiel de chaque député·e (nslegislature.ca). Les titres restent en anglais : la N.-É. n’en publie aucun en français sur ces pages.',
+    avis: 'Conseil exécutif lu dans « Current cabinet responsibilities » du profil officiel de chaque député·e (assembly.pe.ca). Les titres restent en anglais : la Î.-P.-É. n’en publie aucun en français sur ces pages.',
     count: ministers.length,
     crochetsCabinet: crochets,
     nonJoints: 0,

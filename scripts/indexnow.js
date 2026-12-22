@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 
 const HOTE = 'dossierpei.ca';
-const CLE = '9954fd95ffdd8de03dd55a7fc4ca9dd8';   // Nouvelle-Écosse : clé propre au site (21 déc. 2026), fichier 9954fd95ffdd8de03dd55a7fc4ca9dd8.txt à la racine.
+const CLE = '9954fd95ffdd8de03dd55a7fc4ca9dd8';   // Île-du-Prince-Édouard : clé propre au site (21 déc. 2026), fichier 9954fd95ffdd8de03dd55a7fc4ca9dd8.txt à la racine.
 // Elle etait restée celle de l'Alberta (7f57f0…), copiée avec le cadre, et son fichier manquait : IndexNow
 // aurait refusé chaque annonce.
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierPEI">
+  <!--
+    Monogramme PEI, la marque de DossierPEI (22 décembre 2026).
+      tuile   #C8102E  l'accent de l’Île-du-Prince-Édouard
+      lettres #f2f0ea  le crème du papier : 5,16:1 sur l'accent
+      bandeau #ffd9d6  le rose pâle de la charte
+    Refait par scripts/fabriquer-images.mjs, pas à la main.
+  -->
+  <rect width="64" height="64" fill="#C8102E"/>
+  <g fill="#f2f0ea" transform="translate(11,9)">
+    <!-- P : hampe, barre du haut, montant droit, barre de fermeture du oeil. -->
+    <rect x="0" y="0" width="5" height="34"/>
+    <rect x="0" y="0" width="14" height="6"/>
+    <rect x="9" y="0" width="5" height="17"/>
+    <rect x="0" y="11" width="14" height="6"/>
+    <!-- E : hampe et trois barres. Celle du milieu est plus courte, comme il se doit. -->
+    <rect x="19" y="0" width="5" height="34"/>
+    <rect x="19" y="0" width="13" height="6"/>
+    <rect x="19" y="14" width="11" height="6"/>
+    <rect x="19" y="28" width="13" height="6"/>
+    <!-- I : une hampe, sans empattement. -->
+    <rect x="37" y="0" width="5" height="34"/>
+  </g>
+  <rect y="52" width="64" height="12" fill="#ffd9d6"/>
+</svg>

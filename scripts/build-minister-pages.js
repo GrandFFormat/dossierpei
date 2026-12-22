@@ -137,14 +137,14 @@ export function construirePagesMinistres() {
     const titre = `${titreCourt} — DossierPEI`;
     let desc = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}) : ${roles[0]}. Ses fonctions, ses projets de loi, sa présence aux votes et sa biographie.`;
     if (desc.length > 165) desc = `${m.name} : ${roles[0]}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Fonctions, projets de loi, votes, biographie.';
-    if (desc.length < 120) desc += ' Gouvernement de la Nouvelle-Écosse.';
+    if (desc.length < 120) desc += ' Gouvernement de l’Île-du-Prince-Édouard.';
     if (desc.length < 120) desc += ' Fiche à jour sur DossierPEI.';
 
-    // N.-B. : le portrait officiel de l'Assemblée législative (nslegislature.ca), en WebP à 200 et 400 px
+    // N.-B. : le portrait officiel de l'Assemblée législative (assembly.pe.ca), en WebP à 200 et 400 px
     // (ministres/photos/<slug>.webp, repris de la version du 7 nov. 2026), sinon Wikimedia Commons.
     const photoParti = existsSync(`${DOSSIER}/photos/${slug}.webp`) ? `/${DOSSIER}/photos/${slug}.jpg` : null;
     if (photoParti) w.photo = null;
-    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://nslegislature.ca/" rel="noopener">${deux('Assemblée législative de la Nouvelle-Écosse', 'House of Assembly of Nova Scotia')}</a></figcaption></figure>`
+    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.pe.ca/" rel="noopener">${deux('Assemblée législative de l’Île-du-Prince-Édouard', 'Legislative Assembly of Prince Edward Island')}</a></figcaption></figure>`
       : w.photo ?`<figure class="min-photo"><img src="${esc(w.photo.src)}" width="${w.photo.largeur}" height="${w.photo.hauteur}" alt="${esc(m.name)}"><figcaption>${esc(w.photo.auteur)}, ${w.photo.licenceUrl ? `<a href="${esc(w.photo.licenceUrl)}" rel="noopener license">${esc(w.photo.licence)}</a>` : esc(w.photo.licence)} · <a href="${esc(w.photo.fiche)}" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : '';
 
     const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierPEI`)}">
@@ -152,7 +152,7 @@ export function construirePagesMinistres() {
     <div class="view-hero min-hero">
       <div class="min-colphoto">${photo}${(reseaux[slug] || []).length ? `<p class="min-reseaux">${reseaux[slug].map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
-        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre de la Nouvelle-Écosse', 'Nova Scotia minister')}</span><span>${esc(m.name)}</span></h1>
+        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre de l’Île-du-Prince-Édouard', 'Prince Edward Island minister')}</span><span>${esc(m.name)}</span></h1>
         <p class="view-hero-sub">${deux(`${esc(m.name)} est ${esc(joint)} dans le gouvernement Houston (au ${dateFr(auj)}).`, `${esc(m.name)} is a member of the Houston government’s Executive Council (as of ${dateEn(auj)}).`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(m.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
@@ -175,12 +175,12 @@ export function construirePagesMinistres() {
         : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
-      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
+      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the Legislative Assembly.' : `Term no. ${mandats} in the Legislative Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Coordonnées sur nslegislature.ca</a>', '<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Contact details on nslegislature.ca</a>')}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.assembly.pe.ca/members/profiles-table" rel="noopener">Coordonnées sur assembly.pe.ca</a>', '<a href="https://www.assembly.pe.ca/members/profiles-table" rel="noopener">Contact details on assembly.pe.ca</a>')}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;
@@ -193,7 +193,7 @@ export function construirePagesMinistres() {
           { '@type': 'ListItem', position: 2, name: 'Ministres et député·e·s', item: `${SITE}/ministres` },
           { '@type': 'ListItem', position: 3, name: m.name, item: url },
         ] },
-        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'PoliticalParty', name: partiFr }, { '@type': 'GovernmentOrganization', name: 'Conseil exécutif de la Nouvelle-Écosse' }],
+        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'PoliticalParty', name: partiFr }, { '@type': 'GovernmentOrganization', name: 'Conseil exécutif de l’Île-du-Prince-Édouard' }],
           ...(photoParti || w.photo ? { image: SITE + (photoParti ? photoParti.replace(/.jpg$/, '.webp') : w.photo.src) } : {}), ...((w.url || reseaux[slug]) ? { sameAs: [...(w.url ? [w.url] : []), ...(w.wikidata ? [`https://www.wikidata.org/wiki/${w.wikidata}`] : []), ...(reseaux[slug] || [])] } : {}) },
       ],
     }, null, 1).replace(/</g, '\\u003c');
@@ -225,7 +225,7 @@ export function construirePagesMinistres() {
     const roleEn = rolesEn[0] || 'minister';
     let descEn = `${m.name} (${m.party}${riding ? `, ${riding}` : ''}): ${roleEn}. Roles, bills sponsored, vote attendance and biography.`;
     if (descEn.length > 165) descEn = `${m.name}: ${roleEn}`.slice(0, 100).replace(/\s+\S*$/, '') + '. Roles, bills, votes, biography.';
-    if (descEn.length < 120) descEn += ' Government of Nova Scotia.';
+    if (descEn.length < 120) descEn += ' Government of Prince Edward Island.';
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
       title: `${m.name}, ${roleEn}`.length <= 46 ? `${m.name}, ${roleEn} — DossierPEI` : `${m.name}, minister — DossierPEI`,
@@ -237,7 +237,7 @@ export function construirePagesMinistres() {
           { '@type': 'ListItem', position: 3, name: m.name, item: urlEn },
         ] },
         { '@type': 'Person', name: m.name, url: urlEn, jobTitle: rolesEn.length ? rolesEn : roles,
-          memberOf: [{ '@type': 'PoliticalParty', name: partiEn }, { '@type': 'GovernmentOrganization', name: 'Executive Council of Nova Scotia' }] },
+          memberOf: [{ '@type': 'PoliticalParty', name: partiEn }, { '@type': 'GovernmentOrganization', name: 'Executive Council of Prince Edward Island' }] },
       ] }, null, 1).replace(/</g, '\\u003c'),
     });
   }

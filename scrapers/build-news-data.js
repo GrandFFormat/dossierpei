@@ -68,7 +68,7 @@ function main() {
   const sujet = (t, langue) => {
     const debut = langue === 'fr'
       ? /^que (?:(?:l’Assemblée législative|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
-      : /^that (?:(?:the House of Assembly|this House)\s+urges? the Government(?: of Nova Scotia)?\s+to\s*:?\s*)?/i;
+      : /^that (?:(?:the Legislative Assembly|this House)\s+urges? the Government(?: of Prince Edward Island)?\s+to\s*:?\s*)?/i;
     const mots = String(t || '').replace(debut, '').replace(/^[•\s:]+/, '').split(/\s+/).filter(Boolean);
     if (!mots.length) return '';
     return mots.join(' ').replace(/[,;:.]+$/, '');
@@ -82,12 +82,12 @@ function main() {
     // de tout parti). Le texte officiel n'existe qu'en anglais : la ligne française le cite tel quel.
     const typeFr = m.type === 'gouvernement' ? 'gouvernement' : 'député·e';
     const typeEn = m.type === 'gouvernement' ? 'Government' : 'Private Member';
-    const sEn = court(sujet(m.dispositifEn, 'en').replace(/^the House of Assembly\s+/i, '').replace(/^\(a\)\s*/, ''), 150);
+    const sEn = court(sujet(m.dispositifEn, 'en').replace(/^the Legislative Assembly\s+/i, '').replace(/^\(a\)\s*/, ''), 150);
     items.push({
       date,
       text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
       textEn: `Motion ${m.num} (${typeEn}), ${st[1]}${sEn ? `: ${sEn}` : ''}`,
-      link: m.sourceEn || 'https://nslegislature.ca/legislative-business/hansard-debates',
+      link: m.sourceEn || 'https://www.assembly.pe.ca/legislative-business/hansard-debates',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
       motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
     });
@@ -139,7 +139,7 @@ function main() {
 }
 
 // Le strict nécessaire de RSS 2.0, sans dépendance. Dates au format RFC 822
-// exigé par le standard, à midi heure de la Nouvelle-Écosse pour ne pas glisser d'un jour
+// exigé par le standard, à midi heure de l’Île-du-Prince-Édouard pour ne pas glisser d'un jour
 // en UTC. Le décalage était resté celui de l'Alberta (−07:00, 17 déc. 2026) : chaque
 // date du flux annonçait un midi des Rocheuses. Tout texte passe par xml() : un « & »
 // dans un titre de loi (fréquent) suffirait sinon à rendre le flux illisible.
@@ -163,7 +163,7 @@ function rss(items) {
     <title>DossierPEI — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l’Assemblée législative de la Nouvelle-Écosse : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de l’Assemblée législative de l’Île-du-Prince-Édouard : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

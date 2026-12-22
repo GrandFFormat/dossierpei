@@ -74,12 +74,12 @@ export function construirePagesChefs() {
     const titre = long.length <= 65 ? long : `${c.name}, ${c.party} — DossierPEI`;
     let desc = `${c.name} (${c.party}, ${riding}) : ${c.roles[0].charAt(0).toLowerCase() + c.roles[0].slice(1)}. Projets de loi, présence aux votes et biographie.`;
     if (desc.length > 165) desc = `${c.name} (${c.party}, ${riding}). Projets de loi parrainés, présence aux votes et biographie.`;
-    if (desc.length < 120) desc += ' Assemblée législative de la Nouvelle-Écosse.';
+    if (desc.length < 120) desc += ' Assemblée législative de l’Île-du-Prince-Édouard.';
     if (desc.length < 120) desc += ' Fiche à jour.';
 
     const base = `/${DOSSIER}/photos/${slug}`;
     const photo = existsSync(`${DOSSIER}/photos/${slug}.webp`)
-      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://nslegislature.ca/" rel="noopener">${deux('Assemblée législative de la Nouvelle-Écosse', 'House of Assembly of Nova Scotia')}</a></figcaption></figure>` : '';
+      ? `<figure class="min-photo"><img src="${base}.webp" srcset="${base}.webp 1x, ${base}@2x.webp 2x" width="200" height="200" alt="${esc(c.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.pe.ca/" rel="noopener">${deux('Assemblée législative de l’Île-du-Prince-Édouard', 'Legislative Assembly of Prince Edward Island')}</a></figcaption></figure>` : '';
     const reseaux = c.reseaux ?? [];
 
     const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${c.name}, ${c.bandeau[1]} — DossierPEI`.length <= 65 ? `${c.name}, ${c.bandeau[1]} — DossierPEI` : `${c.name}, ${c.party} — DossierPEI`)}">
@@ -110,12 +110,12 @@ export function construirePagesChefs() {
         : `<p><b class="presence-pastille presence-avenir">${deux('À venir', 'Coming')}</b> ${deux('Aucun vote nominal encore pour cette personne.', 'No recorded division yet for this person.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
-      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the House of Assembly.' : `Term no. ${mandats} in the House of Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
+      <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the Legislative Assembly.' : `Term no. ${mandats} in the Legislative Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
 
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Coordonnées sur nslegislature.ca</a>', '<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">Contact details on nslegislature.ca</a>')}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux('<a href="https://www.assembly.pe.ca/members/profiles-table" rel="noopener">Coordonnées sur assembly.pe.ca</a>', '<a href="https://www.assembly.pe.ca/members/profiles-table" rel="noopener">Contact details on assembly.pe.ca</a>')}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;
@@ -161,7 +161,7 @@ export function construirePagesChefs() {
     const longEn = `${c.name}, ${c.bandeau[1]} — DossierPEI`;
     let descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}): ${c.rolesEn[0]}. Bills sponsored, vote attendance and biography.`;
     if (descEn.length > 165) descEn = `${c.name} (${c.party === 'NPD' ? 'NDP' : c.party}, ${riding}). Bills sponsored, vote attendance and biography.`;
-    if (descEn.length < 120) descEn += ' House of Assembly of Nova Scotia.';
+    if (descEn.length < 120) descEn += ' Legislative Assembly of Prince Edward Island.';
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
       title: longEn.length <= 65 ? longEn : `${c.name}, ${c.party === 'NPD' ? 'NDP' : c.party} — DossierPEI`,
       desc: descEn,

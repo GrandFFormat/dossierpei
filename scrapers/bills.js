@@ -1,6 +1,6 @@
-// Les projets de loi de la House of Assembly de la Nouvelle-Écosse.
+// Les projets de loi de la Legislative Assembly de l’Île-du-Prince-Édouard.
 //
-// Deux sources, les deux sur nslegislature.ca :
+// Deux sources, les deux sur assembly.pe.ca :
 //   1. LA LISTE d'une session : /legislative-business/bills-statutes/bills/assembly-65-session-1.
 //      Un tableau de 309 lignes (21 déc. 2026) : nom du projet (lien vers sa fiche), numéro (lien
 //      vers le texte), code d'état (1, 2, PB, WH, 3, RA), dernière activité, parti. La session
@@ -32,7 +32,7 @@
 // enchaîne textes.js et les résumés dans le bon ordre.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { lire, lirePage, texte, absolue, dateNS, cleNom, sansTitres, apostropheFr, HOTE, LEGISLATURE } from './ns-commun.js';
+import { lire, lirePage, texte, absolue, dateNS, cleNom, sansTitres, apostropheFr, HOTE, LEGISLATURE } from './pe-commun.js';
 
 const INDEX = '/legislative-business/bills-statutes/bills';
 const SORTIE = 'data/bills.json';
@@ -59,7 +59,7 @@ async function sessionCourante() {
   const ses = { legislature: +courante.m[1], session: +courante.m[2], libelle: courante.m[3], sessionId: courante.valeur };
   ses.url = `${HOTE}/legislative-business/bills-statutes/bills/assembly-${ses.legislature}-session-${ses.session}`;
   if (ses.legislature !== LEGISLATURE) {
-    console.log(`  ⚠ la session courante est la ${ses.legislature}e législature, LEGISLATURE vaut ${LEGISLATURE} dans ns-commun.js`);
+    console.log(`  ⚠ la session courante est la ${ses.legislature}e législature, LEGISLATURE vaut ${LEGISLATURE} dans pe-commun.js`);
   }
   return { ses, html: $.html() };
 }
@@ -300,7 +300,7 @@ async function main() {
     session: ses.session,
     sessionLibelle: ses.libelle,
     scrapedAt: new Date().toISOString(),
-    avis: 'Liste et fiches des projets de loi de la House of Assembly de la Nouvelle-Écosse (nslegislature.ca). Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.',
+    avis: 'Liste et fiches des projets de loi de la Legislative Assembly de l’Île-du-Prince-Édouard (assembly.pe.ca). Aucun titre français officiel : les titres français sont des traductions non officielles. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.',
     count: bills.length,
     sansTexte: bills.filter((b) => b.sansTexte).length,
     sansFiche: sansFiche.length,
@@ -362,7 +362,7 @@ function resumeDe(leg, ses, num) {
   return {
     summary, summaryEn,
     summaryAiGenerated: true,
-    summarySource: 'texte officiel publié par la House of Assembly (anglais) ; résumé français écrit depuis le texte anglais',
+    summarySource: 'texte officiel publié par la Legislative Assembly (anglais) ; résumé français écrit depuis le texte anglais',
     summaryGeneratedAt: entree('en')?.faitLe ?? entree('fr')?.faitLe ?? null,
   };
 }

@@ -43,7 +43,7 @@ const LICENCES_OK = /^(cc0|public domain|domaine public|pd\b|cc[- ]by(-sa)?[- ]\
 async function trouverArticle(nom) {
   const d = deputes.find((x) => norm(x[0]) === norm(nom));
   if (d?.[6]) return decodeURIComponent(d[6].split('/wiki/')[1]).replace(/_/g, ' ');
-  const r = await api('fr.wikipedia.org', { action: 'query', list: 'search', srsearch: `"${nom}" Assemblée législative de la Nouvelle-Écosse`, srlimit: '3' });
+  const r = await api('fr.wikipedia.org', { action: 'query', list: 'search', srsearch: `"${nom}" Assemblée législative de l’Île-du-Prince-Édouard`, srlimit: '3' });
   const hit = (r.query?.search ?? []).find((s) => norm(s.title.replace(/\s*\(.*\)$/, '')) === norm(nom));
   return hit?.title ?? null;
 }

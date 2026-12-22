@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Halifax","source":{"fr":"l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca)","en":"the House of Assembly of Nova Scotia (nslegislature.ca)"}};
+const CONFIG = {"fuseau":"America/Halifax"/* 00ce.-P.-00c9. : c'est bien le bon fuseau. L'00cele est 00e0 l'heure de l'Atlantique et IANA n'a pas de zone America/Charlottetown : America/Halifax est la zone de l'00cele. Ne pas 00ab corriger 00bb. */,"source":{"fr":"l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca)","en":"the Legislative Assembly of Prince Edward Island (assembly.pe.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -64,7 +64,7 @@ function carte(l, b, jour) {
 // ce qu'on devine de son intention. L'Assemblée ne publie aucun classement par sujet, alors
 // la page dit que celui-ci vient de nous. Un numéro absent des listes sort sans sujet et
 // garde le gris : on n'invente pas un groupe pour le remplir.
-// Vide en Nouvelle-Écosse : la liste reprise de Terre-Neuve collait ses sujets à d'autres projets
+// Vide à l’Île-du-Prince-Édouard : la liste reprise de Terre-Neuve collait ses sujets à d'autres projets
 // portant les mêmes numéros (retirée le 21 déc. 2026). La note sur les couleurs sort avec les sujets.
 const SUJETS = {};
 function sujet(num) {

@@ -1,17 +1,17 @@
-// Le texte officiel de chaque projet de loi de la Nouvelle-Écosse : titre long, parrain tel
+// Le texte officiel de chaque projet de loi de l’Île-du-Prince-Édouard : titre long, parrain tel
 // qu'imprimé, note explicative, longueur.
 //
 // Source : la page du texte, dont l'adresse vient de data/bills.json (lue dans la colonne
 // « Bill No. » de la liste officielle, jamais construite) :
-// https://nslegislature.ca/legc/bills/65th_1st/1st_read/b269.htm. C'est du HTML propre (nœud
+// https://www.assembly.pe.ca/legc/bills/65th_1st/1st_read/b269.htm. C'est du HTML propre (nœud
 // .node-bill-text .field-name-body), pas un export Word.
 //
-// ⚠ Le texte des lois est le droit exclusif de la Province (conditions de nslegislature.ca).
+// ⚠ Le texte des lois est le droit exclusif de la Province (conditions de assembly.pe.ca).
 // Le texte entier reste en cache local, dans data/textes/, qui est hors de git. Seuls le
 // parrain, le titre long, la note explicative et la longueur entrent dans data/bills.json.
 //
 // Ce que la page donne (vérifié sur le projet 269, 21 déc. 2026) :
-//   BILL NO. 269 (as introduced) 1st Session, 65th General Assembly Nova Scotia … Government Bill
+//   BILL NO. 269 (as introduced) 1st Session, 65th General Assembly Prince Edward Island … Government Bill
 //   An Act Respecting Public Safety
 //   The Honourable Scott Armstrong          ← le parrain
 //   Minister of Justice                     ← son titre LE JOUR DU DÉPÔT, gardé tel qu'imprimé
@@ -24,7 +24,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { lire, texte, cleNom, sansTitres } from './ns-commun.js';
+import { lire, texte, cleNom, sansTitres } from './pe-commun.js';
 
 const BILLS = 'data/bills.json';
 const CACHE = 'data/textes';

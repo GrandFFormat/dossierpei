@@ -36,8 +36,8 @@
   }catch(e){}
 })();
 </script>
-<title>Le Conseil exécutif de N.-É. — DossierPEI</title>
-<meta name="description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<title>Le Conseil exécutif de Î.-P.-É. — DossierPEI</title>
+<meta name="description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <link rel="canonical" href="https://dossierpei.ca/ministres">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/ministres">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/ministers">
@@ -51,18 +51,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Le Conseil exécutif de N.-É. — DossierPEI">
-<meta property="og:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<meta property="og:title" content="Le Conseil exécutif de Î.-P.-É. — DossierPEI">
+<meta property="og:description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <meta property="og:url" content="https://dossierpei.ca/ministres">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierPEI — veille citoyenne de l’Assemblée législative de la Nouvelle-Écosse">
+<meta property="og:image:alt" content="DossierPEI — veille citoyenne de l’Assemblée législative de l’Île-du-Prince-Édouard">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Le Conseil exécutif de N.-É. — DossierPEI">
-<meta name="twitter:description" content="Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<meta name="twitter:title" content="Le Conseil exécutif de Î.-P.-É. — DossierPEI">
+<meta name="twitter:description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -93,7 +93,7 @@
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de la Nouvelle-Écosse (pe.css), posé par-dessus dq.css. Il apporte ses polices
+<!-- Le design de l’Île-du-Prince-Édouard (pe.css), posé par-dessus dq.css. Il apporte ses polices
      (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/pe.css">
 </head>
@@ -120,7 +120,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Nova Scotia</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Prince Edward Island</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -143,7 +143,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Nouvelle-Écosse : aucun volet de ville pour l'instant. -->
+        <!-- Île-du-Prince-Édouard : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -243,7 +243,7 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.ministres">Ministres et député·e·s de la Nouvelle-Écosse</span>
+        <span class="hero-sujet" data-i18n="sujet.ministres">Ministres et député·e·s de l’Île-du-Prince-Édouard</span>
         <span data-i18n="minhero.l1">Conseil exécutif</span>
         <span class="hero-outline" data-i18n="minhero.l2">&amp; toute l'Assemblée.</span>
       </h1>
@@ -311,36 +311,14 @@ function goToFederal(evt){
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
            updateMinistresSortLabel (commun/dq.js). -->
       <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2><span class="tri-vote" id="triVoteMinistres"></span></div>
-      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (nslegislature.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
+      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (assembly.pe.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
     <div class="prerendu" data-prerendu="ministers">
       <ul aria-label="Conseil exécutif">
-        <li><b><a href="/ministres/tim-houston">Tim Houston</a></b> — Premier · President of the Executive Council · Minister of Intergovernmental Affairs · Minister of Energy · Minister of Trade <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/barbara-adams">Barbara Adams</a></b> — Deputy Premier · Deputy President of the Executive Council · Minister of Seniors and Long-term Care · Minister responsible for Military Relations <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/scott-armstrong">Scott Armstrong</a></b> — Attorney General and Minister of Justice · Provincial Secretary · Minister of Equity and Anti-Racism <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/jill-balser">Jill Balser</a></b> — Minister of Service Nova Scotia · Minister of Cyber Security and Digital Solutions <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/brian-comer">Brian Comer</a></b> — Minister of Addictions and Mental Health <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/susan-corkum-greek">Susan Corkum-Greek</a></b> — Minister of Opportunities and Social Development <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/twila-grosse">Twila Grosse</a></b> — Minister of African Nova Scotian Affairs · Minister of the Public Service Commission <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/timothy-halman">Timothy Halman</a></b> — Minister of Environment and Climate Change · Minister of Service Efficiency · Chair of Treasury and Policy Board <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/colton-leblanc">Colton LeBlanc</a></b> — Minister of Growth, Development and Defence Industries · Minister of Acadian Affairs and Francophonie <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/john-lohr">John Lohr</a></b> — Minister of Finance and Treasury Board · Minister of Labour Relations <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/john-a-macdonald">John A. MacDonald</a></b> — Minister of Municipal Affairs <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/brendan-maguire">Brendan Maguire</a></b> — Minister of Education and Early Childhood Development <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/leah-martin">Leah Martin</a></b> — Minister of Communications · Minister responsible for L'nu Affairs · Minister responsible for the Advisory Council on the Status of Women Act · Minister responsible for Youth <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/kim-masland">Kim Masland</a></b> — Minister of Emergency Management <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/greg-morrow">Greg Morrow</a></b> — Minister of Agriculture <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/dave-ritcey">Dave Ritcey</a></b> — Minister of Communities, Culture, Tourism and Heritage · Minister of Gaelic Affairs <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/tory-rushton">Tory Rushton</a></b> — Minister of Natural Resources <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/kent-smith">Kent Smith</a></b> — Minister of Fisheries and Aquaculture <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/michelle-thompson">Michelle Thompson</a></b> — Minister of Health and Wellness · Minister responsible for the Office of Healthcare Professionals Recruitment · Minister responsible for Healthcare Redevelopment <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/fred-tilley">Fred Tilley</a></b> — Minister of Public Works <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/john-white">John White</a></b> — Minister of Housing <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/brian-wong">Brian Wong</a></b> — Minister of Advanced Education <span class="pr-meta">(PC)</span></li>
-        <li><b><a href="/ministres/nolan-young">Nolan Young</a></b> — Minister of Labour, Skills and Immigration <span class="pr-meta">(PC)</span></li>
+
       </ul>
-      <p class="pr-note">Le Conseil exécutif de la Nouvelle-Écosse compte 23 membres, dont Tim Houston, Premier (au 22 décembre 2026). Source officielle : <a href="https://nslegislature.ca/members/profiles-table" rel="noopener">nslegislature.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Le Conseil exécutif n'est pas encore inscrit ici : on ne le mettra qu'une fois lu sur une source officielle de l'Île.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
 
     <!-- N.-B. (Martin, 7 nov. 2026) : pas de bande « Finances publiques » : ses données sont celles de
@@ -353,43 +331,11 @@ function goToFederal(evt){
     <div class="grid" id="deputesList"></div>
     <div class="prerendu" data-prerendu="deputesRaw">
       <ul aria-label="Le reste de l’Assemblée">
-        <li>Danielle Barkhouse — Chester-St. Margaret's <span class="pr-meta">(PC)</span></li>
-        <li>Trevor Boudreau — Richmond <span class="pr-meta">(PC)</span></li>
-        <li>Claude Bourgeois — Chéticamp-Margarees-Pleasant Bay <span class="pr-meta">(PC)</span></li>
-        <li>David Bowlby — Annapolis <span class="pr-meta">(PC)</span></li>
-        <li>Rick Burns — Hammonds Plains-Lucasville <span class="pr-meta">(PC)</span></li>
-        <li>Claudia Chender — Dartmouth South <span class="pr-meta">(NPD)</span></li>
-        <li>Kendra Coombes — Cape Breton Centre-Whitney Pier <span class="pr-meta">(NPD)</span></li>
-        <li>Becky Druhan — Lunenburg West <span class="pr-meta">(LIB)</span></li>
-        <li>Adegoke Fadare — Clayton Park West <span class="pr-meta">(PC)</span></li>
-        <li>Krista Gallagher — Halifax Chebucto <span class="pr-meta">(NPD)</span></li>
-        <li>Lina Hamid — Fairview-Clayton Park <span class="pr-meta">(NPD)</span></li>
-        <li>Suzy Hansen — Halifax Needham <span class="pr-meta">(NPD)</span></li>
-        <li>Nick Hilton — Yarmouth <span class="pr-meta">(PC)</span></li>
-        <li>Brad Johns — Sackville-Uniacke <span class="pr-meta">(PC)</span></li>
-        <li>Lisa Lachance — Halifax Citadel-Sable Island <span class="pr-meta">(NPD)</span></li>
-        <li>Susan Leblanc — Dartmouth North <span class="pr-meta">(NPD)</span></li>
-        <li>Danny MacGillivray — Pictou Centre <span class="pr-meta">(PC)</span></li>
-        <li>Marco MacLeod — Pictou West <span class="pr-meta">(PC)</span></li>
-        <li>Kyle MacQuarrie — Inverness <span class="pr-meta">(PC)</span></li>
-        <li>Brad McGowan — Cole Harbour-Dartmouth <span class="pr-meta">(PC)</span></li>
-        <li>Derek Mombourquette — Sydney-Membertou <span class="pr-meta">(LIB)</span></li>
-        <li>Tim Outhit — Bedford Basin <span class="pr-meta">(PC)</span></li>
-        <li>Chris Palmer — Kings West <span class="pr-meta">(PC)</span></li>
-        <li>Iain Rankin — Timberlea-Prospect <span class="pr-meta">(LIB)</span></li>
-        <li>Ryan Robicheau — Clare <span class="pr-meta">(PC)</span></li>
-        <li>Melissa Sheehy-Richard — Hants West <span class="pr-meta">(PC)</span></li>
-        <li>Elizabeth Smith-McCrossin — Cumberland North <span class="pr-meta">(IND)</span></li>
-        <li>Damian Stoilov — Bedford South <span class="pr-meta">(PC)</span></li>
-        <li>Tom Taggart — Colchester North <span class="pr-meta">(PC)</span></li>
-        <li>Dianne Timmins — Victoria-The Lakes <span class="pr-meta">(PC)</span></li>
-        <li>Julie Vanexan — Kings South <span class="pr-meta">(PC)</span></li>
-        <li>Rod Wilson — Halifax Armdale <span class="pr-meta">(NPD)</span></li>
-        <li>Paul Wozney — Sackville-Cobequid <span class="pr-meta">(NPD)</span></li>
+
       </ul>
-      <p class="pr-note">Les 33 autres député·e·s. Source officielle : <a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 0 autres député·e·s. Source officielle : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
-    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent directement de la liste officielle des député·e·s en fonction à l’Assemblée législative de la Nouvelle-Écosse. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
+    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent directement de la liste officielle des député·e·s en fonction à l’Assemblée législative de l’Île-du-Prince-Édouard. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
@@ -475,7 +421,7 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative de la Nouvelle-Écosse ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative de l’Île-du-Prince-Édouard ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->

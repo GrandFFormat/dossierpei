@@ -18,7 +18,7 @@
 const SUJETS = { idee: 'Idée', suggestion: 'Suggestion', probleme: 'Problème sur le site', erreur: 'Erreur dans une donnée' };
 // Vide : DossierPEI n'a aucun volet de ville. La liste venait de DossierQuébec et portait
 // ses cinq villes, alors le formulaire acceptait « quebec » ou « montreal » comme lieu d'un message
-// envoyé depuis Nouvelle-Écosse. Les deux usages tiennent avec un objet vide : VILLES[ville] rend
+// envoyé depuis Île-du-Prince-Édouard. Les deux usages tiennent avec un objet vide : VILLES[ville] rend
 // undefined, que filter(Boolean) écarte. Object.hasOwn rend false, donc la ville reste nulle.
 const VILLES = {};
 const PAR_JOUR = 5;

@@ -21,12 +21,12 @@ export const ASSEMBLEE = 'assemblee';
 // Le code du site dans les deux tables d'infolettre, partagées par les 8 sites Dossier sur un seul
 // projet Supabase (supabase-schema-infolettre-site.sql). Sans lui, chaque site lit et écrit la file
 // des autres. Deux lettres, vérifiées par un check en base.
-export const CODE_SITE = 'ns';
+export const CODE_SITE = 'pe';
 // DossierPEI n'a AUCUN volet de ville : la liste copiée de DossierQuébec contenait
 // « Québec » et « Montréal », et api/infolettre.js la sert telle quelle au formulaire
 // d'inscription. Deux villes du Québec s'offraient donc en courriel sur un site de
-// Nouvelle-Écosse. Vidées le 17 déc. 2026, comme au Manitoba le 4 déc.
-export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Assemblée législative de la Nouvelle-Écosse" };
+// Île-du-Prince-Édouard. Vidées le 17 déc. 2026, comme au Manitoba le 4 déc.
+export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Assemblée législative de l’Île-du-Prince-Édouard" };
 // Une ligne propre à une ville, affichée sous son nom partout où on s'inscrit. Vide ici : la
 // légende qui s'y trouvait parlait des procès-verbaux de Montréal.
 export const NOTES_INFOLETTRE = {};
@@ -41,8 +41,8 @@ const TYPES_PAR_VILLE = { [ASSEMBLEE]: ['mensuel'] };
 const sorteOfferte = (ville, type) => !TYPES_PAR_VILLE[ville] || TYPES_PAR_VILLE[ville].includes(type);
 // Le texte de la sorte « mensuel » de l'Assemblée (celui de TYPES_INFOLETTRE parle de la Ville).
 const TEXTES_ASSEMBLEE = {
-  nom: "L'infolettre de l’Assemblée législative de la Nouvelle-Écosse",
-  nomEn: 'The House of Assembly of Nova Scotia newsletter',
+  nom: "L'infolettre de l’Assemblée législative de l’Île-du-Prince-Édouard",
+  nomEn: 'The Legislative Assembly of Prince Edward Island newsletter',
   quoi: 'Un courriel au début de chaque mois : les projets de loi, les votes, ce qui a bougé.',
   quoiEn: 'One email at the start of each month: the bills, the votes, what moved.',
 };
@@ -88,7 +88,7 @@ export const TYPES_INFOLETTRE = {
 // décisions dans les données du volet. Une ville sans arrondissements n'offre pas cette sorte.
 export const ARRONDISSEMENTS = {
   // Vidé le 17 déc. 2026 : ce bloc listait les 6 arrondissements de Québec et les 19 de
-  // Montréal, repris de DossierQuébec. Aucune ville de la Nouvelle-Écosse n'est couverte.
+  // Montréal, repris de DossierQuébec. Aucune ville de l’Île-du-Prince-Édouard n'est couverte.
 };
 
 // Ce qu'une ville offre : les sortes valides, et ses arrondissements s'il y en a.

@@ -1,6 +1,6 @@
 # DossierÎPÉ — état du chantier
 
-Site citoyen **non officiel** sur l'Assemblée législative de l'Île-du-Prince-Édouard.
+Site citoyen **non officiel** sur l'Assemblée législative de l’Île-du-Prince-Édouard.
 Dernier des dix sites provinciaux du réseau Dossier.
 
 Il n'y a **rien à installer et rien à construire** pour l'hébergeur : les pages et les données
@@ -16,7 +16,7 @@ Fait :
   ni `design/` — tout ce qui est généré ou propre à la Nouvelle-Écosse ;
 - les artefacts visuels de la Nouvelle-Écosse retirés (drapeau, écusson, sautoir, étoile acadienne,
   icônes `ns-*`) ;
-- `commun/ns.css` → `commun/pe.css` et `scrapers/ns-commun.js` → `scrapers/pe-commun.js`, avec
+- `commun/ns.css` → `commun/pe.css` et `scrapers/pe-commun.js` → `scrapers/pe-commun.js`, avec
   toutes les références mises à jour ;
 - `ns-resumes.js` et `ns-enbref.js` supprimés : on part **sans résumés IA**, donc sans « En bref ».
 

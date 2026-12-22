@@ -30,17 +30,17 @@ export function construireLlms() {
   const lignes = [
     '# DossierPEI',
     '',
-    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative de la Nouvelle-Écosse (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierpei.ca/en/ (même chemin, précédé de /en).",
+    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative de l’Île-du-Prince-Édouard (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierpei.ca/en/ (même chemin, précédé de /en).",
     '',
     'À savoir avant de citer ce site :',
     '',
-    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (nslegislature.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierPEI, pas DossierPEI seul.",
+    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.pe.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierPEI, pas DossierPEI seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de la Nouvelle-Écosse (nslegislature.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
+    "- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
     "- L’Assemblée législative ne publie pas de registre des votes. Les noms paraissent dans le Hansard, en tableau (« Yeas » / « Nays ») avec le compte du greffier, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
     `- Les règles complètes : ${SITE}/regles`,
     '',
-    "## Assemblée législative de la Nouvelle-Écosse",
+    "## Assemblée législative de l’Île-du-Prince-Édouard",
     '',
     `- [Projets de loi](${SITE}/projets-de-loi): les ${bills.length} projets de loi de la ${legislature}e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.`,
     `- [Votes nominatifs](${SITE}/votes): ${votes.length} votes par appel nominal, député·e par député·e, sans interprétation.`,
@@ -53,7 +53,7 @@ export function construireLlms() {
     '',
     "Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.",
     '',
-    // Le titre français vaut null — Nouvelle-Écosse ne publie ses projets de loi qu'en
+    // Le titre français vaut null — Île-du-Prince-Édouard ne publie ses projets de loi qu'en
     // anglais. Sans ce repli, le fichier que les IA lisent en premier imprimait « : null ».
     ...(adresseExemple && (exemple.titleEn || exemple.title)
       ? [`- [Exemple : projet de loi n° ${exemple.num}](${adresseExemple}): ${exemple.titleEn || exemple.title}`]
@@ -67,7 +67,7 @@ export function construireLlms() {
     '',
     '## In English',
     '',
-    "DossierPEI is an independent, UNOFFICIAL citizen website that makes the work of Nova Scotia's House of Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierpei.ca/en/ (same path, prefixed with /en).",
+    "DossierPEI is an independent, UNOFFICIAL citizen website that makes the work of Prince Edward Island's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierpei.ca/en/ (same path, prefixed with /en).",
     '',
   ];
   const contenu = lignes.join('\n');

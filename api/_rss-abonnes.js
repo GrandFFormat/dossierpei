@@ -88,7 +88,7 @@ export const ministeres = (bills) => [...new Set(bills.map((b) => parrain(b).rol
 const lienLoi = (b) => b.legislature && b.introSession
   ? `${site()}/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`
   : `${site()}/projets-de-loi?pl=${encodeURIComponent(b.num)}`;
-const SOURCE = 'Source : Assemblée législative de la Nouvelle-Écosse.';
+const SOURCE = 'Source : Assemblée législative de l’Île-du-Prince-Édouard.';
 const texteResume = (html) => String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/&(?:[a-z]+|#\d+);/gi, ' ');
 const elementLoi = (b, precision) => {
   const p = parrain(b);

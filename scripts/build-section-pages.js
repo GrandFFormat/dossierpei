@@ -194,22 +194,22 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L’Assemblée législative de N.-É. en clair — DossierPEI",
-    desc: "Suivez l’Assemblée législative de la Nouvelle-Écosse en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
+    title: "L’Assemblée législative de Î.-P.-É. en clair — DossierPEI",
+    desc: "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de N.-É. — DossierPEI',
-    desc: "Qui siège au Conseil exécutif de la Nouvelle-Écosse : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.",
+    title: 'Le Conseil exécutif de Î.-P.-É. — DossierPEI',
+    desc: "Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi de la Nouvelle-Écosse — DossierPEI',
-    desc: "Les projets de loi de l’Assemblée législative de la Nouvelle-Écosse, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    title: 'Projets de loi de l’Île-du-Prince-Édouard — DossierPEI',
+    desc: "Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -217,8 +217,8 @@ const PAGES = [
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
     fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs en Nouvelle-Écosse — DossierPEI",
-    desc: "Les votes nominatifs de l’Assemblée législative de la Nouvelle-Écosse : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
+    title: "Votes nominatifs à l’Île-du-Prince-Édouard — DossierPEI",
+    desc: "Les votes nominatifs de l’Assemblée législative de l’Île-du-Prince-Édouard : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -236,15 +236,15 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois de N.-É., mois par mois — DossierPEI",
-    desc: "Chaque loi de la Nouvelle-Écosse sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    title: "Nouvelles lois de Î.-P.-É., mois par mois — DossierPEI",
+    desc: "Chaque loi de l’Île-du-Prince-Édouard sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
     title: "Lexique de l’Assemblée législative — DossierPEI",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de N.-É. expliqué simplement, sources à l'appui.",
+    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de Î.-P.-É. expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -281,7 +281,7 @@ const PAGES = [
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
     title: 'Bénévoles : résumés de projets de loi — DossierPEI',
-    desc: "Aidez à remplacer les résumés IA des projets de loi de la Nouvelle-Écosse par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    desc: "Aidez à remplacer les résumés IA des projets de loi de l’Île-du-Prince-Édouard par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
@@ -289,7 +289,7 @@ const PAGES = [
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
     title: 'Mises à jour du site — DossierPEI',
-    desc: "Ce qui change sur DossierPEI, site citoyen indépendant qui rend lisible l’Assemblée législative de la Nouvelle-Écosse, et qui est derrière le projet.",
+    desc: "Ce qui change sur DossierPEI, site citoyen indépendant qui rend lisible l’Assemblée législative de l’Île-du-Prince-Édouard, et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -346,8 +346,8 @@ function jsonLd(page) {
 //
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://nslegislature.ca/" rel="noopener">nslegislature.ca</a>';
-const SOURCE_CABINET = '<a href="https://nslegislature.ca/members/profiles-table" rel="noopener">nslegislature.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
+const ASSNAT = '<a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>';
+const SOURCE_CABINET = '<a href="https://www.assembly.pe.ca/members/profiles-table" rel="noopener">assembly.pe.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -414,15 +414,22 @@ function prerendus(valeurs, en = false) {
     nouvellesLois: nouvellesLois(valeurs.bills),
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the House of Assembly' : 'Quoi de neuf à l\'Assemblée législative',
+    newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l\'Assemblée législative',
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
-      en
-        ? `Nova Scotia’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${SOURCE_CABINET}.`
-        : `Le Conseil exécutif de la Nouvelle-Écosse compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0])} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${SOURCE_CABINET}.`, !en),
+      // Î.-P.-É. (22 déc. 2026) : la légende nommait d'office le premier ministre du Conseil exécutif,
+      // ce qui plantait sur une province qui n'a pas encore sa liste. Liste vide : on le dit, sans
+      // nommer personne.
+      valeurs.ministers.length === 0
+        ? (en
+          ? `The Executive Council is not listed here yet: we will only add it once read on an official Island source.`
+          : `Le Conseil exécutif n'est pas encore inscrit ici : on ne le mettra qu'une fois lu sur une source officielle de l'Île.`)
+        : en
+        ? `Prince Edward Island’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${SOURCE_CABINET}.`
+        : `Le Conseil exécutif de l’Île-du-Prince-Édouard compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0])} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(en && x[3] === 'NPD' ? 'NDP' : x[3])})</span>`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
@@ -806,16 +813,16 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Nova Scotia’s House of Assembly in plain language — DossierPEI", "Follow Nova Scotia’s House of Assembly in plain language: bills and their stages, how each MLA voted, and the Executive Council."],
-  "/ministres": ["Nova Scotia’s Executive Council and MLAs — DossierPEI", "Who sits on Nova Scotia’s Executive Council: each minister and their portfolios, then the 56 MLAs of the House of Assembly, party by party."],
-  "/projets-de-loi": ["Nova Scotia bills — DossierPEI", "Bills before Nova Scotia’s House of Assembly, with their actual stage, the date of each reading and a link to the official text on nslegislature.ca."],
-  "/votes": ["Recorded divisions in Nova Scotia — DossierPEI", "Recorded divisions of Nova Scotia’s House of Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
-  "/represente-ta-ville": ["Represent your city — DossierPEI", "Put your city council’s decisions in plain language on DossierPEI: how it works, what it costs, and the price for every Nova Scotia city."],
-  "/nouvelles-lois": ["New laws in Nova Scotia, month by month — DossierPEI", "Every Nova Scotia law given Royal Assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/lexique": ["House of Assembly glossary — DossierPEI", "First reading, royal assent, recorded division: the vocabulary of Nova Scotia’s House of Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help replace AI summaries of Nova Scotia bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/": ["Prince Edward Island’s Legislative Assembly in plain language — DossierPEI", "Follow Prince Edward Island’s Legislative Assembly in plain language: bills and their stages, how each MLA voted, and the Executive Council."],
+  "/ministres": ["Prince Edward Island’s Executive Council and MLAs — DossierPEI", "Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party."],
+  "/projets-de-loi": ["Prince Edward Island bills — DossierPEI", "Bills before Prince Edward Island’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.pe.ca."],
+  "/votes": ["Recorded divisions in Prince Edward Island — DossierPEI", "Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
+  "/represente-ta-ville": ["Represent your city — DossierPEI", "Put your city council’s decisions in plain language on DossierPEI: how it works, what it costs, and the price for every Prince Edward Island city."],
+  "/nouvelles-lois": ["New laws in Prince Edward Island, month by month — DossierPEI", "Every Prince Edward Island law given Royal Assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/lexique": ["Legislative Assembly glossary — DossierPEI", "First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help replace AI summaries of Prince Edward Island bills with summaries written and reviewed by people, on r/DossierCanada."],
   "/regles": ["DossierPEI’s sourcing rules — DossierPEI", "DossierPEI’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierPEI", "What changes on DossierPEI, an independent citizen site that makes Nova Scotia’s House of Assembly readable, and who is behind it."],
+  "/sources": ["Site updates — DossierPEI", "What changes on DossierPEI, an independent citizen site that makes Prince Edward Island’s Legislative Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {
