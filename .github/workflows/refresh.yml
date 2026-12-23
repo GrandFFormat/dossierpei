@@ -28,19 +28,15 @@
 # Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages
 # dont le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans <clé>.txt).
 
-name: Rafraîchissement des données (horaire à décider)
+name: Rafraîchissement des données
 
 on:
-  # HORAIRE ÉTEINT, EN ATTENTE DE LA DÉCISION DE MARTIN (22 déc. 2026). Le guide prévoit un robot
-  # DU LUNDI pour une nouvelle province. Je propose plutôt tous les jours (raison ci-dessus : une
-  # source qui s'efface, et un seul échec qui coûterait la semaine), mais c'est son appel, pas le
-  # mien. Rien n'est perdu en attendant : au 22 déc., les quatre PDF en ligne sont encore ceux du
-  # 1er au 4 déc. — la Chambre n'a pas siégé depuis.
-  #   tous les jours    : - cron: '0 3 * * *'
-  #   le lundi seulement: - cron: '0 3 * * 1'
-  # schedule:
-  #   - cron: '0 3 * * *'
-  workflow_dispatch: {} # lancement à la main (bouton « Run workflow ») — le seul actif pour l'instant
+  # TOUS LES JOURS À 03:00 UTC — tranché par Martin le 23 déc. 2026. Le guide prévoit un robot du
+  # lundi pour une nouvelle province ; ici la source s'efface d'elle-même (voir plus haut), donc on
+  # passe tous les jours pour avoir sept chances d'attraper chaque séance.
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch: {} # lancement à la main (bouton « Run workflow »)
 
 permissions:
   contents: write
