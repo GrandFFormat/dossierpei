@@ -182,7 +182,7 @@ function renderArchivesNote(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
-    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de l’Île-du-Prince-Édouard",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"Aucune loi n’est listée ici pour l’instant. Le Feuillet des travaux, seule source du site, ne dit pas quand un projet est sanctionné.",
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois de l’Île-du-Prince-Édouard",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"Aucune loi n’est listée ici pour l’instant. Le Feuillet des travaux, seule source du site, ne dit pas si un projet a été sanctionné.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député·e",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
@@ -219,7 +219,7 @@ const translations = {
     'footer.source':"Code source",
   },
   en: {
-    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Prince Edward Island's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"No law is listed here for now. The Order Paper, this site’s only source, does not say when a bill receives Royal Assent.",
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Prince Edward Island's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"No law is listed here for now. The Order Paper, this site’s only source, does not say whether a bill has received Royal Assent.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
     'signales.avis':"<b>No online petition on this site.</b> To petition the Legislative Assembly, go through your MLA: what the Assembly accepts has not been read at the source yet. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
     'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
@@ -253,21 +253,21 @@ const translations = {
     'ph.searchMinistres':"Name, riding, party…",
     'ph.searchBills':"Number, title or keyword…",
     // Refonte brutaliste — heroes de vues et bandes explicatives
-    'hero.l1':"Who sits,",
-    'hero.l2':"who legislates,",
-    'hero.l3':"who votes what.",
-    'hero.manifesto':"The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
+    'hero.l1':"The Island’s",
+    'hero.l2':"bills,",
+    'hero.l3':"stage by stage.",
+    'hero.manifesto':"The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b>, <b>with no judgment and no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
     'hero.cta':"Explore →",
     'hero.cta2':"The members",
     'projhero.l1':"Bills,",
     'projhero.l2':"step by step.",
-    'projhero.sub':"Every bill with its number, its sponsor and the next stage written on the Assembly’s Order Paper. <b>The full text is not one click away: the Assembly publishes the texts as PDFs, but with no list to find them.</b>",
+    'projhero.sub':"Every bill with its number, its sponsor and the next stage written on the Assembly’s Order Paper. <b>This site does not link to the bills’ texts: the Assembly publishes them as PDFs, with no list to find them.</b>",
     'votehero.l1':"Who voted",
     'votehero.l2':"for or against.",
     // Les deux pages tant que rien n'y est relevé (scripts/build-section-pages.js, SANS_ELUS et SANS_VOTES).
     'votehero.vide':"No recorded division has been collected here yet. The Order Paper, this site’s only source, does not give votes.",
-    'minhero.vide':"The list of ministers and MLAs is not online yet. It will be added once read on an official Island source.",
-    'brand.devise':"Who sits, who legislates, who votes what",
+    'minhero.vide':"The list of ministers and MLAs is not online. The official pages that carry it are behind a bot wall, which we do not work around.",
+    'brand.devise':"The Island’s bills, stage by stage",
     'votehero.sub':"The recorded divisions as read in the Hansard, as is. We don't interpret — we show. The Hansard names only those who rise: anyone in neither column may be on official business, ill, held up elsewhere, or may have chosen not to rise. Nothing tells them apart.",
     'minhero.l1':"Executive Council",
     'minhero.l2':"& the whole Assembly.",
@@ -286,7 +286,7 @@ const translations = {
     'chexp.p2.dissous':"<b>An account (email) is required</b> — one request per person, no anonymous requests. The Assembly is dissolved: these bills died on the order paper. Requests are still recorded and counted — when it returns on 17 November, they will show what people wanted explained.",
     'lire.h':"How to read a vote",
     'lire.1.h':"Recorded division",
-    'lire.1.p':"Each MLA stands and their choice is recorded in the Hansard of the Legislative Assembly. It's the only kind of vote that can be attributed to a person.",
+    'lire.1.p':"Each MLA takes a side and their choice is recorded under their name. It's the only kind of vote that can be attributed to a person.",
     'lire.2.h':"Passed ≠ law",
     'lire.2.p':"A winning vote moves the bill one stage forward. It only becomes law after assent by the Lieutenant-Governor.",
     'lire.3.h':"Party line",
@@ -347,15 +347,14 @@ const translations = {
     'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent and the bill formally becomes a law of Prince Edward Island.",
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MLAs.",
-    'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee’s official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister’s office or public servants.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA’s name and choice are written down, unlike a voice vote, where nothing is attributed to anyone. None has been collected on this site yet: the Order Paper does not give them.",
+    'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee’s official process: you know who is speaking and on what subject. <b>Lobbying</b> goes through direct contact: meetings, calls or emails with a minister, a minister’s office or public servants.",
+    'lex.7.t':"Recorded division (recorded vote)", 'lex.7.d':"A vote where each MLA’s name and choice are written down, unlike a voice vote, where nothing is attributed to anyone. None has been collected on this site yet: the Order Paper does not give them.",
     'lex.8.t':"Journals", 'lex.8.d':"The official record of the House’s daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site does not use it for now.",
     'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Journals, which only record the decisions. In Prince Edward Island the Hansard comes out as a PDF, one file per sitting. There is no public index of those files: you cannot browse them, only open the one whose address you already know.",
     'lex.10.t':"House leader", 'lex.10.d':"The MLA responsible for organizing their group’s proceedings at the Assembly, a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
-    'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn’t the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
     // Who's involved
-    'pers.sub':"The public roles around the Assembly",
+    'pers.sub':"This list has not been filled in yet",
     'pers.g1':"Inside the Assembly",
     // Î.-P.-É. (22 déc. 2026) : les six fiches de titulaires et la section du lobbyisme ont été
     // retirées du gabarit (c'étaient celles de la Nouvelle-Écosse) ; leurs chaînes anglaises partent
@@ -367,7 +366,7 @@ const translations = {
     'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
-    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, sponsor and next stage. The Assembly overwrites the file at every sitting, so we keep our own copies.<br><b style=\"color:var(--ink)\">What is missing</b> — no official text and no summary: the Assembly publishes the texts as PDFs, but with no list to find them. No votes, ministers or MLAs either: the Order Paper does not list them. The Assembly’s site and the government’s are behind a bot wall, which blocks the official lists. We read what is open, nothing more.",
+    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b>: assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, sponsor and next stage. The Assembly replaces these files from one sitting week to the next, so we keep our own copies.<br><b style=\"color:var(--ink)\">What is missing</b>: no official text and no summary: the Assembly publishes the texts as PDFs, but with no list to find them. No votes, ministers or MLAs either: the Order Paper does not list them. The Assembly’s site and the government’s are behind a bot wall, which blocks the official lists. We read what is open, nothing more.",
     'apropos.missing.h':"What's missing for a real production site",
     'apropos.missing.p':"1. <b style=\"color:var(--ink)\">A backend that queries these sources automatically</b> (e.g. a scheduled task that re-reads the vote registry and the bill feed every day) and writes them to a real database.<br>2. <b style=\"color:var(--ink)\">Hosting</b> for this backend and database (e.g. Vercel + Supabase/Postgres, or a classic Node server).<br>3. <b style=\"color:var(--ink)\">The by-MNA vote detail</b>, to be extracted from the official registry — the single biggest missing piece for fully answering \u201cwho voted for what.\u201d<br>4. <b style=\"color:var(--ink)\">An attendance proxy</b>: the Assembly doesn't publish attendance as such; the best public indicator is an MNA's participation rate in recorded votes (the method used by media outlets such as Radio-Canada and The Canadian Press).",
     'apropos.claude.p':"I can write this backend and help you deploy it when you're ready — this is exactly the kind of project where <b style=\"color:var(--ink)\">Claude Code</b> is especially useful, because it can work directly inside a repository, run sync scripts, and iterate on deployment with you.",
@@ -424,8 +423,8 @@ const translations = {
     'bd.intro3':"Welcome to dossierpei.ca, your first step into democracy!",
     'bd.mot1':"If we want people to understand politics, politics has to be put in their words.",
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
-    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierPEI.",
-    'bd.mot4':"I’ve also given people a glossary that explains the basics of political jargon.",
+    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born. DossierPEI followed, with no summaries for now.",
+    'bd.mot4':"I also added a glossary that explains political jargon in plain words.",
     'bd.linkedin':"Find me on LinkedIn ↗",
     'h.petitionsrecent':"Petitions open right now",
     'apercu.petitions.sub':"Click the \u201cPetitions\u201d tab for the full list",
@@ -453,11 +452,11 @@ const translations = {
     'archhero.l2':"legislature by legislature.",
     'archhero.sub':"Bills and recorded votes of past legislatures, as they stood at the last sitting. <b>Nothing changes afterwards.</b>",
     'arch.min.p':"One profile per minister of the 43rd Legislature (2022-2026): roles, bills sponsored and vote attendance.",
-    'projets.tousvotes':"All recorded votes, motions included →",
+    'projets.tousvotes':"All recorded divisions, motions included →",
     'sujet.regles':"DossierPEI's sourcing rules",
     'regleshero.l1':"The rules,",
     'regleshero.l2':"in black and white.",
-    'regleshero.sub':"The site only publishes what the Legislative Assembly itself has published. <b>And it says plainly what is missing.</b>",
+    'regleshero.sub':"The site’s data comes only from what the Legislative Assembly itself has published. <b>And the site says plainly what is missing.</b>",
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
@@ -465,7 +464,7 @@ const translations = {
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
-    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: ten seconds between two reads on assembly.pe.ca, which its robots.txt does not ask for. We never work around a CAPTCHA or an anti-bot protection.",
+    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: ten seconds between two reads on assembly.pe.ca. The site does not require it. We never work around a CAPTCHA or an anti-bot protection.",
     'regles.8.h':"The official text always prevails",
     'regles.8.p':"The Assembly’s document always prevails. The site is independent and has no official status.",
     'regles.9.h':"We explain what is missing",
@@ -490,12 +489,12 @@ const translations = {
     'benevoles.2.h':"Make a post on r/DossierCanada",
     'benevoles.2.p':"Put the province and the bill number in the title, for example “Prince Edward Island – Bill 12”. In the post, write your summary in a few short bullet points: what the bill changes and who it affects, without saying whether it is a good idea. Include the address of the official text.",
     'benevoles.3.h':"We check it, then publish it",
-    'benevoles.3.p':"Your text is checked by AI: every statement is compared with the official text whose address you gave. If it is accurate, it is published on the site, with your username.",
+    'benevoles.3.p':"Your text is checked by AI: every statement is compared with the official text whose address you gave. If it is accurate, it is published on the site, with your Reddit username.",
     'benevoles.cta':"Go to r/DossierCanada",
     'benevoles.liste.h':"The volunteers",
     'benevoles.liste.p':"No names yet. The first accepted summary will start this list. Volunteers write in their own name and do not speak for the site. You can have your name removed at any time.",
     // N.-B. : la bande des projets les plus consultés (3 déc. 2026).
-    'signales.vues':"The bill pages visited most over the last 30 days. Visits are counted without cookies and nothing about you is kept. This is not an official measure. Until there are enough visits, the latest bills to move on the Order Paper complete the list, marked “Recent”.",
+    'signales.vues':"The bill pages visited most over the last 30 days. This counter adds up visits, without cookies and without knowing who you are. When there are too few, the latest bills to move on the Order Paper complete the list, marked “Recent”.",
     'regles.suite':"These rules apply everywhere on the site. Follow what changes in the <a href=\"/sources\">site updates</a>. All the content on the site is free.",   // N.-B. : sans abonnement
     'fil.introuvable':"Page not found",
     'sujet.introuvable':"Page not found",
@@ -545,7 +544,7 @@ const translations = {
     'mission.assnat.2':"The complete, legally authoritative source for everything",
     'mission.assnat.3':"Neutral — never compares or summarizes",
     'mission.site.tag':"What this site tries to do",
-    'mission.site.1':"Organizes everything by bill: one page, its next stage",
+    'mission.site.1':"Organizes everything by bill: one page each, with its next stage",
     'mission.site.2':"Translates the jargon into plain language (see the Glossary)",
     'mission.site.3':"Lets you follow what affects you, with no judgment or verdict",
     'intro.compact.text':"Independent citizen-run site · Our mission",
@@ -979,7 +978,7 @@ function displayStep(step){
 }
 // Î.-P.-É. (23 déc. 2026) : UNE seule formule partout. Le Feuillet donne l'étape À VENIR ; l'accueil
 // affichait l'étape franchie à un endroit et l'étape à venir à un autre, pour le même projet.
-const ETAPES_FEUILLET = { deuxieme: ['deuxième lecture', 'second reading'], comite: ['comité', 'committee'], troisieme: ['troisième lecture', 'third reading'] };
+const ETAPES_FEUILLET = { deuxieme: ['deuxième lecture', 'second reading'], comite: ['étude en comité', 'committee'], troisieme: ['troisième lecture', 'third reading'] };
 function etapeProjet(b, isEn){
   const e = ETAPES_FEUILLET[b.etapeAttendue];
   if(!e) return (isEn ? stepsEn : steps)[Math.max(0, (displayStep(b.step) || 1) - 1)];
@@ -989,7 +988,8 @@ function etapeProjet(b, isEn){
 }
 // L'étiquette d'un projet : « Sorti du Feuillet » quand il n'y est plus, car on ne sait pas pourquoi.
 const statutProjet = (b) => b.absentDepuis && b.status === 'encours'
-  ? (currentLang === 'en' ? 'Off the Order Paper' : 'Sorti du Feuillet') : statusLabel(b.status, b.step);
+  ? (currentLang === 'en' ? 'Off the Order Paper' : 'Sorti du Feuillet')
+  : b.status === 'encours' ? (currentLang === 'en' ? 'On the last Order Paper' : 'Au dernier Feuillet') : statusLabel(b.status, b.step);
 const classeStatutProjet = (b) => b.absentDepuis && b.status === 'encours' ? 'status-glace' : statusClass(b.status);
 // « 1er décembre 2026 » / « December 1, 2026 ».
 const MOIS_PROJET = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -1854,7 +1854,7 @@ async function mdRefonte(isEn, quota){
   const nVilles = currentUser ? (quota?.parties?.villes || 0) : 0;
   const compteur = (cls, n, t) => `<div class="mdr-compteur ${cls}"><span class="mdr-nb">${n}</span><span class="mdr-lib">${t}</span></div>`;
   zc.innerHTML = compteur('mdr-bleu', nLois, isEn ? 'Bills' : 'Projets de loi')
-    + compteur('mdr-ocre', nElus, isEn ? 'Members' : 'Élu·e·s')
+    + (nElus || stats?.ministres ? compteur('mdr-ocre', nElus, isEn ? 'Members' : 'Élu·e·s') : '')   // aucune liste d'élu·e·s encore
     + compteur('mdr-vert', nVilles, isEn ? 'City projects' : 'Projets de ville');
 
   const aDesSuivis = nLois + nElus + nVilles > 0;
@@ -1871,7 +1871,7 @@ async function mdRefonte(isEn, quota){
     debut.innerHTML = `<h2 class="mdr-h2">${isEn ? 'Getting started' : 'Pour commencer'}</h2>
       <div class="mdr-cartes">
         ${carte(1, isEn ? 'A bill' : 'Un projet de loi', isEn ? 'An alert at every stage' : 'Une alerte à chaque étape', [['/projets-de-loi', isEn ? 'Choose a bill →' : 'Choisir un projet →']])}
-        ${carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon ou ma député·e →']])}
+        ${!stats?.ministres ? '' : carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon ou ma député·e →']])}
         ${''/* N.-B. (Martin) : pas de carte « Un projet de ville » (Québec ou Montréal) */}
       </div>`;
   }
@@ -3085,7 +3085,7 @@ function renderAccountBox(){
         <input type="email" id="accountEmailInput" placeholder="${isEn ? 'Your email' : 'Votre courriel'}">
         <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()">${isEn ? 'Send magic link' : 'Envoyer un lien de connexion'}</button>
       </div>
-      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to sync the ministers, MLAs, and bills you follow across devices.' : 'Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.'}</div>
+      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to find the bills you follow on all your devices.' : 'Connectez-vous pour retrouver les projets de loi que vous suivez sur tous vos appareils.'}</div>
     `;
     const champ = document.getElementById('accountEmailInput');
     if(champ && saisie) champ.value = saisie;
@@ -4263,14 +4263,14 @@ function billCard(b, ctx){
       <div class="bill-summary" id="${domId}" data-bill="${b.id}">
         <div class="bill-open-grid">
           <div>
-            <div class="open-label">${b.aResume ? (isEn ? 'What it does, plainly' : 'Ce que ça fait, en clair') : (isEn ? 'What we know' : 'Ce qu’on sait')}</div>
+            <div class="open-label">${b.aResume ? (isEn ? 'What it does, plainly' : 'Ce que ça fait, en clair') : (isEn ? 'Summary' : 'Le résumé')}</div>
             ${b.omnibus ? `<p class="omnibus-avis">${isEn ? `<strong>Omnibus bill:</strong> it changes ${b.nbLois || 'several'} laws and regulations, and its title names only part of them. The summary below covers them all, law by law.` : `<strong>Projet omnibus :</strong> il modifie ${b.nbLois || 'plusieurs'} lois et règlements, et son titre n’en nomme qu’une partie. Le résumé ci-dessous les couvre toutes, loi par loi.`}</p>` : ''}
             <div class="bill-summary-body"></div>
             ${b.aResume ? `<p class="src-note">${b.summaryAiGenerated ? (isEn ? '⚙ AI-generated summary of the bill as introduced — may not reflect amendments made since.' : '⚙ Résumé généré par IA à partir du texte tel que présenté — peut ne pas refléter les amendements adoptés depuis.') : srcNote}</p>` : ''}
           </div>
           <div class="bill-open-side">
             <div class="open-label side">${lastActivityLabel}</div>
-            <div class="last-event-box">${lastActivityValue}${note ? ` — ${note}` : ''}</div>
+            <div class="last-event-box">${note && !b.absentDepuis ? note : `${lastActivityValue}${note ? `. ${note}` : ''}`}</div>
             ${url ? `<a class="bill-more" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t('btn.viewFull')}</a>` : ''}
             ${followRow}
             ${flagRow}
@@ -4821,7 +4821,7 @@ function renderBills(keyword){
   // au-dessus de 10 cartes laisse croire à un bogue d'affichage.
   if(noteEl){
     const combien = visibles.length < list.length ? `${visibles.length} / ${list.length}` : `${list.length}`;
-    noteEl.textContent = `${combien} ${isEn ? 'shown · click a card → details' : 'affiché·s · cliquez une carte → sa fiche'}`;
+    noteEl.textContent = `${combien} ${isEn ? 'bills · click a card for details' : 'projets · cliquez sur une carte pour ouvrir sa fiche'}`;
   }
 }
 

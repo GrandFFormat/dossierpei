@@ -114,7 +114,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Les projets de loi de l’Île, étape par étape</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -246,15 +246,15 @@ function goToFederal(evt){
              dla place au triangles ». Les trois lignes étaient sous le titre, dans le panneau
              coloré ; l'emblème du drapeau a maintenant ce coin pour lui seul. -->
         <p class="hero-devise">
-          <span data-i18n="hero.l1">Qui siège,</span>
-          <span class="hero-outline" data-i18n="hero.l2">qui légifère,</span>
-          <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
+          <span data-i18n="hero.l1">Les projets de loi</span>
+          <span class="hero-outline" data-i18n="hero.l2">de l’Île,</span>
+          <span class="hero-blue" data-i18n="hero.l3">étape par étape.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b>, <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
         <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
-        <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
+        <a class="hero-cta hero-cta-ligne" id="ctaElus" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
       </div>
     </div>
 
@@ -286,7 +286,7 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n’est gardé sur vous. Ce n’est pas une mesure officielle. Tant qu’il y a peu de visites, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Ce compteur additionne les visites, sans témoin et sans savoir qui vous êtes. S’il y en a trop peu, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
     <p class="nb-agir" id="agirDepute"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
     </div>
@@ -367,7 +367,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">Ce site essaie de faire</span>
             <ul>
-              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche, sa prochaine étape</li>
+              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche chacun, avec la prochaine étape</li>
               <li data-i18n="mission.site.2">Traduit le jargon en langage clair (voir le Lexique)</li>
               <li data-i18n="mission.site.3">Vous laisse suivre ce qui vous touche, sans jugement ni verdict</li>
             </ul>
@@ -478,7 +478,7 @@ function goToFederal(evt){
         <span data-i18n="projhero.l1">Projets de loi,</span>
         <span class="hero-outline" data-i18n="projhero.l2">suivis pas à pas.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l’Assemblée. <b>Le texte intégral n’est pas à un clic : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver.</b></p>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l’Assemblée. <b>Le site ne donne pas le texte des projets : l’Assemblée les publie en PDF, sans liste pour les trouver.</b></p>
       <!-- La date du dernier Feuillet des travaux lu. Écrite par scrapers/build-frontend-data.js
            (billsAvis) et posée par dq.js : le Feuillet est figé entre deux séances, donc tout
            chiffre de cette page décrit cette date-là, pas aujourd'hui. -->
@@ -511,7 +511,7 @@ function goToFederal(evt){
     </div>
     <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
          comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
+    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominatifs, motions comprises →</a></p>
 
     <!-- Titre de résultats (change avec le filtre actif) -->
     <div class="section-head min-group-head" id="billsResultHead">
@@ -563,8 +563,8 @@ function goToFederal(evt){
       <h2 data-i18n="lire.h">Comment lire un vote</h2>
       <div class="lire-grid">
         <div class="lire-box">
-          <h3 data-i18n="lire.1.h">Vote nominal</h3>
-          <p data-i18n="lire.1.p">Chaque député·e se lève et son choix est consigné au Hansard de l'Assemblée. C'est le seul type de vote qu'on peut attribuer à une personne.</p>
+          <h3 data-i18n="lire.1.h">Vote nominatif</h3>
+          <p data-i18n="lire.1.p">Chaque député·e se prononce et son choix est noté à son nom. C'est le seul type de vote qu'on peut attribuer à une personne.</p>
         </div>
         <div class="lire-box">
           <h3 data-i18n="lire.2.h">Adopté ≠ loi</h3>
@@ -572,7 +572,7 @@ function goToFederal(evt){
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Ligne de parti</h3>
-          <p data-i18n="lire.3.p">Un vote nominatif montre qui s’est levé de chaque côté, nom par nom. Il ne dit pas si la personne a suivi son parti ou non.</p>
+          <p data-i18n="lire.3.p">Un vote nominatif montre qui s’est levé de chaque côté, nom par nom. Il ne dit pas si la personne a suivi son parti.</p>
         </div>
       </div>
     </div>
@@ -667,7 +667,7 @@ function goToFederal(evt){
         <span data-i18n="nlhero.l1">Ce qui a changé,</span>
         <span class="hero-outline" data-i18n="nlhero.l2">mois par mois.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="nlhero.sub">Aucune loi n’est listée ici pour l’instant. Le Feuillet des travaux, seule source du site, ne dit pas quand un projet est sanctionné.</p>
+      <p class="view-hero-sub" data-i18n="nlhero.sub">Aucune loi n’est listée ici pour l’instant. Le Feuillet des travaux, seule source du site, ne dit pas si un projet a été sanctionné.</p>
     </div>
     <!--PRERENDU:nouvellesLois-->
   </section>
@@ -696,7 +696,7 @@ function goToFederal(evt){
         <input type="email" id="accountEmailInput" placeholder="Votre courriel" disabled>
         <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()" disabled>Envoyer un lien de connexion</button>
       </div>
-      <div class="account-note" id="accountStatusNote">Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.</div>
+      <div class="account-note" id="accountStatusNote">Connectez-vous pour retrouver les projets de loi que vous suivez sur tous vos appareils.</div>
     </div>
     <div id="adminFlagCounts"></div>
     <!-- Les messages de « Ce qui vous préoccupe », admins seulement (renderAdminPreoccupations). -->
@@ -709,7 +709,7 @@ function goToFederal(evt){
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l’Assemblée</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Cette liste n’est pas encore remplie</div></div></div>
 
     <div id="body-personnes">
 
@@ -795,12 +795,12 @@ function goToFederal(evt){
         <dd data-i18n="lex.14.d">Un texte qu’un organisme, une entreprise ou un·e citoyen·ne soumet à un comité de l’Assemblée pour dire ce qu’il pense d’un projet de loi ou d’un sujet à l’étude : ce qu’il appuie, ce qu’il faudrait changer, ce qui l’inquiète. Certains sont invités à venir le présenter devant les député·e·s.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
+        <dt data-i18n="lex.15.t">Mémoire ou lobbyisme ?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires.</dd>
+        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, mais pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> passe par des contacts directs : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
+        <dt data-i18n="lex.7.t">Vote nominatif (ou par appel nominal)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
         <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés, contrairement à un vote de vive voix, où rien n’est attribué à personne. Aucun n’est encore relevé sur ce site : le Feuillet des travaux n’en donne pas.</dd>
       </div>
@@ -824,13 +824,8 @@ function goToFederal(evt){
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
         <dd data-i18n="lex.11.d">La personne élue qui s’assure que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
       </div>
-      <div class="lexique-item">
-        <dt data-i18n="lex.12.t">Ministre associé·e / Ministre responsable de</dt>
-        <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.12.d">Un·e ministre qui n’est pas à la tête d’un ministère, mais qui a la charge officielle d’un dossier précis à l’intérieur ou en marge de celui-ci.</dd>
-      </div>
-      <!-- « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
-           n'affiche aucune présence, et rien à l'Île n'appuyait la seconde définition. -->
+      <!-- « Ministre associé·e » (lex.12), « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
+           n'affiche aucune présence, et rien à l'Île n'appuyait les deux autres définitions. -->
     </dl>
     </div>
 
@@ -844,8 +839,8 @@ function goToFederal(evt){
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
       <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p">
-        <b style="color:var(--ink)">Projets de loi</b> — assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L’Assemblée écrase le fichier à chaque séance, alors on garde nos propres copies.<br>
-        <b style="color:var(--ink)">Ce qui manque</b> — pas de texte officiel ni de résumé : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver. Pas de votes, de ministres ni de député·e·s non plus : le Feuillet n’en donne pas la liste. Le site de l’Assemblée et celui du gouvernement sont protégés par un pare-robot, qui bloque les listes officielles. On lit ce qui est ouvert, rien de plus.
+        <b style="color:var(--ink)">Projets de loi</b> : assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L’Assemblée remplace ces fichiers d’une semaine de séance à l’autre, alors on garde nos propres copies.<br>
+        <b style="color:var(--ink)">Ce qui manque</b> : pas de texte officiel ni de résumé : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver. Pas de votes, de ministres ni de député·e·s non plus : le Feuillet n’en donne pas la liste. Le site de l’Assemblée et celui du gouvernement sont protégés par un pare-robot, qui bloque les listes officielles. On lit ce qui est ouvert, rien de plus.
       </p>
     </div>
 
@@ -870,7 +865,7 @@ function goToFederal(evt){
         <span data-i18n="regleshero.l1">Les règles,</span>
         <span class="hero-outline" data-i18n="regleshero.l2">noir sur blanc.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce que l’Assemblée législative a elle-même publié. <b>Et il dit clairement ce qui manque.</b></p>
+      <p class="view-hero-sub" data-i18n="regleshero.sub">Les données du site viennent seulement de ce que l’Assemblée législative a elle-même publié. <b>Et le site dit clairement ce qui manque.</b></p>
     </div>
     <ol class="regles-liste">
       <li class="regle">
@@ -887,7 +882,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
-        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : dix secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots.</p>
+        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : dix secondes entre deux lectures sur assembly.pe.ca. Le site ne l’exige pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>
@@ -926,7 +921,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="benevoles.3.h">On vérifie, puis on publie</span></h2>
-        <p data-i18n="benevoles.3.p">Votre texte est vérifié par IA : chaque affirmation est comparée au texte officiel dont vous avez donné l’adresse. S’il est exact, il est publié sur le site, avec votre nom d’utilisateur.</p>
+        <p data-i18n="benevoles.3.p">Votre texte est vérifié par IA : chaque affirmation est comparée au texte officiel dont vous avez donné l’adresse. S’il est exact, il est publié sur le site, avec votre pseudo Reddit.</p>
       </li>
     </ol>
     <p class="benevoles-action"><a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener" data-i18n="benevoles.cta">Aller sur r/DossierCanada</a></p>
@@ -961,7 +956,7 @@ function goToFederal(evt){
     </div>
 
     <div class="p404-carte">
-      <div class="p404-surtitre" data-i18n="p404.vote.sur">Vote par appel nominal</div>
+      <div class="p404-surtitre" data-i18n="p404.vote.sur">Vote nominatif</div>
       <p class="p404-motion" data-i18n="p404.vote.motion">« Que cette page existe. »</p>
       <ul class="p404-decompte">
         <li><b>0</b><span data-i18n="p404.pour">Pour</span></li>
@@ -1072,8 +1067,8 @@ function goToFederal(evt){
       <div class="createur-mot">
         <p class="createur-lead" data-i18n="bd.mot1">Si on veut que les gens comprennent la politique, il faut la ramener à leur niveau.</p>
         <p data-i18n="bd.mot2">Quand j'ai voulu m'y intéresser, en plus de ne pas connaître le jargon, les projets de loi tenaient en deux lignes… et cinquante PDF. Le commun des mortels passait son chemin.</p>
-        <p data-i18n="bd.mot3">J'ai eu l'idée de me servir de l'intelligence artificielle pour, d'abord, analyser tout ça et ensuite le vulgariser. C'est comme ça que DossierQuébec est né, puis DossierPEI.</p>
-        <p data-i18n="bd.mot4">J’ai aussi mis à la disposition des gens un lexique qui explique les fondements du jargon politique.</p>
+        <p data-i18n="bd.mot3">J'ai eu l'idée de me servir de l'intelligence artificielle pour, d'abord, analyser tout ça et ensuite le vulgariser. C'est comme ça que DossierQuébec est né. DossierPEI a suivi, sans résumés pour l'instant.</p>
+        <p data-i18n="bd.mot4">J’ai aussi ajouté un lexique qui explique le jargon politique en mots simples.</p>
         <!-- Martin (17 déc. 2026) : son profil LinkedIn, sous son mot. rel="me" dit aux
              moteurs et aux IA que la personne du site et celle du profil sont la même. -->
         <p class="createur-lien"><a href="https://www.linkedin.com/in/martin-archambault-0bbb972a/" rel="me noopener" target="_blank" data-i18n="bd.linkedin">Me joindre sur LinkedIn ↗</a></p>
@@ -1136,7 +1131,7 @@ const ministers = [];
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-23T12:50:33.579Z */
+   Généré le 2026-12-23T13:05:46.769Z */
 const bills = [
   {
     "id": 6703043,
@@ -2043,7 +2038,7 @@ const deputeEmails = {};
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de data/motions.json
    et data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-23T12:50:19.160Z */
+   Généré le 2026-12-23T13:05:46.837Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

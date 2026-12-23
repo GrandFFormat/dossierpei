@@ -37,7 +37,7 @@
 })();
 </script>
 <title>L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI</title>
-<meta name="description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
+<meta name="description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard : les projets de loi inscrits au Feuillet des travaux, leur parrain et leur prochaine étape.">
 <link rel="canonical" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI">
-<meta property="og:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
+<meta property="og:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard : les projets de loi inscrits au Feuillet des travaux, leur parrain et leur prochaine étape.">
 <meta property="og:url" content="https://dossierpei.ca/">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI">
-<meta name="twitter:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
+<meta name="twitter:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard : les projets de loi inscrits au Feuillet des travaux, leur parrain et leur prochaine étape.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -81,7 +81,7 @@
       "@id": "https://dossierpei.ca/#site",
       "name": "DossierPEI",
       "url": "https://dossierpei.ca/",
-      "description": "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.",
+      "description": "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard : les projets de loi inscrits au Feuillet des travaux, leur parrain et leur prochaine étape.",
       "inLanguage": "fr-CA",
       "publisher": {
         "@id": "https://dossierpei.ca/#organisation"
@@ -134,7 +134,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Les projets de loi de l’Île, étape par étape</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -266,15 +266,15 @@ function goToFederal(evt){
              dla place au triangles ». Les trois lignes étaient sous le titre, dans le panneau
              coloré ; l'emblème du drapeau a maintenant ce coin pour lui seul. -->
         <p class="hero-devise">
-          <span data-i18n="hero.l1">Qui siège,</span>
-          <span class="hero-outline" data-i18n="hero.l2">qui légifère,</span>
-          <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
+          <span data-i18n="hero.l1">Les projets de loi</span>
+          <span class="hero-outline" data-i18n="hero.l2">de l’Île,</span>
+          <span class="hero-blue" data-i18n="hero.l3">étape par étape.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b>, <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
         <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
-        <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
+        <a class="hero-cta hero-cta-ligne" id="ctaElus" hidden href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
       </div>
     </div>
 
@@ -306,7 +306,7 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n’est gardé sur vous. Ce n’est pas une mesure officielle. Tant qu’il y a peu de visites, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Ce compteur additionne les visites, sans témoin et sans savoir qui vous êtes. S’il y en a trop peu, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
     <p class="nb-agir" id="agirDepute" hidden><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
     </div>
@@ -395,7 +395,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">Ce site essaie de faire</span>
             <ul>
-              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche, sa prochaine étape</li>
+              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche chacun, avec la prochaine étape</li>
               <li data-i18n="mission.site.2">Traduit le jargon en langage clair (voir le Lexique)</li>
               <li data-i18n="mission.site.3">Vous laisse suivre ce qui vous touche, sans jugement ni verdict</li>
             </ul>

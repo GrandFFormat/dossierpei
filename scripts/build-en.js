@@ -119,7 +119,7 @@ export function construirePagesAnglaises() {
     for (const [sel, texteEn] of Object.entries({
       '#challengedTitle': 'Most viewed bills', '#promoLienBtn': 'Get the link', '#magicLinkBtn': 'Send a sign-in link',
       '#sortToggle': '↓ Recent activity', '#ministresSortToggle': 'Sort: default order', '#billsResultTitle': 'All bills',
-      '#accountStatusNote': 'Sign in to sync the ministers, MLAs and bills you follow across your devices.',
+      '#accountStatusNote': 'Sign in to find the bills you follow on all your devices.',
     })) $(sel).text(texteEn);
     $('.ticker-text').text('● DossierPEI — independent citizen site · real public data\u00a0\u00a0\u00a0');
     $('#promoEmail').attr({ placeholder: 'Your email', 'aria-label': 'Your email' });

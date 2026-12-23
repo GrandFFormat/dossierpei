@@ -123,7 +123,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
+      <p data-i18n="brand.devise">The Island’s bills, stage by stage</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -260,7 +260,7 @@ function goToFederal(evt){
         <input type="email" id="accountEmailInput" placeholder="Your email" disabled="">
         <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()" disabled="">Send a sign-in link</button>
       </div>
-      <div class="account-note" id="accountStatusNote">Sign in to sync the ministers, MLAs and bills you follow across your devices.</div>
+      <div class="account-note" id="accountStatusNote">Sign in to find the bills you follow on all your devices.</div>
     </div>
     <div id="adminFlagCounts"></div>
     <!-- Les messages de « Ce qui vous préoccupe », admins seulement (renderAdminPreoccupations). -->
@@ -273,7 +273,7 @@ function goToFederal(evt){
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">Where this data comes from</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Who's involved around the Assembly</h2><div class="sub" data-i18n="pers.sub">The public roles around the Assembly</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Who's involved around the Assembly</h2><div class="sub" data-i18n="pers.sub">This list has not been filled in yet</div></div></div>
 
     <div id="body-personnes">
 
@@ -361,10 +361,10 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.15.t">Brief or lobbying?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
-        <dd data-i18n="lex.15.d">Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee’s official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister’s office or public servants.</dd>
+        <dd data-i18n="lex.15.d">Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee’s official process: you know who is speaking and on what subject. <b>Lobbying</b> goes through direct contact: meetings, calls or emails with a minister, a minister’s office or public servants.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.7.t">Recorded vote</dt>
+        <dt data-i18n="lex.7.t">Recorded division (recorded vote)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
         <dd data-i18n="lex.7.d">A vote where each MLA’s name and choice are written down, unlike a voice vote, where nothing is attributed to anyone. None has been collected on this site yet: the Order Paper does not give them.</dd>
       </div>
@@ -388,13 +388,8 @@ function goToFederal(evt){
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">People &amp; roles</span>
         <dd data-i18n="lex.11.d">The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.</dd>
       </div>
-      <div class="lexique-item">
-        <dt data-i18n="lex.12.t">Associate Minister / Minister Responsible for</dt>
-        <span class="lex-badge cat-pers" data-i18n="lexcat.pers">People &amp; roles</span>
-        <dd data-i18n="lex.12.d">A minister who isn’t the main head of a department, but who officially holds responsibility for a specific file within or alongside it.</dd>
-      </div>
-      <!-- « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
-           n'affiche aucune présence, et rien à l'Île n'appuyait la seconde définition. -->
+      <!-- « Ministre associé·e » (lex.12), « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
+           n'affiche aucune présence, et rien à l'Île n'appuyait les deux autres définitions. -->
     </dl>
     </div>
 
@@ -407,7 +402,7 @@ function goToFederal(evt){
 
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Public sources used here</h3>
-      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Bills</b> — assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, sponsor and next stage. The Assembly overwrites the file at every sitting, so we keep our own copies.<br><b style="color:var(--ink)">What is missing</b> — no official text and no summary: the Assembly publishes the texts as PDFs, but with no list to find them. No votes, ministers or MLAs either: the Order Paper does not list them. The Assembly’s site and the government’s are behind a bot wall, which blocks the official lists. We read what is open, nothing more.</p>
+      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Bills</b>: assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, sponsor and next stage. The Assembly replaces these files from one sitting week to the next, so we keep our own copies.<br><b style="color:var(--ink)">What is missing</b>: no official text and no summary: the Assembly publishes the texts as PDFs, but with no list to find them. No votes, ministers or MLAs either: the Order Paper does not list them. The Assembly’s site and the government’s are behind a bot wall, which blocks the official lists. We read what is open, nothing more.</p>
     </div>
 
     </div>

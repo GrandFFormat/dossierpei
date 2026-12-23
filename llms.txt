@@ -6,7 +6,7 @@
 
 - Le site n'est pas une source officielle. En cas d'écart, c'est le document de l’Assemblée législative (assembly.pe.ca) qui fait foi. Citez le Feuillet des travaux avec DossierPEI, pas DossierPEI seul.
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
-- Une seule source pour l'instant, et rien n'est tiré des médias : le Feuillet des travaux (Order Paper) de l’Assemblée législative. Il donne la prochaine étape prévue d'un projet, jamais un résultat.
+- Une seule source pour l'instant : le Feuillet des travaux (Order Paper) de l’Assemblée législative. Rien n'est tiré des médias. Le Feuillet donne la prochaine étape prévue d'un projet, jamais un résultat.
 - Le Feuillet ne dit pas si un projet a été adopté, rejeté, retiré ou sanctionné. Un projet qui en sort n'est donc pas forcément devenu une loi.
 - Les règles complètes : https://dossierpei.ca/regles
 
@@ -14,14 +14,14 @@
 
 - [Projets de loi](https://dossierpei.ca/projets-de-loi): 33 projets de loi de la 3e session de la 67e législature, vus au Feuillet des travaux depuis le 1er décembre 2026 : numéro, titre anglais, parrain, prochaine étape. Aucun résumé, vote, date de lecture ni lien vers le texte. Dernier Feuillet lu : 4 décembre 2026.
 - [Votes nominatifs](https://dossierpei.ca/votes): aucun vote relevé pour l’instant.
-- [Ministres et député·e·s](https://dossierpei.ca/ministres): la liste n’est pas encore en ligne.
+- [Ministres et député·e·s](https://dossierpei.ca/ministres): la liste n’est pas en ligne (un pare-robot protège les pages officielles).
 - [Lexique](https://dossierpei.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
 - [Les règles du site](https://dossierpei.ca/regles): d'où viennent les données et ce que le site s'interdit.
 - [Mises à jour du site](https://dossierpei.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
 
 ## Une page par projet de loi
 
-Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
+Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il peut resservir d'une session à l'autre.
 
 - [Exemple : projet de loi n° 28](https://dossierpei.ca/projets-de-loi/28-67-3): An Act to Amend the Farm Registration and Farm Organizations Funding Act
 - [Plan du site](https://dossierpei.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.

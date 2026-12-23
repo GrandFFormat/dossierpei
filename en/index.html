@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Prince Edward Island’s Legislative Assembly in plain language — DossierPEI</title>
-<meta name="description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
+<meta name="description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills listed on the Order Paper, who sponsors them and what comes next.">
 <link rel="canonical" href="https://dossierpei.ca/en/">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Prince Edward Island’s Legislative Assembly in plain language — DossierPEI">
-<meta property="og:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
+<meta property="og:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills listed on the Order Paper, who sponsors them and what comes next.">
 <meta property="og:url" content="https://dossierpei.ca/en/">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prince Edward Island’s Legislative Assembly in plain language — DossierPEI">
-<meta name="twitter:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
+<meta name="twitter:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills listed on the Order Paper, who sponsors them and what comes next.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -83,7 +83,7 @@
       "@id": "https://dossierpei.ca/#site",
       "name": "DossierPEI",
       "url": "https://dossierpei.ca/en/",
-      "description": "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.",
+      "description": "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills listed on the Order Paper, who sponsors them and what comes next.",
       "inLanguage": "en-CA",
       "publisher": {
         "@id": "https://dossierpei.ca/#organisation"
@@ -136,7 +136,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
+      <p data-i18n="brand.devise">The Island’s bills, stage by stage</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -265,15 +265,15 @@ function goToFederal(evt){
              dla place au triangles ». Les trois lignes étaient sous le titre, dans le panneau
              coloré ; l'emblème du drapeau a maintenant ce coin pour lui seul. -->
         <p class="hero-devise">
-          <span data-i18n="hero.l1">Who sits,</span>
-          <span class="hero-outline" data-i18n="hero.l2">who legislates,</span>
-          <span class="hero-blue" data-i18n="hero.l3">who votes what.</span>
+          <span data-i18n="hero.l1">The Island’s</span>
+          <span class="hero-outline" data-i18n="hero.l2">bills,</span>
+          <span class="hero-blue" data-i18n="hero.l3">stage by stage.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.</p>
+          <p data-i18n="hero.manifesto">The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b>, <b>with no judgment and no verdict</b>. Independent citizen site, real public data.</p>
         </div>
         <a class="hero-cta" href="/en/bills" data-i18n="hero.cta">Explore →</a>
-        <a class="hero-cta hero-cta-ligne" href="/en/ministers" data-i18n="hero.cta2">The members</a>
+        <a class="hero-cta hero-cta-ligne" id="ctaElus" hidden="" href="/en/ministers" data-i18n="hero.cta2">The members</a>
       </div>
     </div>
 
@@ -305,7 +305,7 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">See more →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">The bill pages visited most over the last 30 days. Visits are counted without cookies and nothing about you is kept. This is not an official measure. Until there are enough visits, the latest bills to move on the Order Paper complete the list, marked “Recent”.</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">The bill pages visited most over the last 30 days. This counter adds up visits, without cookies and without knowing who you are. When there are too few, the latest bills to move on the Order Paper complete the list, marked “Recent”.</span></p>
     <div id="challengedList"></div>
     <p class="nb-agir" id="agirDepute" hidden=""><span data-i18n="signales.agir">To act officially:</span> <a href="/en/ministers" data-i18n="signales.depute">write to your MLA</a></p>
     </div>
@@ -394,7 +394,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">What this site tries to do</span>
             <ul>
-              <li data-i18n="mission.site.1">Organizes everything by bill: one page, its next stage</li>
+              <li data-i18n="mission.site.1">Organizes everything by bill: one page each, with its next stage</li>
               <li data-i18n="mission.site.2">Translates the jargon into plain language (see the Glossary)</li>
               <li data-i18n="mission.site.3">Lets you follow what affects you, with no judgment or verdict</li>
             </ul>

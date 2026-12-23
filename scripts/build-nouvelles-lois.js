@@ -107,7 +107,7 @@ function aLEtude(bills) {
     [`${inscrits.length} projet${s(inscrits.length)} au dernier Feuillet des travaux`, `${inscrits.length} bill${s(inscrits.length)} on the last Order Paper`],
     ['Le Feuillet donne la prochaine étape prévue. Il ne dit pas ce qui s’est passé ensuite.', 'The Order Paper gives the next stage planned. It does not say what happened afterwards.'])
     + boiteProjets(sortis,
-      [`${sortis.length} projet${s(sortis.length)} sorti${s(sortis.length)} du Feuillet : on ne sait pas pourquoi`, `${sortis.length} bill${s(sortis.length)} no longer on it: the reason is not known`],
+      [`${sortis.length} projet${s(sortis.length)} sorti${s(sortis.length)} du Feuillet`, `${sortis.length} bill${s(sortis.length)} off the Order Paper`],
       ['Le Feuillet ne dit pas pourquoi un projet en sort.', 'The Order Paper does not say why a bill drops off.']);
 }
 function boiteProjets(liste, titre, note) {
