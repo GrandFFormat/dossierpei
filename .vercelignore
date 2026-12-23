@@ -1,0 +1,18 @@
+# Dans le dépôt, jamais servi au public.
+
+# Le MODÈLE : scripts/build-section-pages.js en tire toutes les pages. Servi, il ferait un
+# deuxième accueil indexable aux yeux de Google.
+/gabarit.html
+
+# L'outillage du robot (GitHub Actions). Sauf le script que Vercel lance lui-même pour décider
+# s'il redéploie (vercel.json → ignoreCommand).
+/scrapers
+/scripts/*
+!/scripts/vercel-deployer.sh
+/.github
+
+# Fichiers de travail.
+**/*.md
+**/*.log
+**/*.cmd
+**/*.sql
