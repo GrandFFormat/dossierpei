@@ -165,6 +165,7 @@ function extraireDonnees() {
     challengeBills: valeurs.bills.map((b) => ({
       id: b.id, num: b.num, title: b.title, titleEn: b.titleEn,
       status: b.status, step: b.step, lastActivity: b.lastActivity, enBref: b.enBref ?? null,
+      etapeAttendue: b.etapeAttendue, absentDepuis: b.absentDepuis, bougeLe: b.bougeLe, vuDu: b.vuDu,
     })),
   };
   for (const [nom, valeur] of Object.entries(derives)) {
@@ -204,7 +205,7 @@ const PAGES = [
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
     title: 'Le Conseil exécutif de l’Î.-P.-É. — DossierPEI',
-    desc: "Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.",
+    desc: "Le Conseil exécutif et les député·e·s de l’Île-du-Prince-Édouard. La liste n’est pas encore en ligne : elle sera ajoutée une fois lue sur une source officielle.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -221,7 +222,7 @@ const PAGES = [
     fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
     title: "Votes nominatifs à l’Île-du-Prince-Édouard — DossierPEI",
-    desc: "Les votes nominatifs de l’Assemblée législative de l’Île-du-Prince-Édouard : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
+    desc: "Aucun vote nominatif de l’Assemblée législative de l’Île-du-Prince-Édouard n’est encore relevé ici : le Feuillet des travaux, seule source du site, n’en donne pas.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -231,7 +232,7 @@ const PAGES = [
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
     title: 'Représentez votre ville — DossierPEI',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierPEI : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierPEI : comment ça marche, ce que ça coûte et les prix selon la population.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -247,7 +248,7 @@ const PAGES = [
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
     title: "Lexique de l’Assemblée législative — DossierPEI",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Î.-P.-É. expliqué simplement, sources à l'appui.",
+    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Île-du-Prince-Édouard expliqué simplement.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -268,7 +269,7 @@ const PAGES = [
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
     title: 'Page introuvable (404) — DossierPEI',
-    desc: "Cette page n'existe pas sur DossierPEI, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
+    desc: "Cette page n’existe pas sur DossierPEI, ou son adresse a changé. Les projets de loi de l’Île-du-Prince-Édouard et le lexique sont à un clic d’ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
@@ -276,7 +277,7 @@ const PAGES = [
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
     title: 'Les règles de sources du site — DossierPEI',
-    desc: "Les neuf règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
+    desc: "Les six règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média et le site dit clairement ce qui manque.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
@@ -356,7 +357,8 @@ const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fi
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
 // CE fichier est arrivé : si le JSON manque, la version écrite ici reste, et c'est justement le
 // cas où elle sert.
-const bloc = (jeu, etiquette, items, note, filtres = false) =>
+// Aucune donnée : aucune liste, même vide. Le haut de la page dit déjà ce qui manque.
+const bloc = (jeu, etiquette, items, note, filtres = false) => !items.length ? `<div class="prerendu" data-prerendu="${jeu}" hidden></div>` :
   `<div class="prerendu" data-prerendu="${jeu}">\n      <ul aria-label="${esc(etiquette)}">\n${items.map((i) => `        <li>${i}</li>`).join('\n')}\n      </ul>\n      <p class="pr-note">${note}${filtres ? SANS_JS : ''}</p>\n    </div>`;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const dateFr = (iso) => { const [a, m, j] = String(iso).split('-').map(Number); return a && m && j ? `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}` : ht(iso); };
@@ -373,7 +375,7 @@ const projet = (b, en = false) => {
   // affichait le titre officiel une fraction de seconde, puis la phrase.
   // Un projet sans phrase (n° 33, 37, 44) garde son titre.
   const court = b.enBref && (en ? b.enBref.en : b.enBref.fr);
-  const titre = court || (en ? (b.titleEn || b.title) : b.title);
+  const titre = court || (en ? (b.titleEn || b.title) : (b.title || b.titleEn));
   const note = en ? (b.noteEn || b.note) : b.note;
   const tag = court ? `<span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
   return `<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${tag}${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
@@ -381,6 +383,7 @@ const projet = (b, en = false) => {
 // Même normalisation que norm() dans commun/dq.js : c'est elle qui sépare les ministres du reste
 // de l'Assemblée.
 const normNom = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-–—']/g, ' ').replace(/\s+/g, ' ').trim();
+const premierFeuillet = () => JSON.parse(readFileSync('data/bills.json', 'utf8')).premierFeuillet;
 const JOURNAL_PREMIERES = 20;   // même valeur que dans commun/dq.js : la page n'en montre pas plus
 
 function prerendus(valeurs, en = false) {
@@ -423,21 +426,14 @@ function prerendus(valeurs, en = false) {
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
-      // Î.-P.-É. (22 déc. 2026) : la légende nommait d'office le premier ministre du Conseil exécutif,
-      // ce qui plantait sur une province qui n'a pas encore sa liste. Liste vide : on le dit, sans
-      // nommer personne.
-      valeurs.ministers.length === 0
-        ? (en
-          ? `The Executive Council is not listed here yet: we will only add it once read on an official Island source.`
-          : `Le Conseil exécutif n'est pas encore inscrit ici : on ne le mettra qu'une fois lu sur une source officielle de l'Île.`)
-        : en
+      valeurs.ministers.length === 0 ? '' : en
         ? `Prince Edward Island’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${SOURCE_CABINET}.`
         : `Le Conseil exécutif de l’Île-du-Prince-Édouard compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0])} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(en && x[3] === 'NPD' ? 'NDP' : x[3])})</span>`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
     billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
-      en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
+      en ? `The ${bills.length} bills seen on the Order Paper since ${dateEn(premierFeuillet())}.` : `Les ${bills.length} projets de loi vus au Feuillet des travaux depuis le ${dateFr(premierFeuillet())}.`, !en),
     votesList: bloc('votes', en ? 'Recent recorded divisions' : 'Votes nominatifs récents', votesRecents.map((v) =>
       `<span class="pr-meta">${ht(d(v.date))} —</span> ${sujetVote(v)} <span class="pr-meta">· ${en ? 'yeas' : 'pour'} ${ht(v.totals?.pour)}, ${en ? 'nays' : 'contre'} ${ht(v.totals?.contre)}, ${en ? 'abstentions' : 'abstentions'} ${ht(v.totals?.abstentions)}</span>`),
       en ? `The ${votesRecents.length} most recent divisions, out of ${valeurs.votes.length}. Official source: the Assembly's Hansard, ${ASSNAT}.` : `Les ${votesRecents.length} votes les plus récents, sur ${valeurs.votes.length}. Source officielle : le Hansard de l’Assemblée, ${ASSNAT}.`, !en),
@@ -533,9 +529,17 @@ function fabriquer(page, tronc, vues, REPERE, pre) {
 
   // Les trois compteurs de l'accueil : le build les connaît, pourquoi afficher « — » jusqu'à ce
   // que le script arrive ? commun/dq.js y réécrit les mêmes nombres.
+  // Un compteur à zéro voudrait dire « il n'y en a pas » ; ici, ça veut dire « pas encore relevé ».
   for (const [id, n] of Object.entries(pre.compteurs)) {
+    if (!n) h = h.replace(`<div class="stat-cell"><b id="${id}">`, `<div class="stat-cell" hidden><b id="${id}">`);
     h = h.replace(`<b id="${id}">—</b>`, `<b id="${id}">${n}</b>`);
   }
+
+  // Ce qui n'a pas encore de données ne s'affiche pas : une recherche, une légende ou une répartition
+  // sans personne dedans se lit comme « il n'y en a pas ». Tout revient seul quand les données arrivent.
+  for (const id of pre.masques) h = h.replace(new RegExp(`(<[a-z]+ [^>]*id="${id}")(?![^>]* hidden)`), '$1 hidden');
+  if (pre.sansElus) h = h.replace(/data-i18n="minhero\.sub">[\s\S]*?<\/p>/, () => `data-i18n="minhero.vide">${SANS_ELUS}</p>`);
+  if (pre.sansVotes) h = h.replace(/data-i18n="votehero\.sub">[\s\S]*?<\/p>/, () => `data-i18n="votehero.vide">${SANS_VOTES}</p>`);
 
   // UN <h1>, celui de la page. Dans le modèle, une seule vue porte le <h1> et les autres un
   // <h2> — sinon le document en aurait sept. Maintenant que chaque vue a SA page, c'est la
@@ -628,6 +632,16 @@ for (const nom of Object.keys(pre)) {
   must(n === 1, `liste « ${nom} » : ${n} repère(s) <!--PRERENDU:${nom}--> dans ${SRC} (attendu 1)`);
 }
 pre.compteurs = { statMinistres: valeurs.ministers.length, statProjets: valeurs.bills.length, statVotes: valeurs.votes.length };
+// Les pages Ministres et Votes tant que rien n'y est relevé. L'anglais est dans commun/dq.js
+// (minhero.vide et votehero.vide).
+const SANS_ELUS = 'La liste des ministres et des député·e·s n’est pas encore en ligne. Elle sera ajoutée une fois lue sur une source officielle de l’Île.';
+const SANS_VOTES = 'Aucun vote nominatif n’est encore relevé ici. Le Feuillet des travaux, seule source du site, ne donne pas les votes.';
+pre.sansElus = !valeurs.ministers.length && !valeurs.deputesRaw.length;
+pre.sansVotes = !valeurs.votes.length;
+pre.masques = [
+  ...(pre.sansElus ? ['minRecherche', 'band-composition', 'legendePresence', 'ministresTitle', 'deputesTitle', 'deputesInfoBox', 'agirDepute'] : []),
+  ...(pre.sansVotes ? ['votesTete', 'votesInfo', 'lienTousVotes'] : []),
+];
 const { tronc, vues, REPERE } = decouper();
 const troncSansDonnees = retirerDonneesEnLigne(tronc);
 
@@ -819,15 +833,15 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Prince Edward Island’s Legislative Assembly in plain language — DossierPEI", "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next."],
-  "/ministres": ["Prince Edward Island’s Executive Council and MLAs — DossierPEI", "Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Prince Edward Island bills — DossierPEI", "Bills before Prince Edward Island’s Legislative Assembly: number, promoter and next stage, read off the Assembly’s Order Paper."],
-  "/votes": ["Recorded divisions in Prince Edward Island — DossierPEI", "Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
-  "/represente-ta-ville": ["Represent your city — DossierPEI", "Put your city council’s decisions in plain language on DossierPEI: how it works, what it costs, and the price for every Prince Edward Island city."],
+  "/": ["Prince Edward Island’s Legislative Assembly in plain language — DossierPEI", "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next."],
+  "/ministres": ["Prince Edward Island’s Executive Council and MLAs — DossierPEI", "Prince Edward Island’s Executive Council and MLAs. The list is not online yet: it will be added once read on an official Island source."],
+  "/projets-de-loi": ["Prince Edward Island bills — DossierPEI", "Bills before Prince Edward Island’s Legislative Assembly: number, sponsor and next stage, read off the Assembly’s Order Paper."],
+  "/votes": ["Recorded divisions in Prince Edward Island — DossierPEI", "No recorded division of Prince Edward Island’s Legislative Assembly has been collected here yet: the Order Paper, this site’s only source, does not give votes."],
+  "/represente-ta-ville": ["Represent your city — DossierPEI", "Put your city council’s decisions in plain language on DossierPEI: how it works, what it costs and prices by population."],
   "/nouvelles-lois": ["New laws in Prince Edward Island, month by month — DossierPEI", "Prince Edward Island laws given Royal Assent. None are listed here: the Order Paper, this site’s only source, never says that a bill has received assent."],
-  "/lexique": ["Legislative Assembly glossary — DossierPEI", "First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now, and the Assembly’s own texts have no index."],
-  "/regles": ["DossierPEI’s sourcing rules — DossierPEI", "DossierPEI’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
+  "/lexique": ["Legislative Assembly glossary — DossierPEI", "First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply."],
+  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now."],
+  "/regles": ["DossierPEI’s sourcing rules — DossierPEI", "DossierPEI’s six sourcing rules: never invented data, primary sources only, no media, and the site says plainly what is missing."],
   "/sources": ["Site updates — DossierPEI", "What changes on DossierPEI, an independent citizen site that makes Prince Edward Island’s Legislative Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };

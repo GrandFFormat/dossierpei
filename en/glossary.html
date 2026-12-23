@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Legislative Assembly glossary — DossierPEI</title>
-<meta name="description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources.">
+<meta name="description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply.">
 <link rel="canonical" href="https://dossierpei.ca/en/glossary">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/lexique">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/glossary">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Legislative Assembly glossary — DossierPEI">
-<meta property="og:description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources.">
+<meta property="og:description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply.">
 <meta property="og:url" content="https://dossierpei.ca/en/glossary">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Legislative Assembly glossary — DossierPEI">
-<meta name="twitter:description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources.">
+<meta name="twitter:description" content="First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -106,8 +106,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -123,11 +123,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -183,7 +183,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -257,10 +257,10 @@ function goToFederal(evt){
          confirmation s'écrirait dans des éléments déjà remplacés. -->
     <div class="account-box" id="accountBox">
       <div class="account-row">
-        <input type="email" id="accountEmailInput" placeholder="Votre courriel" disabled="">
-        <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()" disabled="">Envoyer un lien de connexion</button>
+        <input type="email" id="accountEmailInput" placeholder="Your email" disabled="">
+        <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()" disabled="">Send a sign-in link</button>
       </div>
-      <div class="account-note" id="accountStatusNote">Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.</div>
+      <div class="account-note" id="accountStatusNote">Sign in to sync the ministers, MLAs and bills you follow across your devices.</div>
     </div>
     <div id="adminFlagCounts"></div>
     <!-- Les messages de « Ce qui vous préoccupe », admins seulement (renderAdminPreoccupations). -->
@@ -269,7 +269,6 @@ function goToFederal(evt){
     <div class="quick-nav" id="quickNavLexique">
       <span class="quick-nav-label" data-i18n="quicknav.label">Jump to:</span>
       <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Who's involved</a>
-      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Lobbyist registry</a>
       <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Glossary</a>
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">Where this data comes from</a>
     </div>
@@ -324,6 +323,11 @@ function goToFederal(evt){
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
         <dd data-i18n="lex.1.d">The text a member or the government submits to the Assembly to become a law. It only becomes a real law once passed and then assented to.</dd>
       </div>
+      <div class="lexique-item" id="etape-premiere">
+        <dt data-i18n="lex.17.t">First reading</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
+        <dd data-i18n="lex.17.d">The bill’s official arrival in the Assembly. The debate on its general idea comes later, at second reading.</dd>
+      </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Second reading</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
@@ -345,11 +349,6 @@ function goToFederal(evt){
         <dd data-i18n="lex.5.d">The very last step: the Lieutenant-Governor gives official assent and the bill formally becomes a law of Prince Edward Island.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.16.t">Assent in batches</dt>
-        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
-        <dd data-i18n="lex.16.d">Bills are introduced over several weeks, but royal assent almost always falls on a single day, the last of the sitting. A bill introduced at the start of the session waits for weeks, one introduced the day before the last sitting waits a day: the second is not simpler, both caught the same train. The exception is an urgent bill, such as interim supply for departments, which gets assent on its own because the province has bills to pay on April 1.</dd>
-      </div>
-      <div class="lexique-item">
         <dt data-i18n="lex.6.t">Committee</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
         <dd data-i18n="lex.6.d">A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.</dd>
@@ -362,17 +361,17 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.15.t">Brief or lobbying?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Process</span>
-        <dd data-i18n="lex.15.d">Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.</dd>
+        <dd data-i18n="lex.15.d">Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee’s official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister’s office or public servants.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Recorded vote</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">A vote where each MLA's name and choice (for or against) are written down — as opposed to a voice vote, where only the result is noted. In Prince Edward Island, the Hansard prints each recorded vote as a two-column table, “Yeas” and “Nays”, then the Clerk announces the count out loud. That is where this site reads the votes. Many bills pass by voice vote, with no recorded vote.</dd>
+        <dd data-i18n="lex.7.d">A vote where each MLA’s name and choice are written down, unlike a voice vote, where nothing is attributed to anyone. None has been collected on this site yet: the Order Paper does not give them.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.8.t">Journals</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.8.d">The official record of the House's daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site does not use them: recorded votes are read in the Hansard.</dd>
+        <dd data-i18n="lex.8.d">The official record of the House’s daily business, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site does not use it for now.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.9.t">Hansard</dt>
@@ -382,7 +381,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.10.t">House leader</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">People &amp; roles</span>
-        <dd data-i18n="lex.10.d">The MLA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.</dd>
+        <dd data-i18n="lex.10.d">The MLA responsible for organizing their group’s proceedings at the Assembly, a bit like the conductor of the calendar and debates for their party.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.11.t">Whip</dt>
@@ -392,13 +391,10 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.12.t">Associate Minister / Minister Responsible for</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">People &amp; roles</span>
-        <dd data-i18n="lex.12.d">A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.</dd>
+        <dd data-i18n="lex.12.d">A minister who isn’t the main head of a department, but who officially holds responsibility for a specific file within or alongside it.</dd>
       </div>
-      <div class="lexique-item">
-        <dt data-i18n="lex.13.t">Attendance (%)</dt>
-        <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Citizen tools</span>
-        <dd data-i18n="lex.13.d">The figure shown under each MLA: out of the recorded divisions written in the legislature's Hansard, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance. This is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.</dd>
-      </div>
+      <!-- « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
+           n'affiche aucune présence, et rien à l'Île n'appuyait la seconde définition. -->
     </dl>
     </div>
 
@@ -411,7 +407,7 @@ function goToFederal(evt){
 
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Public sources used here</h3>
-      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Bills</b> — assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, promoter and next stage. The Assembly overwrites the file at every sitting, so we keep our own copies.<br><b style="color:var(--ink)">Official text of bills</b> — docs.assembly.pe.ca, which serves the Assembly’s PDFs. The addresses are identifiers with no index: you cannot find a bill there, only open it when you already know its address.<br><b style="color:var(--ink)">Recorded divisions</b> — the <i>Hansard</i> of each sitting, as a PDF. On the Island almost everything passes on a voice vote: a recorded division is rare, and it is the only one that gives each MLA’s name.<br><b style="color:var(--ink)">Attendance (%)</b> — computed from the recorded divisions above and nothing else: it does not say who was in the House, only who stood for a recorded division. Since those are rare here, the percentage rests on few votes: read it with that caveat.<br><b style="color:var(--ink)">What is missing</b> — no plain-language summaries for now: that would need the text of each bill, and those texts have no index. The Assembly’s site and the government’s are also behind a bot wall, which blocks the official lists; we read what is open, nothing more.</p>
+      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Bills</b> — assembly.pe.ca, the Order Paper for each sitting day, as a PDF, in English only: number, title, sponsor and next stage. The Assembly overwrites the file at every sitting, so we keep our own copies.<br><b style="color:var(--ink)">What is missing</b> — no official text and no summary: the Assembly publishes the texts as PDFs, but with no list to find them. No votes, ministers or MLAs either: the Order Paper does not list them. The Assembly’s site and the government’s are behind a bot wall, which blocks the official lists. We read what is open, nothing more.</p>
     </div>
 
     </div>
@@ -487,7 +483,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -510,7 +506,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 

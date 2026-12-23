@@ -37,7 +37,7 @@
 })();
 </script>
 <title>Le Conseil exécutif de l’Î.-P.-É. — DossierPEI</title>
-<meta name="description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<meta name="description" content="Le Conseil exécutif et les député·e·s de l’Île-du-Prince-Édouard. La liste n’est pas encore en ligne : elle sera ajoutée une fois lue sur une source officielle.">
 <link rel="canonical" href="https://dossierpei.ca/ministres">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/ministres">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/ministers">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Le Conseil exécutif de l’Î.-P.-É. — DossierPEI">
-<meta property="og:description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<meta property="og:description" content="Le Conseil exécutif et les député·e·s de l’Île-du-Prince-Édouard. La liste n’est pas encore en ligne : elle sera ajoutée une fois lue sur une source officielle.">
 <meta property="og:url" content="https://dossierpei.ca/ministres">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Le Conseil exécutif de l’Î.-P.-É. — DossierPEI">
-<meta name="twitter:description" content="Qui siège au Conseil exécutif de l’Île-du-Prince-Édouard : chaque ministre et ses portefeuilles, puis les 56 député·e·s de l’Assemblée législative, parti par parti.">
+<meta name="twitter:description" content="Le Conseil exécutif et les député·e·s de l’Île-du-Prince-Édouard. La liste n’est pas encore en ligne : elle sera ajoutée une fois lue sur une source officielle.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -121,7 +121,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -247,11 +247,11 @@ function goToFederal(evt){
         <span data-i18n="minhero.l1">Conseil exécutif</span>
         <span class="hero-outline" data-i18n="minhero.l2">&amp; toute l'Assemblée.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="minhero.sub">Les membres du Conseil exécutif, puis les député·e·s de tous les partis (<b>les député·e·s sont plus bas</b>) — <b>une seule recherche pour les deux.</b></p>
+      <p class="view-hero-sub" data-i18n="minhero.vide">La liste des ministres et des député·e·s n’est pas encore en ligne. Elle sera ajoutée une fois lue sur une source officielle de l’Île.</p>
 
       <!-- Grande recherche façon maquette : loupe sur cellule jaune. Même rangée
            que sur Projets de loi (.projets-controls = flex + retour à la ligne). -->
-      <div class="projets-controls">
+      <div class="projets-controls" id="minRecherche" hidden>
         <div class="brutal-search">
           <span class="bs-icon" aria-hidden="true">🔍</span>
           <input type="text" id="searchMinistres" data-i18n-placeholder="ph.searchMinistres" placeholder="Nom, circonscription, parti…">
@@ -267,7 +267,7 @@ function goToFederal(evt){
 
     <!-- Composition : bande BLANCHE (maquette) — barre empilée bordée,
          mêmes données réelles `seats`, rendu par renderHemicycle(). -->
-    <div class="band band-white bleed" id="band-composition">
+    <div class="band band-white bleed" id="band-composition" hidden>
     <div class="section-head" id="sec-composition">
       <div>
         <h2 data-i18n="h.composition">Composition de l'Assemblée</h2>
@@ -285,7 +285,7 @@ function goToFederal(evt){
          du reste de l'Assemblée, en dessous. L'échelle et les chiffres (étendue, médiane) sont
          calculés par dq.js (renderLegendePresence) à partir de `presences`. Aucune couleur de
          jugement : le site ne donne pas de verdict. -->
-    <div class="legende-presence" id="legendePresence">
+    <div class="legende-presence" id="legendePresence" hidden>
       <div class="lp-tete">
         <b class="lp-titre" data-i18n="lp.titre">Lire la présence aux votes</b>
         <a class="lp-lien" href="/lexique" data-i18n="lp.lien">Définition complète → Lexique</a>
@@ -305,7 +305,7 @@ function goToFederal(evt){
 
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
 
-    <div class="section-head min-group-head" id="ministresTitle">
+    <div class="section-head min-group-head" id="ministresTitle" hidden>
       <!-- La capsule « Votes ↑ ↓ » (Martin, 6 oct. 2026) : classe TOUT le monde, ministres et
            député·e·s, par présence aux votes. ↑ : les plus présents d'abord ; ↓ : les moins présents
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
@@ -314,28 +314,18 @@ function goToFederal(evt){
       <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
-    <div class="prerendu" data-prerendu="ministers">
-      <ul aria-label="Conseil exécutif">
-
-      </ul>
-      <p class="pr-note">Le Conseil exécutif n'est pas encore inscrit ici : on ne le mettra qu'une fois lu sur une source officielle de l'Île.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
-    </div>
+    <div class="prerendu" data-prerendu="ministers" hidden></div>
 
     <!-- N.-B. (Martin, 7 nov. 2026) : pas de bande « Finances publiques » : ses données sont celles de
          l'Assemblée nationale du Québec. Les boutons « $ » des fiches sont retirés avec elle (finBouton). -->
 
-    <div class="section-head min-group-head" id="deputesTitle">
+    <div class="section-head min-group-head" id="deputesTitle" hidden>
       <div><h2 data-i18n="min.restTitle">Le reste de l'Assemblée</h2></div>
       <span class="head-note" data-i18n="min.restNote">Tous les partis</span>
     </div>
     <div class="grid" id="deputesList"></div>
-    <div class="prerendu" data-prerendu="deputesRaw">
-      <ul aria-label="Le reste de l’Assemblée">
-
-      </ul>
-      <p class="pr-note">Les 0 autres député·e·s. Source officielle : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
-    </div>
-    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent des sources publiques de l’Île, lues à chaque mise à jour — pas d'un fil en direct de l’Assemblée, dont la liste est derrière un pare-robot. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
+    <div class="prerendu" data-prerendu="deputesRaw" hidden></div>
+    <div class="info-box" id="deputesInfoBox" hidden data-i18n="trouve.info">Ces entrées viennent des sources publiques de l’Île, lues à chaque mise à jour — pas d'un fil en direct de l’Assemblée, dont la liste est derrière un pare-robot. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->

@@ -37,7 +37,7 @@
 })();
 </script>
 <title>Les règles de sources du site — DossierPEI</title>
-<meta name="description" content="Les neuf règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
+<meta name="description" content="Les six règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média et le site dit clairement ce qui manque.">
 <link rel="canonical" href="https://dossierpei.ca/regles">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/regles">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/rules">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Les règles de sources du site — DossierPEI">
-<meta property="og:description" content="Les neuf règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
+<meta property="og:description" content="Les six règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média et le site dit clairement ce qui manque.">
 <meta property="og:url" content="https://dossierpei.ca/regles">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Les règles de sources du site — DossierPEI">
-<meta name="twitter:description" content="Les neuf règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
+<meta name="twitter:description" content="Les six règles de DossierPEI sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média et le site dit clairement ce qui manque.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -121,7 +121,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -246,7 +246,7 @@ function goToFederal(evt){
         <span data-i18n="regleshero.l1">Les règles,</span>
         <span class="hero-outline" data-i18n="regleshero.l2">noir sur blanc.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce qu'une institution ou un parti a lui-même publié, tel quel, avec un lien vers l'original. <b>Et il dit clairement ce qui manque.</b></p>
+      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce que l’Assemblée législative a elle-même publié. <b>Et il dit clairement ce qui manque.</b></p>
     </div>
     <ol class="regles-liste">
       <li class="regle">
@@ -255,7 +255,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : l’<b>Assemblée législative de l’Île-du-Prince-Édouard</b> (assembly.pe.ca) pour les projets de loi, leurs étapes et les député·e·s. Le Conseil exécutif vient des profils officiels des député·e·s, sur le même site. Pour la législature en cours, les votes nominatifs sont lus dans le Hansard.</p>
+        <p data-i18n="regles.2.p">On cite l’institution elle-même, jamais quelqu’un qui en parle. Pour l’instant, une seule source : le <b>Feuillet des travaux de l’Assemblée législative</b>.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
@@ -263,11 +263,11 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
-        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : cinq secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots. Quand l'accès est bloqué, on écrit à l'organisme pour demander la permission.</p>
+        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : dix secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>
-        <p data-i18n="regles.8.p">Les résumés en langage clair sont faits à partir du texte officiel et le texte intégral reste à un clic. En cas d'écart, c'est le document d'origine qui compte. Le site est indépendant et n'a aucun caractère officiel.</p>
+        <p data-i18n="regles.8.p">Le document de l’Assemblée fait toujours foi. Le site est indépendant et n’a aucun caractère officiel.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">6</span><span data-i18n="regles.9.h">On explique ce qui manque</span></h2>

@@ -121,7 +121,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -245,9 +245,9 @@ function goToFederal(evt){
       <h1 class="hero-h1 hero-h1-md">
         <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi de l’Île-du-Prince-Édouard</span>
         <span data-i18n="projhero.l1">Projets de loi,</span>
-        <span class="hero-outline" data-i18n="projhero.l2">traduits en clair.</span>
+        <span class="hero-outline" data-i18n="projhero.l2">suivis pas à pas.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l'Assemblée. <b>Le texte intégral, lui, n'est pas à un clic : l'Assemblée le publie en PDF à des adresses sans index.</b></p>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l’Assemblée. <b>Le texte intégral n’est pas à un clic : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver.</b></p>
       <!-- La date du dernier Feuillet des travaux lu. Écrite par scrapers/build-frontend-data.js
            (billsAvis) et posée par dq.js : le Feuillet est figé entre deux séances, donc tout
            chiffre de cette page décrit cette date-là, pas aujourd'hui. -->
@@ -280,7 +280,7 @@ function goToFederal(evt){
     </div>
     <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
          comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
+    <p class="archives-note" id="lienTousVotes" hidden><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
 
     <!-- Titre de résultats (change avec le filtre actif) -->
     <div class="section-head min-group-head" id="billsResultHead">
@@ -291,6 +291,13 @@ function goToFederal(evt){
     <div id="billsList"></div>
     <div class="prerendu" data-prerendu="bills">
       <ul aria-label="Projets de loi">
+        <li><b><a href="/projets-de-loi/43-67-3">Projet de loi n° 43</a></b> — Appropriation Act (Capital Expenditures) 2027 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/55-67-3">Projet de loi n° 55</a></b> — An Act to Amend the Residential Tenancy Act <span class="pr-meta">· Inscrit pour l'étude en comité au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/56-67-3">Projet de loi n° 56</a></b> — Supplementary Appropriation Act (No. 2) 2026 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/113-67-3">Projet de loi n° 113</a></b> — An Act to Amend the Audit Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/45-67-3">Projet de loi n° 45</a></b> — An Act to Amend the Procurement of Goods Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/54-67-3">Projet de loi n° 54</a></b> — Health Facilities Licensing Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/49-67-3">Projet de loi n° 49</a></b> — Appeals, Land and Regulatory Commission Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/28-67-3">Projet de loi n° 28</a></b> — An Act to Amend the Farm Registration and Farm Organizations Funding Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/29-67-3">Projet de loi n° 29</a></b> — An Act to Amend the Education Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/30-67-3">Projet de loi n° 30</a></b> — Public Libraries Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
@@ -306,26 +313,19 @@ function goToFederal(evt){
         <li><b><a href="/projets-de-loi/40-67-3">Projet de loi n° 40</a></b> — Good Samaritan Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/41-67-3">Projet de loi n° 41</a></b> — Government Reorganization Act (No. 2) <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/42-67-3">Projet de loi n° 42</a></b> — An Act to Amend the Securities Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/43-67-3">Projet de loi n° 43</a></b> — Appropriation Act (Capital Expenditures) 2027 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/44-67-3">Projet de loi n° 44</a></b> — An Act to Amend the Liquor Control Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/45-67-3">Projet de loi n° 45</a></b> — An Act to Amend the Procurement of Goods Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/48-67-3">Projet de loi n° 48</a></b> — Technical Safety Omnibus Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/49-67-3">Projet de loi n° 49</a></b> — Appeals, Land and Regulatory Commission Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/50-67-3">Projet de loi n° 50</a></b> — An Act to Amend the Municipal Government Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/51-67-3">Projet de loi n° 51</a></b> — Performance-based Regulation Review Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/52-67-3">Projet de loi n° 52</a></b> — Electricity Consumer Advocate Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/53-67-3">Projet de loi n° 53</a></b> — An Act to Amend the Medical and Hospital Services Insurance Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/54-67-3">Projet de loi n° 54</a></b> — Health Facilities Licensing Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/55-67-3">Projet de loi n° 55</a></b> — An Act to Amend the Residential Tenancy Act <span class="pr-meta">· Inscrit pour l'étude en comité au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/56-67-3">Projet de loi n° 56</a></b> — Supplementary Appropriation Act (No. 2) 2026 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/101-67-3">Projet de loi n° 101</a></b> — An Act to Amend the Community Care Facilities and Nursing Home Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/110-67-3">Projet de loi n° 110</a></b> — An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/113-67-3">Projet de loi n° 113</a></b> — An Act to Amend the Audit Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
         <li><b><a href="/projets-de-loi/114-67-3">Projet de loi n° 114</a></b> — An Act to Amend the Financial Administration Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/111-67-3">Projet de loi n° 111</a></b> — An Act to Amend the Lands Protection Act (No. 2) <span class="pr-meta">· Absent du Feuillet des travaux depuis celui du 4 décembre 2026. Au dernier où il figurait, celui du 3 décembre 2026, il était inscrit pour l'étude en comité. Le Feuillet ne dit pas pourquoi un projet en sort : sanction, retrait, rejet ou simple mise de côté.</span></li>
-        <li><b><a href="/projets-de-loi/116-67-3">Projet de loi n° 116</a></b> — National Anthem in Schools Act <span class="pr-meta">· Absent du Feuillet des travaux depuis celui du 3 décembre 2026. Au dernier où il figurait, celui du 2 décembre 2026, il était inscrit pour la deuxième lecture. Le Feuillet ne dit pas pourquoi un projet en sort : sanction, retrait, rejet ou simple mise de côté.</span></li>
+        <li><b><a href="/projets-de-loi/111-67-3">Projet de loi n° 111</a></b> — An Act to Amend the Lands Protection Act (No. 2) <span class="pr-meta">· Ne figure plus au Feuillet des travaux depuis celui du 4 décembre 2026. La veille, il était inscrit pour l'étude en comité. Le Feuillet ne dit pas pourquoi un projet en sort.</span></li>
+        <li><b><a href="/projets-de-loi/116-67-3">Projet de loi n° 116</a></b> — National Anthem in Schools Act <span class="pr-meta">· Ne figure plus au Feuillet des travaux depuis celui du 3 décembre 2026. La veille, il était inscrit pour la deuxième lecture. Le Feuillet ne dit pas pourquoi un projet en sort.</span></li>
       </ul>
-      <p class="pr-note">Les 33 projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 33 projets de loi vus au Feuillet des travaux depuis le 1er décembre 2026.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
 
 

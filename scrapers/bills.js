@@ -28,7 +28,7 @@ const ATTENDUE = {
 };
 const MOIS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MOIS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const enFr = (iso) => { const [a, m, j] = iso.split('-'); return `${Number(j)} ${MOIS_FR[Number(m) - 1]} ${a}`; };
+const enFr = (iso) => { const [a, m, j] = iso.split('-'); return `${Number(j) === 1 ? '1er' : Number(j)} ${MOIS_FR[Number(m) - 1]} ${a}`; };
 const enEn = (iso) => { const [a, m, j] = iso.split('-'); return `${MOIS_EN[Number(m) - 1]} ${Number(j)}, ${a}`; };
 
 export function construireProjets(feuillets) {
@@ -60,19 +60,27 @@ export function construireProjets(feuillets) {
     const absent = fDernier.date !== dernier.date;
     // Le premier Feuillet où il n'est PLUS, après le dernier où il était.
     const sorti = absent ? feuillets.find((x) => x.date > fDernier.date)?.date ?? null : null;
+    // « La veille » seulement si les deux Feuillets se suivent vraiment ; sinon, la date exacte.
+    const veille = absent && Date.parse(sorti) - Date.parse(fDernier.date) === 864e5;
+    // Le dernier mouvement VU : une étape qui change, ou une première apparition après le premier
+    // Feuillet de l'archive. null = rien n'a bougé depuis qu'on suit le projet.
+    let bougeLe = premier.date !== feuillets[0].date ? premier.date : null;
+    for (let i = 1; i < passages.length; i++) {
+      if (passages[i].p.etapeAttendue !== passages[i - 1].p.etapeAttendue) bougeLe = passages[i].f.date;
+    }
     const att = ATTENDUE[p.etapeAttendue];
     const type = TYPES[p.origine];
 
     const note = absent
-      ? `Absent du Feuillet des travaux depuis celui du ${enFr(sorti)}. Au dernier où il figurait, `
-        + `celui du ${enFr(fDernier.date)}, il était inscrit pour ${att.fr}. Le Feuillet ne dit pas `
-        + `pourquoi un projet en sort : sanction, retrait, rejet ou simple mise de côté.`
+      ? `Ne figure plus au Feuillet des travaux depuis celui du ${enFr(sorti)}. `
+        + `${veille ? 'La veille' : `Au Feuillet du ${enFr(fDernier.date)}`}, il était inscrit pour ${att.fr}. `
+        + `Le Feuillet ne dit pas pourquoi un projet en sort.`
       : `Inscrit pour ${att.fr} au Feuillet des travaux du ${enFr(fDernier.date)} `
         + `(jour de séance ${fDernier.jour}).`;
     const noteEn = absent
-      ? `Off the Order Paper since the one dated ${enEn(sorti)}. On the last one it appeared on, `
-        + `dated ${enEn(fDernier.date)}, it was ordered for ${att.en}. The Order Paper does not say `
-        + `why a bill drops off: assent, withdrawal, defeat, or simply being set aside.`
+      ? `No longer on the Order Paper as of ${enEn(sorti)}. `
+        + `${veille ? 'The day before' : `On the ${enEn(fDernier.date)} Order Paper`}, it was ordered for ${att.en}. `
+        + `The Order Paper does not say why a bill drops off.`
       : `Ordered for ${att.en} on the Order Paper dated ${enEn(fDernier.date)} `
         + `(sitting day ${fDernier.jour}).`;
 
@@ -106,6 +114,7 @@ export function construireProjets(feuillets) {
       vuDu: premier.date,
       vuAu: fDernier.date,
       absentDepuis: sorti,
+      bougeLe,
       jourSeance: fDernier.jour,
       ordreDuJour: p.ordre,
       etapeAttendue: p.etapeAttendue,

@@ -37,7 +37,7 @@
 })();
 </script>
 <title>Lexique de l’Assemblée législative — DossierPEI</title>
-<meta name="description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Î.-P.-É. expliqué simplement, sources à l'appui.">
+<meta name="description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Île-du-Prince-Édouard expliqué simplement.">
 <link rel="canonical" href="https://dossierpei.ca/lexique">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/lexique">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/glossary">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Lexique de l’Assemblée législative — DossierPEI">
-<meta property="og:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Î.-P.-É. expliqué simplement, sources à l'appui.">
+<meta property="og:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Île-du-Prince-Édouard expliqué simplement.">
 <meta property="og:url" content="https://dossierpei.ca/lexique">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lexique de l’Assemblée législative — DossierPEI">
-<meta name="twitter:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Î.-P.-É. expliqué simplement, sources à l'appui.">
+<meta name="twitter:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l’Assemblée législative de l’Île-du-Prince-Édouard expliqué simplement.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -121,7 +121,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -270,12 +270,11 @@ function goToFederal(evt){
     <div class="quick-nav" id="quickNavLexique">
       <span class="quick-nav-label" data-i18n="quicknav.label">Aller à :</span>
       <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Qui gravite autour</a>
-      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Registre des lobbyistes</a>
       <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Lexique</a>
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l’Assemblée — vrais noms, vraies fonctions actuelles</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l’Assemblée</div></div></div>
 
     <div id="body-personnes">
 
@@ -323,7 +322,12 @@ function goToFederal(evt){
       <div class="lexique-item" id="etapes">
         <dt data-i18n="lex.1.t">Projet de loi</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.1.d">Le texte qu'un député ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+        <dd data-i18n="lex.1.d">Le texte qu’un·e député·e ou le gouvernement soumet à l’Assemblée pour qu’il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+      </div>
+      <div class="lexique-item" id="etape-premiere">
+        <dt data-i18n="lex.17.t">Première lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.17.d">L’arrivée officielle du projet de loi à l’Assemblée. Le débat sur son idée générale vient après, à la deuxième lecture.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Deuxième lecture</dt>
@@ -346,11 +350,6 @@ function goToFederal(evt){
         <dd data-i18n="lex.5.d">La toute dernière étape : le lieutenant-gouverneur ou la lieutenante-gouverneure donne son assentiment officiel et le projet de loi devient formellement une loi de l’Île-du-Prince-Édouard.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.16.t">Sanction en bloc</dt>
-        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.16.d">Les projets de loi se déposent au fil des semaines, mais la sanction royale tombe presque toujours le même jour, le dernier de la séance. Un projet déposé au début de la session attend des semaines, un autre déposé la veille du dernier jour attend un jour : le second n'est pas plus simple, les deux ont pris le même train. L'exception est un projet urgent, comme le financement provisoire des ministères, sanctionné seul parce que l'État doit payer ses factures le 1er avril.</dd>
-      </div>
-      <div class="lexique-item">
         <dt data-i18n="lex.6.t">Comité</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
         <dd data-i18n="lex.6.d">Un groupe plus restreint de député·e·s qui étudie un sujet ou un projet de loi en profondeur, peut entendre des expert·e·s et des citoyen·ne·s, puis fait rapport à l'Assemblée au complet.</dd>
@@ -363,17 +362,17 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un ministre, d’un cabinet ou de fonctionnaires. La loi oblige seulement à l’inscrire au registre des lobbyistes de la province, qui dit qui fait pression, pour qui et sur quel sujet, jamais ce qui s’est dit.</dd>
+        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés — par opposition à un vote de vive voix, où rien n'est attribué à personne. À l’Île-du-Prince-Édouard, le Hansard imprime chaque vote nominatif dans un tableau à deux colonnes, « Yeas » et « Nays », puis le greffier annonce le compte à voix haute. C'est là que ce site lit les votes. Bien des projets de loi passent de vive voix, sans vote nominatif.</dd>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés, contrairement à un vote de vive voix, où rien n’est attribué à personne. Aucun n’est encore relevé sur ce site : le Feuillet des travaux n’en donne pas.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.8.t">Journals (le registre des travaux)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.8.d">Le registre officiel des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. L'Assemblée ne traduit pas ce nom. Ce site ne s'en sert pas : les votes nominatifs sont lus dans le Hansard.</dd>
+        <dd data-i18n="lex.8.d">Le registre officiel des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. Ce site ne s’en sert pas pour l’instant.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.9.t">Hansard</dt>
@@ -383,23 +382,20 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.10.t">Leader parlementaire</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.10.d">Le député responsable d'organiser les travaux de son groupe à l'Assemblée — un peu le chef d'orchestre du calendrier et des débats pour son parti.</dd>
+        <dd data-i18n="lex.10.d">La personne élue qui organise les travaux de son groupe à l’Assemblée, un peu comme un·e chef·fe d’orchestre du calendrier et des débats pour son parti.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.11.t">Whip</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.11.d">Le député chargé de s'assurer que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
+        <dd data-i18n="lex.11.d">La personne élue qui s’assure que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.12.t">Ministre associé·e / Ministre responsable de</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.12.d">Un ministre qui n'est pas le grand titulaire d'un ministère, mais qui a la charge officielle d'un dossier précis à l'intérieur ou en marge de celui-ci.</dd>
+        <dd data-i18n="lex.12.d">Un·e ministre qui n’est pas à la tête d’un ministère, mais qui a la charge officielle d’un dossier précis à l’intérieur ou en marge de celui-ci.</dd>
       </div>
-      <div class="lexique-item">
-        <dt data-i18n="lex.13.t">Présence (%)</dt>
-        <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
-        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans le Hansard de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au premier vote de la personne si elle a été élue en cours de route (élection partielle). L'Assemblée ne publie pas d'assiduité officielle. C'est un indicateur de présence, pas une mesure officielle. Un vote de vive voix ne laisse aucun nom : il n'entre pas dans le calcul.</dd>
-      </div>
+      <!-- « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
+           n'affiche aucune présence, et rien à l'Île n'appuyait la seconde définition. -->
     </dl>
     </div>
 
@@ -413,11 +409,8 @@ function goToFederal(evt){
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
       <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p">
-        <b style="color:var(--ink)">Projets de loi</b> — assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L'Assemblée écrase le fichier à chaque séance, alors on garde nos propres copies.<br>
-        <b style="color:var(--ink)">Texte officiel des projets</b> — docs.assembly.pe.ca, qui sert les PDF de l'Assemblée. Les adresses sont des identifiants sans index : on ne peut pas y trouver un projet, seulement l'ouvrir quand on connaît déjà son adresse.<br>
-        <b style="color:var(--ink)">Votes nominatifs</b> — le <i>Hansard</i> de chaque séance, en PDF. À l'Île, presque tout se vote de vive voix : un vote par appel nominal (<i>recorded division</i>) est rare, et c'est le seul qui donne le nom de chaque député·e.<br>
-        <b style="color:var(--ink)">Présence (%)</b> — calculée à partir des votes nominatifs ci-dessus et de rien d'autre : elle ne dit pas qui était en Chambre, seulement qui s'est levé lors d'un vote par appel nominal. Comme ces votes sont rares ici, le pourcentage repose sur peu de votes : à lire avec cette réserve.<br>
-        <b style="color:var(--ink)">Ce qui manque</b> — pas de résumés en langage clair pour l'instant : il faudrait le texte de chaque projet, et ces textes n'ont pas d'index. Le site de l'Assemblée et celui du gouvernement sont aussi protégés par un pare-robot, qui bloque les listes officielles ; on lit ce qui est ouvert, rien de plus.
+        <b style="color:var(--ink)">Projets de loi</b> — assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L’Assemblée écrase le fichier à chaque séance, alors on garde nos propres copies.<br>
+        <b style="color:var(--ink)">Ce qui manque</b> — pas de texte officiel ni de résumé : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver. Pas de votes, de ministres ni de député·e·s non plus : le Feuillet n’en donne pas la liste. Le site de l’Assemblée et celui du gouvernement sont protégés par un pare-robot, qui bloque les listes officielles. On lit ce qui est ouvert, rien de plus.
       </p>
     </div>
 

@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Prince Edward Island’s Legislative Assembly in plain language — DossierPEI</title>
-<meta name="description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next.">
+<meta name="description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
 <link rel="canonical" href="https://dossierpei.ca/en/">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Prince Edward Island’s Legislative Assembly in plain language — DossierPEI">
-<meta property="og:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next.">
+<meta property="og:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
 <meta property="og:url" content="https://dossierpei.ca/en/">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prince Edward Island’s Legislative Assembly in plain language — DossierPEI">
-<meta name="twitter:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next.">
+<meta name="twitter:description" content="Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -83,7 +83,7 @@
       "@id": "https://dossierpei.ca/#site",
       "name": "DossierPEI",
       "url": "https://dossierpei.ca/en/",
-      "description": "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next.",
+      "description": "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who sponsors them and what comes next.",
       "inLanguage": "en-CA",
       "publisher": {
         "@id": "https://dossierpei.ca/#organisation"
@@ -119,8 +119,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -136,11 +136,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -196,7 +196,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -270,7 +270,7 @@ function goToFederal(evt){
           <span class="hero-blue" data-i18n="hero.l3">who votes what.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">Prince Edward Island's Legislative Assembly, reorganized <b>by person</b> and translated into <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.</p>
+          <p data-i18n="hero.manifesto">The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.</p>
         </div>
         <a class="hero-cta" href="/en/bills" data-i18n="hero.cta">Explore →</a>
         <a class="hero-cta hero-cta-ligne" href="/en/ministers" data-i18n="hero.cta2">The members</a>
@@ -279,9 +279,9 @@ function goToFederal(evt){
 
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">0</b><span data-i18n="stat.ministres">Ministers</span></div>
-      <div class="stat-cell"><b id="statProjets">33</b><span data-i18n="stat.projets">Bills</span></div>
-      <div class="stat-cell"><b id="statVotes">0</b><span data-i18n="stat.votes">Votes recorded</span></div>
+      <div class="stat-cell" hidden=""><b id="statMinistres">0</b><span data-i18n="stat.ministres">Ministers</span></div>
+      <div class="stat-cell"><b id="statProjets">33</b><span data-i18n="stat.projets">Bills tracked</span></div>
+      <div class="stat-cell" hidden=""><b id="statVotes">0</b><span data-i18n="stat.votes">Votes recorded</span></div>
     </div>
 
     <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
@@ -300,14 +300,14 @@ function goToFederal(evt){
     <div class="nb-signales" id="band-challenged" hidden="">
     <div class="section-head" id="sec-challenged">
       <div>
-        <h2 id="challengedTitle">Les projets les plus consultés</h2>
+        <h2 id="challengedTitle">Most viewed bills</h2>
         <div class="sub" id="challengedSub"></div>
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">See more →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">The bill pages visited most over the last 30 days. Visits are counted without cookies and nothing about you is kept. This is not an official measure. Until there are enough visits, the most recently active bills complete the list, marked “Recent”.</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">The bill pages visited most over the last 30 days. Visits are counted without cookies and nothing about you is kept. This is not an official measure. Until there are enough visits, the latest bills to move on the Order Paper complete the list, marked “Recent”.</span></p>
     <div id="challengedList"></div>
-    <p class="nb-agir"><span data-i18n="signales.agir">To act officially:</span> <a href="/en/ministers" data-i18n="signales.depute">write to your MLA</a></p>
+    <p class="nb-agir" id="agirDepute" hidden=""><span data-i18n="signales.agir">To act officially:</span> <a href="/en/ministers" data-i18n="signales.depute">write to your MLA</a></p>
     </div>
 
 
@@ -331,10 +331,10 @@ function goToFederal(evt){
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
       <ul aria-label="Recently active bills">
-        <li><b><a href="/en/bills/28-67-3">Bill 28</a></b> — An Act to Amend the Farm Registration and Farm Organizations Funding Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
-        <li><b><a href="/en/bills/29-67-3">Bill 29</a></b> — An Act to Amend the Education Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
-        <li><b><a href="/en/bills/30-67-3">Bill 30</a></b> — Public Libraries Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
-        <li><b><a href="/en/bills/31-67-3">Bill 31</a></b> — An Act to Amend the Gasoline Tax Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/43-67-3">Bill 43</a></b> — Appropriation Act (Capital Expenditures) 2027 <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/55-67-3">Bill 55</a></b> — An Act to Amend the Residential Tenancy Act <span class="pr-meta">· Ordered for committee stage on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/56-67-3">Bill 56</a></b> — Supplementary Appropriation Act (No. 2) 2026 <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/113-67-3">Bill 113</a></b> — An Act to Amend the Audit Act <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
       </ul>
       <p class="pr-note">Official source: <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
     </div>
@@ -350,8 +350,8 @@ function goToFederal(evt){
       <div class="promo-compte">
         <div id="promoCompte">
           <div class="promo-compte-ligne">
-            <input type="email" id="promoEmail" placeholder="Votre courriel" aria-label="Votre courriel" disabled="">
-            <button class="account-btn" id="promoLienBtn" onclick="handlePromoLink()" disabled="">Recevoir le lien</button>
+            <input type="email" id="promoEmail" placeholder="Your email" aria-label="Your email" disabled="">
+            <button class="account-btn" id="promoLienBtn" onclick="handlePromoLink()" disabled="">Get the link</button>
           </div>
           
         </div>
@@ -368,34 +368,13 @@ function goToFederal(evt){
     </aside>
     </div>
 
-    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <!-- MASQUÉE (Martin, 17 déc. 2026) : la bande listait les motions des 2 dernières semaines.
-         scrapers/motions.js est resté du code albertain et data/motions.json contient 0 motion :
-         la section s'affichait donc avec sa promesse et une liste vide dessous. Le flux RSS
-         (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
-         Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
-         Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden="">
-    <div class="actu-grid">
-    <div>
-    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
-         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">What's new</h2><div class="sub" data-i18n="h.quoideneuf.sub">The latest motions in the Assembly</div><p class="nb-fil" data-i18n="quoideneuf.fil">The last 2 weeks, newest first. Click a motion to see its official source.</p></div></div>
-
-    <div id="body-quoideneuf">
+    <!-- QUOI DE NEUF : retirée du HTML servi (23 déc. 2026). La bande annonçait des motions, et aucune
+         n'est publiée. Restent la liste et son repère, que build-section-pages exige, cachés. Pour la
+         remettre, reprendre le balisage dans l'historique git une fois une source de motions arrêtée. -->
+    <div id="band-actu" hidden="">
     <div id="newsList"></div>
-    <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="What’s new at the Legislative Assembly">
-
-      </ul>
-      <p class="pr-note">Official source: <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
+    <div class="prerendu" data-prerendu="newsItems" hidden=""></div>
     </div>
-    </div>
-    </div>
-
-    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
-    </div><!-- /actu-grid -->
-    </div><!-- /band-actu -->
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->
     <div class="band band-blue bleed" id="band-mission">
@@ -415,7 +394,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">What this site tries to do</span>
             <ul>
-              <li data-i18n="mission.site.1">Organizes everything by person: one profile, all their files</li>
+              <li data-i18n="mission.site.1">Organizes everything by bill: one page, its next stage</li>
               <li data-i18n="mission.site.2">Translates the jargon into plain language (see the Glossary)</li>
               <li data-i18n="mission.site.3">Lets you follow what affects you, with no judgment or verdict</li>
             </ul>
@@ -496,7 +475,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -519,7 +498,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 

@@ -85,7 +85,7 @@ function summaryToHtml(bill) {
   // Î.-P.-É. (22 déc. 2026) : le texte EST publié — dire le contraire serait faux. Ce qui manque,
   // c'est le moyen de le TROUVER : docs.assembly.pe.ca sert les PDF de l'Assemblée, mais sans
   // index, donc sans l'adresse on ne peut pas l'atteindre. Et on ne devine pas une adresse.
-  const sansTexte = '<p><em>Pas de résumé : le texte de ce projet est bien publié par l’Assemblée, mais sans index qui permette de le retrouver à coup sûr. Ce que vous lisez ici vient du Feuillet des travaux.</em></p>';
+  const sansTexte = '<p><em>Pas de résumé : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver. Ce que vous lisez ici vient du Feuillet des travaux.</em></p>';
   const pasResume = sansTexte;
   return bulletsToHtml(bill.summary, bill.sansTexte ? sansTexte : pasResume);
 }
@@ -116,12 +116,17 @@ function main() {
     urlEn: b.urlEn || null,
     titleEn: b.titleEn || null,
     noteEn: b.noteEn || null,
-    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No summary: the Assembly does publish this bill’s text, but with no index to find it reliably. What you see here comes from the Order Paper.</em></p>',   // N.-B. : le message existe aussi en anglais
+    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No summary: the Assembly publishes the texts as PDFs, but with no list to find them. What you see here comes from the Order Paper.</em></p>',   // N.-B. : le message existe aussi en anglais
     lastActivity: b.lastActivity,
     presentedOn: b.presentedOn || null,
     // Î.-P.-É. : sans date de présentation, vuDu (le premier Feuillet où le projet apparaît)
     // est la seule date vérifiable à montrer sur la carte.
     vuDu: b.vuDu ?? null,
+    absentDepuis: b.absentDepuis ?? null,
+    etapeAttendue: b.etapeAttendue ?? null,
+    // Le dernier mouvement vu (scrapers/bills.js) : c'est lui qui classe les projets.
+    bougeLe: b.bougeLe ?? null,
+    aResume: Boolean(b.summary),
     // La législature et la session de dépôt : l'adresse de la page du projet (/projets-de-loi/3-43-3,
     // scripts/build-bill-pages.js) et le choix de l'archive (commun/dq.js). Le numéro seul ne suffit
     // pas : il recommence à 1 à chaque session. Absents jusqu'au 4 oct. 2026 : le partage retombait
@@ -137,12 +142,11 @@ function main() {
     _lois: Array.isArray(b.loisTouchees) ? b.loisTouchees : [],
   }));
 
-  bills.sort((a, b) => {
-    if (!a.lastActivity && !b.lastActivity) return 0;
-    if (!a.lastActivity) return 1;
-    if (!b.lastActivity) return -1;
-    return b.lastActivity.localeCompare(a.lastActivity);
-  });
+  // Le Feuillet redonne TOUS les projets à chaque séance : lastActivity est la même pour presque
+  // tous et ne classe rien. D'abord ceux qui ont bougé, puis les autres, puis ceux qui sont sortis.
+  bills.sort((a, b) => Number(Boolean(a.absentDepuis)) - Number(Boolean(b.absentDepuis))
+    || (b.bougeLe || b.vuDu || '').localeCompare(a.bougeLe || a.vuDu || '')
+    || Number(a.num) - Number(b.num));
 
   // Les résumés sortent de la page. Mesuré : 177 ko bruts, 55 ko compressés — plus du tiers du
   // poids compressé de la page, pour un texte qui ne s'affiche que dans la carte qu'on déplie.

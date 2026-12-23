@@ -95,17 +95,26 @@ function puces(id) {
 // deux gris identiques pour deux choses différentes sur la même page serait un piège.
 // Fermé par défaut : la page sert d'abord à montrer ce qui a changé. Le bloc disparaît tout
 // seul quand rien n'est sur la table.
+// Î.-P.-É. (23 déc. 2026) : deux boîtes. Le Feuillet ne dit pas pourquoi un projet en sort ; un
+// projet sorti ne peut donc pas être rangé avec ceux qui sont encore à l'étude.
 function aLEtude(bills) {
-  const liste = (bills || [])
+  const enCours = (bills || [])
     .filter((b) => b.status === 'encours')
     .sort((a, b) => String(a.num).localeCompare(String(b.num), 'en', { numeric: true }));
+  const inscrits = enCours.filter((b) => !b.absentDepuis), sortis = enCours.filter((b) => b.absentDepuis);
+  const s = (n) => (n > 1 ? 's' : '');
+  return boiteProjets(inscrits,
+    [`${inscrits.length} projet${s(inscrits.length)} au dernier Feuillet des travaux`, `${inscrits.length} bill${s(inscrits.length)} on the last Order Paper`],
+    ['Le Feuillet donne la prochaine étape prévue. Il ne dit pas ce qui s’est passé ensuite.', 'The Order Paper gives the next stage planned. It does not say what happened afterwards.'])
+    + boiteProjets(sortis,
+      [`${sortis.length} projet${s(sortis.length)} sorti${s(sortis.length)} du Feuillet : on ne sait pas pourquoi`, `${sortis.length} bill${s(sortis.length)} no longer on it: the reason is not known`],
+      ['Le Feuillet ne dit pas pourquoi un projet en sort.', 'The Order Paper does not say why a bill drops off.']);
+}
+function boiteProjets(liste, titre, note) {
   if (!liste.length) return '';
-  const n = liste.length;
   return `    <details class="nl-etude">
-      <summary class="nl-etude-h">${deux(`${n} projets sur la table — rien n'a encore changé`, `${n} bills on the table — nothing has changed yet`)}</summary>
-      <p class="nl-etude-note">${deux(
-        "Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.",
-        'Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.')}</p>
+      <summary class="nl-etude-h">${deux(...titre)}</summary>
+      <p class="nl-etude-note">${deux(...note)}</p>
 ${liste.some((b) => sujet(b.num)) ? `      <p class="nl-etude-note nl-etude-note2">${deux(
         'Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
         'The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.')}</p>
@@ -120,7 +129,7 @@ ${liste.map((b) => {
             <span class="nl-etude-nom">${deux(h(b.title || b.titleEn), h(b.titleEn || b.title))}</span>
           </summary>
           <div class="nl-etude-corps">
-            ${puces(b.id)}
+            ${b.aResume ? puces(b.id) : `<p>${deux(h(b.note), h(b.noteEn || b.note))}</p>`}
             <p class="nl-etude-lien"><a href="${fiche}">${deux('Voir la fiche complète →', 'See the full page →')}</a></p>
           </div>
         </details>`;
@@ -146,11 +155,8 @@ export function nouvellesLois(bills) {
   const depuis = lois.map((l) => l.sanction.slice(0, 4)).sort()[0] ?? jour.slice(0, 4);
   for (const b of sanctionnes) if (anneeDe(b) >= depuis && !connues.has(cleLoi(b.num, anneeDe(b)))) console.warn(`⚠ nouvelles lois : le projet de loi ${b.num} (${b.note}) manque dans data/nouvelles-lois.json`);
 
-  // Liste encore vide : on le dit, sans date de lecture ni compteur. Les projets à l'étude restent montrés.
-  if (!triees.length) return `<p class="nl-etude-note">${deux(
-    'Aucune loi n’est encore présentée ici : chaque loi sanctionnée doit d’abord être lue dans son texte officiel.',
-    'No Act is presented here yet: each Act must first be read in its official text.')}</p>
-${aLEtude(bills)}`;
+  // Liste encore vide : le haut de la page le dit (nlhero.sub). Les projets restent montrés.
+  if (!triees.length) return aLEtude(bills);
 
   const mois = [...new Set(triees.map((l) => l.sanction.slice(0, 7)))];
   const nom = (m, l) => MOIS[l][Number(m.slice(5)) - 1];

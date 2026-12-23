@@ -163,7 +163,7 @@ function rss(items) {
     <title>DossierPEI — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l’Assemblée législative de l’Île-du-Prince-Édouard : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les nouvelles de l’Assemblée législative de l’Île-du-Prince-Édouard relevées par DossierPEI. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

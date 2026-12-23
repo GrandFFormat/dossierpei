@@ -37,7 +37,7 @@
 })();
 </script>
 <title>Votes nominatifs à l’Île-du-Prince-Édouard — DossierPEI</title>
-<meta name="description" content="Les votes nominatifs de l’Assemblée législative de l’Île-du-Prince-Édouard : qui a voté pour ou contre, député·e par député·e, sans interprétation.">
+<meta name="description" content="Aucun vote nominatif de l’Assemblée législative de l’Île-du-Prince-Édouard n’est encore relevé ici : le Feuillet des travaux, seule source du site, n’en donne pas.">
 <link rel="canonical" href="https://dossierpei.ca/votes">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/votes">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/votes">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Votes nominatifs à l’Île-du-Prince-Édouard — DossierPEI">
-<meta property="og:description" content="Les votes nominatifs de l’Assemblée législative de l’Île-du-Prince-Édouard : qui a voté pour ou contre, député·e par député·e, sans interprétation.">
+<meta property="og:description" content="Aucun vote nominatif de l’Assemblée législative de l’Île-du-Prince-Édouard n’est encore relevé ici : le Feuillet des travaux, seule source du site, n’en donne pas.">
 <meta property="og:url" content="https://dossierpei.ca/votes">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Votes nominatifs à l’Île-du-Prince-Édouard — DossierPEI">
-<meta name="twitter:description" content="Les votes nominatifs de l’Assemblée législative de l’Île-du-Prince-Édouard : qui a voté pour ou contre, député·e par député·e, sans interprétation.">
+<meta name="twitter:description" content="Aucun vote nominatif de l’Assemblée législative de l’Île-du-Prince-Édouard n’est encore relevé ici : le Feuillet des travaux, seule source du site, n’en donne pas.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -121,7 +121,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -247,10 +247,10 @@ function goToFederal(evt){
         <span data-i18n="votehero.l1">Qui a voté</span>
         <span class="hero-outline" data-i18n="votehero.l2">pour ou contre.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="votehero.sub">Les votes nominatifs relevés dans le Hansard, tels quels. <b>On n'interprète pas — on montre.</b> Le Hansard ne nomme que celles et ceux qui se lèvent : qui ne figure dans aucun des deux camps peut être en mission, malade, retenu ailleurs, ou avoir choisi de ne pas se lever. Rien ne permet de les distinguer.</p>
+      <p class="view-hero-sub" data-i18n="votehero.vide">Aucun vote nominatif n’est encore relevé ici. Le Feuillet des travaux, seule source du site, ne donne pas les votes.</p>
     </div>
 
-    <div class="section-head">
+    <div class="section-head" id="votesTete" hidden>
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Registre des votes</h2>
         <div class="sub" data-i18n="votes.sub">La législature en cours — les noms sont lus dans le Hansard, le compte rendu mot pour mot des débats</div>
@@ -263,13 +263,8 @@ function goToFederal(evt){
     </div>
 
     <div id="votesList"></div>
-    <div class="prerendu" data-prerendu="votes">
-      <ul aria-label="Votes nominatifs récents">
-
-      </ul>
-      <p class="pr-note">Les 0 votes les plus récents, sur 0. Source officielle : le Hansard de l’Assemblée, <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
-    </div>
-    <div class="info-box">
+    <div class="prerendu" data-prerendu="votes" hidden></div>
+    <div class="info-box" id="votesInfo" hidden>
       <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— les noms sont lus dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal, séance par séance.<br><br>La plupart des projets de loi sont adoptés de vive voix, sans appel nominal : l'absence de vote nominatif ne veut pas dire l'absence de vote. On compare les noms au décompte du greffier. S'ils diffèrent, les totaux affichés sont ceux du greffier et la carte le dit. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
     </div>
 
@@ -287,7 +282,7 @@ function goToFederal(evt){
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Ligne de parti</h3>
-          <p data-i18n="lire.3.p">Un vote nominatif montre qui s'est levé de chaque côté, nom par nom. Le site ne dit pas si la personne a suivi son parti ou non : il met les noms et vous lisez.</p>
+          <p data-i18n="lire.3.p">Un vote nominatif montre qui s’est levé de chaque côté, nom par nom. Il ne dit pas si la personne a suivi son parti ou non.</p>
         </div>
       </div>
     </div>

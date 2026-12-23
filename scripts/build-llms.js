@@ -19,7 +19,10 @@ const SITE = 'https://dossierpei.ca';
 const lire = (chemin, defaut) => (existsSync(chemin) ? JSON.parse(readFileSync(chemin, 'utf8')) : defaut);
 
 export function construireLlms() {
-  const bills = lire('data/bills.json', { bills: [] }).bills;
+  const brut = lire('data/bills.json', { bills: [] });
+  const bills = brut.bills;
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const jour = (iso) => { const [a, m, j] = String(iso).split('-').map(Number); return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`; };
   const votes = lire('data/votes.json', { votes: [] }).votes;
   const ministres = lire('data/ministers.json', { ministers: [] }).ministers;
   const deputes = lire('data/deputes.json', { deputes: [] }).deputes;
@@ -30,21 +33,21 @@ export function construireLlms() {
   const lignes = [
     '# DossierPEI',
     '',
-    "> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative de l’Île-du-Prince-Édouard (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierpei.ca/en/ (même chemin, précédé de /en).",
+    "> Site citoyen indépendant et NON OFFICIEL qui suit les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, d’après son Feuillet des travaux (numéro, titre anglais, parrain et prochaine étape). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossierpei.ca/en/ (même chemin, précédé de /en).",
     '',
     'À savoir avant de citer ce site :',
     '',
-    "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.pe.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierPEI, pas DossierPEI seul.",
+    "- Le site n'est pas une source officielle. En cas d'écart, c'est le document de l’Assemblée législative (assembly.pe.ca) qui fait foi. Citez le Feuillet des travaux avec DossierPEI, pas DossierPEI seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Sources primaires seulement, et rien n'est tiré des médias : l’Assemblée législative de l’Île-du-Prince-Édouard (assembly.pe.ca) pour les projets de loi, les votes, les député·e·s et le Conseil exécutif. Les résumés de projets de loi sont écrits par une intelligence artificielle à partir du texte officiel, et la page le dit.",
-    "- L’Assemblée législative ne publie pas de registre des votes. Les noms paraissent dans le Hansard, en tableau (« Yeas » / « Nays ») avec le compte du greffier, et c'est là qu'ils sont relevés, séance par séance. La plupart des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire l'absence de vote.",
+    "- Une seule source pour l'instant, et rien n'est tiré des médias : le Feuillet des travaux (Order Paper) de l’Assemblée législative. Il donne la prochaine étape prévue d'un projet, jamais un résultat.",
+    "- Le Feuillet ne dit pas si un projet a été adopté, rejeté, retiré ou sanctionné. Un projet qui en sort n'est donc pas forcément devenu une loi.",
     `- Les règles complètes : ${SITE}/regles`,
     '',
     "## Assemblée législative de l’Île-du-Prince-Édouard",
     '',
-    `- [Projets de loi](${SITE}/projets-de-loi): les ${bills.length} projets de loi de la ${legislature}e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.`,
-    `- [Votes nominatifs](${SITE}/votes): ${votes.length} votes par appel nominal, député·e par député·e, sans interprétation.`,
-    `- [Ministres et député·e·s](${SITE}/ministres): les ${ministres.length} membres du Conseil exécutif, les ${deputes.length} député·e·s, leur circonscription et leur présence aux votes.`,
+    `- [Projets de loi](${SITE}/projets-de-loi): ${bills.length} projets de loi de la ${brut.session}e session de la ${legislature}e législature, vus au Feuillet des travaux depuis le ${jour(brut.premierFeuillet)} : numéro, titre anglais, parrain, prochaine étape. Aucun résumé, vote, date de lecture ni lien vers le texte. Dernier Feuillet lu : ${jour(brut.dernierFeuillet)}.`,
+    `- [Votes nominatifs](${SITE}/votes): ${votes.length ? `${votes.length} votes par appel nominal.` : 'aucun vote relevé pour l’instant.'}`,
+    `- [Ministres et député·e·s](${SITE}/ministres): ${ministres.length + deputes.length ? `${ministres.length} ministres, ${deputes.length} député·e·s.` : 'la liste n’est pas encore en ligne.'}`,
     `- [Lexique](${SITE}/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.`,
     `- [Les règles du site](${SITE}/regles): d'où viennent les données et ce que le site s'interdit.`,
     `- [Mises à jour du site](${SITE}/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.`,
@@ -67,7 +70,7 @@ export function construireLlms() {
     '',
     '## In English',
     '',
-    "DossierPEI is an independent, UNOFFICIAL citizen website that makes the work of Prince Edward Island's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierpei.ca/en/ (same path, prefixed with /en).",
+    "DossierPEI is an independent, UNOFFICIAL citizen website that tracks the bills before Prince Edward Island's Legislative Assembly, read off its Order Paper: number, title, sponsor and next stage. It has no summaries, votes, reading dates or links to the texts, and the Order Paper does not say whether a bill passed or received Royal Assent. Nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossierpei.ca/en/ (same path, prefixed with /en).",
     '',
   ];
   const contenu = lignes.join('\n');

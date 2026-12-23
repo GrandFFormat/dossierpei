@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Bill 34 (P.E.I.): An Act to Amend the Registered Health Professions Act — DossierPEI</title>
-<meta name="description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).…">
+<meta name="description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56). Sponsor…">
 <link rel="canonical" href="https://dossierpei.ca/en/bills/34-67-3">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/projets-de-loi/34-67-3">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/bills/34-67-3">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Bill 34 (P.E.I.): An Act to Amend the Registered Health Professions Act — DossierPEI">
-<meta property="og:description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).…">
+<meta property="og:description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56). Sponsor…">
 <meta property="og:url" content="https://dossierpei.ca/en/bills/34-67-3">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bill 34 (P.E.I.): An Act to Amend the Registered Health Professions Act — DossierPEI">
-<meta name="twitter:description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).…">
+<meta name="twitter:description" content="Bill 34: An Act to Amend the Registered Health Professions Act. Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56). Sponsor…">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -113,7 +113,6 @@
         "@type": "Person",
         "name": "Cory Deagle"
       },
-      "sameAs": null,
       "url": "https://dossierpei.ca/en/bills/34-67-3"
     }
   ]
@@ -131,8 +130,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -148,11 +147,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -208,7 +207,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -269,9 +268,9 @@ function goToFederal(evt){
       <div class="hero-h1 hero-h1-md">
         <h1 class="hero-sujet">Bill 34: An Act to Amend the Registered Health Professions Act</h1>
         <span data-i18n="projhero.l1">Bills,</span>
-        <span class="hero-outline" data-i18n="projhero.l2">translated plainly.</span>
+        <span class="hero-outline" data-i18n="projhero.l2">step by step.</span>
       </div>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its number, its promoter and the next stage written on the Assembly’s Order Paper. <b>The full text is not one click away: the Assembly publishes it as a PDF at addresses with no index.</b></p>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its number, its sponsor and the next stage written on the Assembly’s Order Paper. <b>The full text is not one click away: the Assembly publishes the texts as PDFs, but with no list to find them.</b></p>
       <!-- La date du dernier Feuillet des travaux lu. Écrite par scrapers/build-frontend-data.js
            (billsAvis) et posée par dq.js : le Feuillet est figé entre deux séances, donc tout
            chiffre de cette page décrit cette date-là, pas aujourd'hui. -->
@@ -286,7 +285,7 @@ function goToFederal(evt){
         <!-- Tri par activité. La logique existait déjà (toggleBillsSort) mais
              AUCUN bouton ne la déclenchait : la liste était figée sur « activité
              la plus récente » sans que personne puisse en sortir. -->
-        <button class="sort-toggle" id="sortToggle" onclick="toggleBillsSort()">↓ Activité récente</button>
+        <button class="sort-toggle" id="sortToggle" onclick="toggleBillsSort()">↓ Recent activity</button>
         <div class="quick-filters" id="billsQuickFilters"></div>
       </div>
     </div>
@@ -304,19 +303,19 @@ function goToFederal(evt){
     </div>
     <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
          comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/en/votes" data-i18n="projets.tousvotes">All recorded votes, motions included →</a></p>
+    <p class="archives-note" id="lienTousVotes" hidden=""><a href="/en/votes" data-i18n="projets.tousvotes">All recorded votes, motions included →</a></p>
 
     <!-- Titre de résultats (change avec le filtre actif) -->
     <div class="section-head min-group-head" id="billsResultHead">
-      <div><h2 id="billsResultTitle">Tous les projets</h2></div>
+      <div><h2 id="billsResultTitle">All bills</h2></div>
       <span class="head-note" id="billsResultNote"></span>
     </div>
 
     <div id="billsList"><article class="bill-prerendu">
 <h2>Bill 34: An Act to Amend the Registered Health Professions Act</h2>
 <p>Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56). · Sponsor: Cory Deagle</p>
-<p><em>No summary: the Assembly does publish this bill’s text, but with no index to find it reliably. What you see here comes from the Order Paper.</em></p>
-<p><a href="" rel="noopener">The bill on the Legislative Assembly website (assembly.pe.ca)</a></p>
+<p><em>No summary: the Assembly publishes the texts as PDFs, but with no list to find them. What you see here comes from the Order Paper.</em></p>
+
 </article></div>
     <div class="prerendu" data-prerendu="bills">
       <h2>Other bills of the 3rd session</h2>
@@ -432,7 +431,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -455,7 +454,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 

@@ -114,7 +114,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -251,7 +251,7 @@ function goToFederal(evt){
           <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">L’Assemblée législative de l’Île-du-Prince-Édouard, réorganisée <b>par personne</b> et traduite <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
         <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
         <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
@@ -286,9 +286,9 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n'est gardé sur vous. Ce n'est pas une mesure officielle. Tant qu'il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n’est gardé sur vous. Ce n’est pas une mesure officielle. Tant qu’il y a peu de visites, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
-    <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
+    <p class="nb-agir" id="agirDepute"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
     </div>
 
 
@@ -341,29 +341,13 @@ function goToFederal(evt){
     </aside>
     </div>
 
-    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <!-- MASQUÉE (Martin, 17 déc. 2026) : la bande listait les motions des 2 dernières semaines.
-         scrapers/motions.js est resté du code albertain et data/motions.json contient 0 motion :
-         la section s'affichait donc avec sa promesse et une liste vide dessous. Le flux RSS
-         (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
-         Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
-         Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden>
-    <div class="actu-grid">
-    <div>
-    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
-         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l'Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
-
-    <div id="body-quoideneuf">
+    <!-- QUOI DE NEUF : retirée du HTML servi (23 déc. 2026). La bande annonçait des motions, et aucune
+         n'est publiée. Restent la liste et son repère, que build-section-pages exige, cachés. Pour la
+         remettre, reprendre le balisage dans l'historique git une fois une source de motions arrêtée. -->
+    <div id="band-actu" hidden>
     <div id="newsList"></div>
     <!--PRERENDU:newsList-->
     </div>
-    </div>
-
-    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
-    </div><!-- /actu-grid -->
-    </div><!-- /band-actu -->
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->
     <div class="band band-blue bleed" id="band-mission">
@@ -383,7 +367,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">Ce site essaie de faire</span>
             <ul>
-              <li data-i18n="mission.site.1">Organise tout par personne : une fiche, tous ses dossiers</li>
+              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche, sa prochaine étape</li>
               <li data-i18n="mission.site.2">Traduit le jargon en langage clair (voir le Lexique)</li>
               <li data-i18n="mission.site.3">Vous laisse suivre ce qui vous touche, sans jugement ni verdict</li>
             </ul>
@@ -408,7 +392,7 @@ function goToFederal(evt){
 
       <!-- Grande recherche façon maquette : loupe sur cellule jaune. Même rangée
            que sur Projets de loi (.projets-controls = flex + retour à la ligne). -->
-      <div class="projets-controls">
+      <div class="projets-controls" id="minRecherche">
         <div class="brutal-search">
           <span class="bs-icon" aria-hidden="true">🔍</span>
           <input type="text" id="searchMinistres" data-i18n-placeholder="ph.searchMinistres" placeholder="Nom, circonscription, parti…">
@@ -492,9 +476,9 @@ function goToFederal(evt){
       <h2 class="hero-h1 hero-h1-md">
         <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi de l’Île-du-Prince-Édouard</span>
         <span data-i18n="projhero.l1">Projets de loi,</span>
-        <span class="hero-outline" data-i18n="projhero.l2">traduits en clair.</span>
+        <span class="hero-outline" data-i18n="projhero.l2">suivis pas à pas.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l'Assemblée. <b>Le texte intégral, lui, n'est pas à un clic : l'Assemblée le publie en PDF à des adresses sans index.</b></p>
+      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son numéro, son parrain et la prochaine étape inscrite au Feuillet des travaux de l’Assemblée. <b>Le texte intégral n’est pas à un clic : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver.</b></p>
       <!-- La date du dernier Feuillet des travaux lu. Écrite par scrapers/build-frontend-data.js
            (billsAvis) et posée par dq.js : le Feuillet est figé entre deux séances, donc tout
            chiffre de cette page décrit cette date-là, pas aujourd'hui. -->
@@ -556,7 +540,7 @@ function goToFederal(evt){
       <p class="view-hero-sub" data-i18n="votehero.sub">Les votes nominatifs relevés dans le Hansard, tels quels. <b>On n'interprète pas — on montre.</b> Le Hansard ne nomme que celles et ceux qui se lèvent : qui ne figure dans aucun des deux camps peut être en mission, malade, retenu ailleurs, ou avoir choisi de ne pas se lever. Rien ne permet de les distinguer.</p>
     </div>
 
-    <div class="section-head">
+    <div class="section-head" id="votesTete">
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Registre des votes</h2>
         <div class="sub" data-i18n="votes.sub">La législature en cours — les noms sont lus dans le Hansard, le compte rendu mot pour mot des débats</div>
@@ -570,7 +554,7 @@ function goToFederal(evt){
 
     <div id="votesList"></div>
     <!--PRERENDU:votesList-->
-    <div class="info-box">
+    <div class="info-box" id="votesInfo">
       <b data-i18n="votes.info.b">Sur le détail « qui a voté quoi »</b> <span data-i18n="votes.info.text">— les noms sont lus dans le Hansard, le compte rendu mot pour mot des débats, lors d'un vote par appel nominal, séance par séance.<br><br>La plupart des projets de loi sont adoptés de vive voix, sans appel nominal : l'absence de vote nominatif ne veut pas dire l'absence de vote. On compare les noms au décompte du greffier. S'ils diffèrent, les totaux affichés sont ceux du greffier et la carte le dit. Un vote dont un seul nom ne se rattache pas à la liste des député·e·s n'est pas publié. Le parti affiché est le parti actuel de chaque député·e.</span>
     </div>
 
@@ -588,7 +572,7 @@ function goToFederal(evt){
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Ligne de parti</h3>
-          <p data-i18n="lire.3.p">Un vote nominatif montre qui s'est levé de chaque côté, nom par nom. Le site ne dit pas si la personne a suivi son parti ou non : il met les noms et vous lisez.</p>
+          <p data-i18n="lire.3.p">Un vote nominatif montre qui s’est levé de chaque côté, nom par nom. Il ne dit pas si la personne a suivi son parti ou non.</p>
         </div>
       </div>
     </div>
@@ -683,7 +667,7 @@ function goToFederal(evt){
         <span data-i18n="nlhero.l1">Ce qui a changé,</span>
         <span class="hero-outline" data-i18n="nlhero.l2">mois par mois.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Chaque loi de l’Île-du-Prince-Édouard sanctionnée en 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.</p>
+      <p class="view-hero-sub" data-i18n="nlhero.sub">Aucune loi n’est listée ici pour l’instant. Le Feuillet des travaux, seule source du site, ne dit pas quand un projet est sanctionné.</p>
     </div>
     <!--PRERENDU:nouvellesLois-->
   </section>
@@ -721,12 +705,11 @@ function goToFederal(evt){
     <div class="quick-nav" id="quickNavLexique">
       <span class="quick-nav-label" data-i18n="quicknav.label">Aller à :</span>
       <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Qui gravite autour</a>
-      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Registre des lobbyistes</a>
       <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Lexique</a>
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l’Assemblée — vrais noms, vraies fonctions actuelles</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l’Assemblée</div></div></div>
 
     <div id="body-personnes">
 
@@ -774,7 +757,12 @@ function goToFederal(evt){
       <div class="lexique-item" id="etapes">
         <dt data-i18n="lex.1.t">Projet de loi</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.1.d">Le texte qu'un député ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+        <dd data-i18n="lex.1.d">Le texte qu’un·e député·e ou le gouvernement soumet à l’Assemblée pour qu’il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+      </div>
+      <div class="lexique-item" id="etape-premiere">
+        <dt data-i18n="lex.17.t">Première lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.17.d">L’arrivée officielle du projet de loi à l’Assemblée. Le débat sur son idée générale vient après, à la deuxième lecture.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Deuxième lecture</dt>
@@ -797,11 +785,6 @@ function goToFederal(evt){
         <dd data-i18n="lex.5.d">La toute dernière étape : le lieutenant-gouverneur ou la lieutenante-gouverneure donne son assentiment officiel et le projet de loi devient formellement une loi de l’Île-du-Prince-Édouard.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.16.t">Sanction en bloc</dt>
-        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.16.d">Les projets de loi se déposent au fil des semaines, mais la sanction royale tombe presque toujours le même jour, le dernier de la séance. Un projet déposé au début de la session attend des semaines, un autre déposé la veille du dernier jour attend un jour : le second n'est pas plus simple, les deux ont pris le même train. L'exception est un projet urgent, comme le financement provisoire des ministères, sanctionné seul parce que l'État doit payer ses factures le 1er avril.</dd>
-      </div>
-      <div class="lexique-item">
         <dt data-i18n="lex.6.t">Comité</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
         <dd data-i18n="lex.6.d">Un groupe plus restreint de député·e·s qui étudie un sujet ou un projet de loi en profondeur, peut entendre des expert·e·s et des citoyen·ne·s, puis fait rapport à l'Assemblée au complet.</dd>
@@ -814,17 +797,17 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un ministre, d’un cabinet ou de fonctionnaires. La loi oblige seulement à l’inscrire au registre des lobbyistes de la province, qui dit qui fait pression, pour qui et sur quel sujet, jamais ce qui s’est dit.</dd>
+        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés — par opposition à un vote de vive voix, où rien n'est attribué à personne. À l’Île-du-Prince-Édouard, le Hansard imprime chaque vote nominatif dans un tableau à deux colonnes, « Yeas » et « Nays », puis le greffier annonce le compte à voix haute. C'est là que ce site lit les votes. Bien des projets de loi passent de vive voix, sans vote nominatif.</dd>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés, contrairement à un vote de vive voix, où rien n’est attribué à personne. Aucun n’est encore relevé sur ce site : le Feuillet des travaux n’en donne pas.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.8.t">Journals (le registre des travaux)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.8.d">Le registre officiel des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. L'Assemblée ne traduit pas ce nom. Ce site ne s'en sert pas : les votes nominatifs sont lus dans le Hansard.</dd>
+        <dd data-i18n="lex.8.d">Le registre officiel des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. Ce site ne s’en sert pas pour l’instant.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.9.t">Hansard</dt>
@@ -834,23 +817,20 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.10.t">Leader parlementaire</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.10.d">Le député responsable d'organiser les travaux de son groupe à l'Assemblée — un peu le chef d'orchestre du calendrier et des débats pour son parti.</dd>
+        <dd data-i18n="lex.10.d">La personne élue qui organise les travaux de son groupe à l’Assemblée, un peu comme un·e chef·fe d’orchestre du calendrier et des débats pour son parti.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.11.t">Whip</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.11.d">Le député chargé de s'assurer que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
+        <dd data-i18n="lex.11.d">La personne élue qui s’assure que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.12.t">Ministre associé·e / Ministre responsable de</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.12.d">Un ministre qui n'est pas le grand titulaire d'un ministère, mais qui a la charge officielle d'un dossier précis à l'intérieur ou en marge de celui-ci.</dd>
+        <dd data-i18n="lex.12.d">Un·e ministre qui n’est pas à la tête d’un ministère, mais qui a la charge officielle d’un dossier précis à l’intérieur ou en marge de celui-ci.</dd>
       </div>
-      <div class="lexique-item">
-        <dt data-i18n="lex.13.t">Présence (%)</dt>
-        <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
-        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans le Hansard de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au premier vote de la personne si elle a été élue en cours de route (élection partielle). L'Assemblée ne publie pas d'assiduité officielle. C'est un indicateur de présence, pas une mesure officielle. Un vote de vive voix ne laisse aucun nom : il n'entre pas dans le calcul.</dd>
-      </div>
+      <!-- « Présence (%) » (lex.13) et « Sanction en bloc » (lex.16) retirés le 23 déc. 2026 : le site
+           n'affiche aucune présence, et rien à l'Île n'appuyait la seconde définition. -->
     </dl>
     </div>
 
@@ -864,11 +844,8 @@ function goToFederal(evt){
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
       <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p">
-        <b style="color:var(--ink)">Projets de loi</b> — assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L'Assemblée écrase le fichier à chaque séance, alors on garde nos propres copies.<br>
-        <b style="color:var(--ink)">Texte officiel des projets</b> — docs.assembly.pe.ca, qui sert les PDF de l'Assemblée. Les adresses sont des identifiants sans index : on ne peut pas y trouver un projet, seulement l'ouvrir quand on connaît déjà son adresse.<br>
-        <b style="color:var(--ink)">Votes nominatifs</b> — le <i>Hansard</i> de chaque séance, en PDF. À l'Île, presque tout se vote de vive voix : un vote par appel nominal (<i>recorded division</i>) est rare, et c'est le seul qui donne le nom de chaque député·e.<br>
-        <b style="color:var(--ink)">Présence (%)</b> — calculée à partir des votes nominatifs ci-dessus et de rien d'autre : elle ne dit pas qui était en Chambre, seulement qui s'est levé lors d'un vote par appel nominal. Comme ces votes sont rares ici, le pourcentage repose sur peu de votes : à lire avec cette réserve.<br>
-        <b style="color:var(--ink)">Ce qui manque</b> — pas de résumés en langage clair pour l'instant : il faudrait le texte de chaque projet, et ces textes n'ont pas d'index. Le site de l'Assemblée et celui du gouvernement sont aussi protégés par un pare-robot, qui bloque les listes officielles ; on lit ce qui est ouvert, rien de plus.
+        <b style="color:var(--ink)">Projets de loi</b> — assembly.pe.ca, le Feuillet des travaux (<i>Order Paper</i>) de chaque jour de séance, en PDF, en anglais seulement : numéro, titre, parrain et prochaine étape. L’Assemblée écrase le fichier à chaque séance, alors on garde nos propres copies.<br>
+        <b style="color:var(--ink)">Ce qui manque</b> — pas de texte officiel ni de résumé : l’Assemblée publie les textes en PDF, mais sans liste pour les trouver. Pas de votes, de ministres ni de député·e·s non plus : le Feuillet n’en donne pas la liste. Le site de l’Assemblée et celui du gouvernement sont protégés par un pare-robot, qui bloque les listes officielles. On lit ce qui est ouvert, rien de plus.
       </p>
     </div>
 
@@ -893,7 +870,7 @@ function goToFederal(evt){
         <span data-i18n="regleshero.l1">Les règles,</span>
         <span class="hero-outline" data-i18n="regleshero.l2">noir sur blanc.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce qu'une institution ou un parti a lui-même publié, tel quel, avec un lien vers l'original. <b>Et il dit clairement ce qui manque.</b></p>
+      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce que l’Assemblée législative a elle-même publié. <b>Et il dit clairement ce qui manque.</b></p>
     </div>
     <ol class="regles-liste">
       <li class="regle">
@@ -902,7 +879,7 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : l’<b>Assemblée législative de l’Île-du-Prince-Édouard</b> (assembly.pe.ca) pour les projets de loi, leurs étapes et les député·e·s. Le Conseil exécutif vient des profils officiels des député·e·s, sur le même site. Pour la législature en cours, les votes nominatifs sont lus dans le Hansard.</p>
+        <p data-i18n="regles.2.p">On cite l’institution elle-même, jamais quelqu’un qui en parle. Pour l’instant, une seule source : le <b>Feuillet des travaux de l’Assemblée législative</b>.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
@@ -910,11 +887,11 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
-        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : cinq secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots. Quand l'accès est bloqué, on écrit à l'organisme pour demander la permission.</p>
+        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : dix secondes entre deux lectures sur assembly.pe.ca, que son robots.txt ne réclame pourtant pas. On ne contourne jamais un CAPTCHA ni une protection contre les robots.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>
-        <p data-i18n="regles.8.p">Les résumés en langage clair sont faits à partir du texte officiel et le texte intégral reste à un clic. En cas d'écart, c'est le document d'origine qui compte. Le site est indépendant et n'a aucun caractère officiel.</p>
+        <p data-i18n="regles.8.p">Le document de l’Assemblée fait toujours foi. Le site est indépendant et n’a aucun caractère officiel.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">6</span><span data-i18n="regles.9.h">On explique ce qui manque</span></h2>
@@ -937,19 +914,19 @@ function goToFederal(evt){
     <!-- Alberta (Martin, 5 déc. 2026) : l'icône Reddit a quitté l'en-tête ; cette page, ouverte par le V,
          explique comment s'impliquer, Reddit d'abord. -->
     <h2 class="benevoles-titre" data-i18n="benevoles.reddit.h">Le plus simple : r/DossierCanada</h2>
-    <p class="regles-suite" data-i18n="benevoles.reddit.p">Sur <a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener">r/DossierCanada</a>, vous pouvez poser une question sur un projet de loi, signaler une erreur dans un résumé ou proposer votre propre résumé. Un compte Reddit suffit.</p>
+    <p class="regles-suite" data-i18n="benevoles.reddit.p">Sur <a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener">r/DossierCanada</a>, vous pouvez poser une question sur un projet de loi, signaler une erreur ou proposer votre propre résumé. Un compte Reddit suffit.</p>
     <ol class="regles-liste">
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">1</span><span data-i18n="benevoles.1.h">Choisissez un projet de loi</span></h2>
-        <p data-i18n="benevoles.1.p">Prenez un projet qui vous intéresse dans la <a href="/projets-de-loi">liste des projets de loi</a> puis lisez son texte officiel.</p>
+        <p data-i18n="benevoles.1.p">Prenez un projet qui vous intéresse dans la <a href="/projets-de-loi">liste des projets de loi</a>. Le site n’a pas de lien vers son texte officiel : il faut le trouver vous-même.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="benevoles.2.h">Faites un post sur r/DossierCanada</span></h2>
-        <p data-i18n="benevoles.2.p">Mettez en titre la province et le numéro du projet de loi, par exemple « Prince Edward Island – projet de loi 12 ». Dans le post, écrivez votre résumé ou votre correction en quelques courtes puces : ce que le projet change et qui il touche, sans dire si c’est une bonne idée.</p>
+        <p data-i18n="benevoles.2.p">Mettez en titre la province et le numéro du projet de loi, par exemple « Île-du-Prince-Édouard – projet de loi 12 ». Dans le post, écrivez votre résumé en quelques courtes puces : ce que le projet change et qui il touche, sans dire si c’est une bonne idée. Joignez l’adresse du texte officiel.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="benevoles.3.h">On vérifie, puis on publie</span></h2>
-        <p data-i18n="benevoles.3.p">Votre texte est vérifié par IA : chaque affirmation est comparée au texte officiel du projet de loi. S’il est exact, il remplace le résumé actuel sur le site, avec votre nom d’utilisateur.</p>
+        <p data-i18n="benevoles.3.p">Votre texte est vérifié par IA : chaque affirmation est comparée au texte officiel dont vous avez donné l’adresse. S’il est exact, il est publié sur le site, avec votre nom d’utilisateur.</p>
       </li>
     </ol>
     <p class="benevoles-action"><a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener" data-i18n="benevoles.cta">Aller sur r/DossierCanada</a></p>
@@ -998,12 +975,12 @@ function goToFederal(evt){
         <li class="rate" data-i18n="p404.e3">Étude en comité</li>
         <li class="rate" data-i18n="p404.e4">Sanction royale</li>
       </ul>
-      <p class="p404-blague" data-i18n="p404.blague">Ce vote est une blague : il n'a jamais eu lieu et il n'y a pas 404 député·e·s. Sur ce site, c'est la seule donnée inventée. <a href="/votes">Les vrais votes sont ici.</a></p>
+      <p class="p404-blague" data-i18n="p404.blague">Ce vote est une blague : il n’a jamais eu lieu et il n’y a pas 404 député·e·s. Sur ce site, c’est la seule donnée inventée.</p>
     </div>
 
     <ul class="p404-liens">
-      <li><a href="/projets-de-loi"><span data-i18n="nav.projets">Projets de loi</span><small data-i18n="p404.lien1">Ceux qui existent pour vrai, résumés en clair.</small></a></li>
-      <li><a href="/votes"><span data-i18n="nav.votes">Votes</span><small data-i18n="p404.lien2">Qui a voté quoi, député·e par député·e.</small></a></li>
+      <li><a href="/projets-de-loi"><span data-i18n="nav.projets">Projets de loi</span><small data-i18n="p404.lien1">Ceux qui existent pour vrai, avec leur prochaine étape.</small></a></li>
+      <li><a href="/votes"><span data-i18n="nav.votes">Votes</span><small data-i18n="p404.lien2">Aucun vote relevé pour l’instant : la page dit pourquoi.</small></a></li>
       <li><a href="/"><span data-i18n="p404.accueil">Accueil</span><small data-i18n="p404.lien4">On recommence du début, sans rancune.</small></a></li>
     </ul>
   </section>
@@ -1096,7 +1073,7 @@ function goToFederal(evt){
         <p class="createur-lead" data-i18n="bd.mot1">Si on veut que les gens comprennent la politique, il faut la ramener à leur niveau.</p>
         <p data-i18n="bd.mot2">Quand j'ai voulu m'y intéresser, en plus de ne pas connaître le jargon, les projets de loi tenaient en deux lignes… et cinquante PDF. Le commun des mortels passait son chemin.</p>
         <p data-i18n="bd.mot3">J'ai eu l'idée de me servir de l'intelligence artificielle pour, d'abord, analyser tout ça et ensuite le vulgariser. C'est comme ça que DossierQuébec est né, puis DossierPEI.</p>
-        <p data-i18n="bd.mot4">En plus du récapitulatif écrit par l'IA, j'ai mis à la disposition des gens un lexique qui explique les fondements du jargon politique.</p>
+        <p data-i18n="bd.mot4">J’ai aussi mis à la disposition des gens un lexique qui explique les fondements du jargon politique.</p>
         <!-- Martin (17 déc. 2026) : son profil LinkedIn, sous son mot. rel="me" dit aux
              moteurs et aux IA que la personne du site et celle du profil sont la même. -->
         <p class="createur-lien"><a href="https://www.linkedin.com/in/martin-archambault-0bbb972a/" rel="me noopener" target="_blank" data-i18n="bd.linkedin">Me joindre sur LinkedIn ↗</a></p>
@@ -1159,338 +1136,8 @@ const ministers = [];
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-22T19:35:06.655Z */
+   Généré le 2026-12-23T12:50:33.579Z */
 const bills = [
-  {
-    "id": 6703028,
-    "num": 28,
-    "title": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Hilton MacLennan",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703029,
-    "num": 29,
-    "title": "An Act to Amend the Education Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Robin Croucher",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Education Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703030,
-    "num": 30,
-    "title": "Public Libraries Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Robin Croucher",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Public Libraries Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703031,
-    "num": 31,
-    "title": "An Act to Amend the Gasoline Tax Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Jill Burridge",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Gasoline Tax Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703032,
-    "num": 32,
-    "title": "An Act to Amend the Combative Sport Commissioner Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Ernie Hudson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Combative Sport Commissioner Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703033,
-    "num": 33,
-    "title": "An Act to Repeal the Denturists Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Cory Deagle",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Repeal the Denturists Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703034,
-    "num": 34,
-    "title": "An Act to Amend the Registered Health Professions Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Cory Deagle",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Registered Health Professions Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703035,
-    "num": 35,
-    "title": "An Act to Amend the Health Information Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Cory Deagle",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Health Information Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703036,
-    "num": 36,
-    "title": "An Act to Amend the Consumer Reporting Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Consumer Reporting Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703037,
-    "num": 37,
-    "title": "Coroners Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Coroners Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703038,
-    "num": 38,
-    "title": "Correctional Services Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Correctional Services Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703039,
-    "num": 39,
-    "title": "Entry and Search Warrant Procedures Amendment Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Entry and Search Warrant Procedures Amendment Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703040,
-    "num": 40,
-    "title": "Good Samaritan Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Good Samaritan Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703041,
-    "num": 41,
-    "title": "Government Reorganization Act (No. 2)",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Government Reorganization Act (No. 2)",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703042,
-    "num": 42,
-    "title": "An Act to Amend the Securities Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Bloyce Thompson",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Securities Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
   {
     "id": 6703043,
     "num": 43,
@@ -1507,204 +1154,10 @@ const bills = [
     "lastActivity": "2026-12-04",
     "presentedOn": null,
     "vuDu": "2026-12-04",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703044,
-    "num": 44,
-    "title": "An Act to Amend the Liquor Control Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Jill Burridge",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Liquor Control Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703045,
-    "num": 45,
-    "title": "An Act to Amend the Procurement of Goods Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Jill Burridge",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Procurement of Goods Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703048,
-    "num": 48,
-    "title": "Technical Safety Omnibus Act",
-    "status": "encours",
-    "step": 1,
-    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Darlene Compton",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Technical Safety Omnibus Act",
-    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703049,
-    "num": 49,
-    "title": "Appeals, Land and Regulatory Commission Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Robin Croucher",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Appeals, Land and Regulatory Commission Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703050,
-    "num": 50,
-    "title": "An Act to Amend the Municipal Government Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Kent Dollar",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Municipal Government Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703051,
-    "num": 51,
-    "title": "Performance-based Regulation Review Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Jill Burridge",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Performance-based Regulation Review Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703052,
-    "num": 52,
-    "title": "Electricity Consumer Advocate Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Jill Burridge",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Electricity Consumer Advocate Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703053,
-    "num": 53,
-    "title": "An Act to Amend the Medical and Hospital Services Insurance Act",
-    "status": "encours",
-    "step": 1,
-    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Cory Deagle",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
-    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703054,
-    "num": 54,
-    "title": "Health Facilities Licensing Act",
-    "status": "encours",
-    "step": 3,
-    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Cory Deagle",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "Health Facilities Licensing Act",
-    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": "2026-12-04",
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1727,6 +1180,10 @@ const bills = [
     "lastActivity": "2026-12-04",
     "presentedOn": null,
     "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "comite",
+    "bougeLe": "2026-12-04",
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1749,50 +1206,10 @@ const bills = [
     "lastActivity": "2026-12-04",
     "presentedOn": null,
     "vuDu": "2026-12-04",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703101,
-    "num": 101,
-    "title": "An Act to Amend the Community Care Facilities and Nursing Home Act",
-    "status": "encours",
-    "step": 1,
-    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Matthew MacFarlane",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
-    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
-    "legislature": 67,
-    "introSession": 3,
-    "enBref": null,
-    "nbLois": null,
-    "omnibus": false
-  },
-  {
-    "id": 6703110,
-    "num": 110,
-    "title": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
-    "status": "encours",
-    "step": 1,
-    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
-    "sponsor": "Matthew MacFarlane",
-    "summaryAiGenerated": false,
-    "url": null,
-    "urlEn": null,
-    "titleEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
-    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
-    "lastActivity": "2026-12-04",
-    "presentedOn": null,
-    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": "2026-12-04",
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1815,6 +1232,686 @@ const bills = [
     "lastActivity": "2026-12-04",
     "presentedOn": null,
     "vuDu": "2026-12-04",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": "2026-12-04",
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703045,
+    "num": 45,
+    "title": "An Act to Amend the Procurement of Goods Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Jill Burridge",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Procurement of Goods Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": "2026-12-03",
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703054,
+    "num": 54,
+    "title": "Health Facilities Licensing Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Cory Deagle",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Health Facilities Licensing Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": "2026-12-03",
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703049,
+    "num": 49,
+    "title": "Appeals, Land and Regulatory Commission Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Robin Croucher",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Appeals, Land and Regulatory Commission Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": "2026-12-02",
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703028,
+    "num": 28,
+    "title": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Hilton MacLennan",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703029,
+    "num": 29,
+    "title": "An Act to Amend the Education Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Robin Croucher",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Education Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703030,
+    "num": 30,
+    "title": "Public Libraries Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Robin Croucher",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Public Libraries Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703031,
+    "num": 31,
+    "title": "An Act to Amend the Gasoline Tax Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Jill Burridge",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Gasoline Tax Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703032,
+    "num": 32,
+    "title": "An Act to Amend the Combative Sport Commissioner Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Ernie Hudson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Combative Sport Commissioner Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703033,
+    "num": 33,
+    "title": "An Act to Repeal the Denturists Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Cory Deagle",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Repeal the Denturists Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703034,
+    "num": 34,
+    "title": "An Act to Amend the Registered Health Professions Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Cory Deagle",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Registered Health Professions Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703035,
+    "num": 35,
+    "title": "An Act to Amend the Health Information Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Cory Deagle",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Health Information Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703036,
+    "num": 36,
+    "title": "An Act to Amend the Consumer Reporting Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Consumer Reporting Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703037,
+    "num": 37,
+    "title": "Coroners Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Coroners Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703038,
+    "num": 38,
+    "title": "Correctional Services Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Correctional Services Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703039,
+    "num": 39,
+    "title": "Entry and Search Warrant Procedures Amendment Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Entry and Search Warrant Procedures Amendment Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703040,
+    "num": 40,
+    "title": "Good Samaritan Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Good Samaritan Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703041,
+    "num": 41,
+    "title": "Government Reorganization Act (No. 2)",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Government Reorganization Act (No. 2)",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703042,
+    "num": 42,
+    "title": "An Act to Amend the Securities Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Bloyce Thompson",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Securities Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703044,
+    "num": 44,
+    "title": "An Act to Amend the Liquor Control Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Jill Burridge",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Liquor Control Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703048,
+    "num": 48,
+    "title": "Technical Safety Omnibus Act",
+    "status": "encours",
+    "step": 1,
+    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Darlene Compton",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Technical Safety Omnibus Act",
+    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703050,
+    "num": 50,
+    "title": "An Act to Amend the Municipal Government Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Kent Dollar",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Municipal Government Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703051,
+    "num": 51,
+    "title": "Performance-based Regulation Review Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Jill Burridge",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Performance-based Regulation Review Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703052,
+    "num": 52,
+    "title": "Electricity Consumer Advocate Act",
+    "status": "encours",
+    "step": 3,
+    "note": "Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Jill Burridge",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "Electricity Consumer Advocate Act",
+    "noteEn": "Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703053,
+    "num": 53,
+    "title": "An Act to Amend the Medical and Hospital Services Insurance Act",
+    "status": "encours",
+    "step": 1,
+    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Cory Deagle",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
+    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703101,
+    "num": 101,
+    "title": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+    "status": "encours",
+    "step": 1,
+    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Matthew MacFarlane",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": null,
+    "aResume": false,
+    "legislature": 67,
+    "introSession": 3,
+    "enBref": null,
+    "nbLois": null,
+    "omnibus": false
+  },
+  {
+    "id": 6703110,
+    "num": 110,
+    "title": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+    "status": "encours",
+    "step": 1,
+    "note": "Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).",
+    "sponsor": "Matthew MacFarlane",
+    "summaryAiGenerated": false,
+    "url": null,
+    "urlEn": null,
+    "titleEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+    "noteEn": "Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).",
+    "lastActivity": "2026-12-04",
+    "presentedOn": null,
+    "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "deuxieme",
+    "bougeLe": null,
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1837,6 +1934,10 @@ const bills = [
     "lastActivity": "2026-12-04",
     "presentedOn": null,
     "vuDu": "2026-12-01",
+    "absentDepuis": null,
+    "etapeAttendue": "troisieme",
+    "bougeLe": null,
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1849,16 +1950,20 @@ const bills = [
     "title": "An Act to Amend the Lands Protection Act (No. 2)",
     "status": "encours",
     "step": 2,
-    "note": "Absent du Feuillet des travaux depuis celui du 4 décembre 2026. Au dernier où il figurait, celui du 3 décembre 2026, il était inscrit pour l'étude en comité. Le Feuillet ne dit pas pourquoi un projet en sort : sanction, retrait, rejet ou simple mise de côté.",
+    "note": "Ne figure plus au Feuillet des travaux depuis celui du 4 décembre 2026. La veille, il était inscrit pour l'étude en comité. Le Feuillet ne dit pas pourquoi un projet en sort.",
     "sponsor": "Matthew MacFarlane",
     "summaryAiGenerated": false,
     "url": null,
     "urlEn": null,
     "titleEn": "An Act to Amend the Lands Protection Act (No. 2)",
-    "noteEn": "Off the Order Paper since the one dated December 4, 2026. On the last one it appeared on, dated December 3, 2026, it was ordered for committee stage. The Order Paper does not say why a bill drops off: assent, withdrawal, defeat, or simply being set aside.",
+    "noteEn": "No longer on the Order Paper as of December 4, 2026. The day before, it was ordered for committee stage. The Order Paper does not say why a bill drops off.",
     "lastActivity": "2026-12-03",
     "presentedOn": null,
     "vuDu": "2026-12-01",
+    "absentDepuis": "2026-12-04",
+    "etapeAttendue": "comite",
+    "bougeLe": null,
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1871,16 +1976,20 @@ const bills = [
     "title": "National Anthem in Schools Act",
     "status": "encours",
     "step": 1,
-    "note": "Absent du Feuillet des travaux depuis celui du 3 décembre 2026. Au dernier où il figurait, celui du 2 décembre 2026, il était inscrit pour la deuxième lecture. Le Feuillet ne dit pas pourquoi un projet en sort : sanction, retrait, rejet ou simple mise de côté.",
+    "note": "Ne figure plus au Feuillet des travaux depuis celui du 3 décembre 2026. La veille, il était inscrit pour la deuxième lecture. Le Feuillet ne dit pas pourquoi un projet en sort.",
     "sponsor": "Tyler DesRoches",
     "summaryAiGenerated": false,
     "url": null,
     "urlEn": null,
     "titleEn": "National Anthem in Schools Act",
-    "noteEn": "Off the Order Paper since the one dated December 3, 2026. On the last one it appeared on, dated December 2, 2026, it was ordered for second reading. The Order Paper does not say why a bill drops off: assent, withdrawal, defeat, or simply being set aside.",
+    "noteEn": "No longer on the Order Paper as of December 3, 2026. The day before, it was ordered for second reading. The Order Paper does not say why a bill drops off.",
     "lastActivity": "2026-12-02",
     "presentedOn": null,
     "vuDu": "2026-12-01",
+    "absentDepuis": "2026-12-03",
+    "etapeAttendue": "deuxieme",
+    "bougeLe": null,
+    "aResume": false,
     "legislature": 67,
     "introSession": 3,
     "enBref": null,
@@ -1934,7 +2043,7 @@ const deputeEmails = {};
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de data/motions.json
    et data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-22T19:35:06.708Z */
+   Généré le 2026-12-23T12:50:19.160Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

@@ -134,7 +134,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -271,7 +271,7 @@ function goToFederal(evt){
           <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
         </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">L’Assemblée législative de l’Île-du-Prince-Édouard, réorganisée <b>par personne</b> et traduite <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, suivis <b>étape par étape</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
         <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
         <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
@@ -280,9 +280,9 @@ function goToFederal(evt){
 
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">0</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
+      <div class="stat-cell" hidden><b id="statMinistres">0</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
       <div class="stat-cell"><b id="statProjets">33</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
-      <div class="stat-cell"><b id="statVotes">0</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
+      <div class="stat-cell" hidden><b id="statVotes">0</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
     </div>
 
     <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
@@ -306,9 +306,9 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n'est gardé sur vous. Ce n'est pas une mesure officielle. Tant qu'il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n’est gardé sur vous. Ce n’est pas une mesure officielle. Tant qu’il y a peu de visites, les derniers projets qui ont bougé au Feuillet complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
-    <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
+    <p class="nb-agir" id="agirDepute" hidden><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
     </div>
 
 
@@ -332,10 +332,10 @@ function goToFederal(evt){
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
       <ul aria-label="Projets de loi récemment actifs">
-        <li><b><a href="/projets-de-loi/28-67-3">Projet de loi n° 28</a></b> — An Act to Amend the Farm Registration and Farm Organizations Funding Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/29-67-3">Projet de loi n° 29</a></b> — An Act to Amend the Education Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/30-67-3">Projet de loi n° 30</a></b> — Public Libraries Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
-        <li><b><a href="/projets-de-loi/31-67-3">Projet de loi n° 31</a></b> — An Act to Amend the Gasoline Tax Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/43-67-3">Projet de loi n° 43</a></b> — Appropriation Act (Capital Expenditures) 2027 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/55-67-3">Projet de loi n° 55</a></b> — An Act to Amend the Residential Tenancy Act <span class="pr-meta">· Inscrit pour l'étude en comité au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/56-67-3">Projet de loi n° 56</a></b> — Supplementary Appropriation Act (No. 2) 2026 <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/113-67-3">Projet de loi n° 113</a></b> — An Act to Amend the Audit Act <span class="pr-meta">· Inscrit pour la deuxième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
       </ul>
       <p class="pr-note">Source officielle : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
     </div>
@@ -369,34 +369,13 @@ function goToFederal(evt){
     </aside>
     </div>
 
-    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <!-- MASQUÉE (Martin, 17 déc. 2026) : la bande listait les motions des 2 dernières semaines.
-         scrapers/motions.js est resté du code albertain et data/motions.json contient 0 motion :
-         la section s'affichait donc avec sa promesse et une liste vide dessous. Le flux RSS
-         (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
-         Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
-         Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden>
-    <div class="actu-grid">
-    <div>
-    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
-         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l'Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
-
-    <div id="body-quoideneuf">
+    <!-- QUOI DE NEUF : retirée du HTML servi (23 déc. 2026). La bande annonçait des motions, et aucune
+         n'est publiée. Restent la liste et son repère, que build-section-pages exige, cachés. Pour la
+         remettre, reprendre le balisage dans l'historique git une fois une source de motions arrêtée. -->
+    <div id="band-actu" hidden>
     <div id="newsList"></div>
-    <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="Quoi de neuf à l'Assemblée législative">
-
-      </ul>
-      <p class="pr-note">Source officielle : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
+    <div class="prerendu" data-prerendu="newsItems" hidden></div>
     </div>
-    </div>
-    </div>
-
-    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
-    </div><!-- /actu-grid -->
-    </div><!-- /band-actu -->
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->
     <div class="band band-blue bleed" id="band-mission">
@@ -416,7 +395,7 @@ function goToFederal(evt){
           <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">Ce site essaie de faire</span>
             <ul>
-              <li data-i18n="mission.site.1">Organise tout par personne : une fiche, tous ses dossiers</li>
+              <li data-i18n="mission.site.1">Organise tout par projet de loi : une fiche, sa prochaine étape</li>
               <li data-i18n="mission.site.2">Traduit le jargon en langage clair (voir le Lexique)</li>
               <li data-i18n="mission.site.3">Vous laisse suivre ce qui vous touche, sans jugement ni verdict</li>
             </ul>

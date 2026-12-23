@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Prince Edward Island’s Executive Council and MLAs — DossierPEI</title>
-<meta name="description" content="Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party.">
+<meta name="description" content="Prince Edward Island’s Executive Council and MLAs. The list is not online yet: it will be added once read on an official Island source.">
 <link rel="canonical" href="https://dossierpei.ca/en/ministers">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/ministres">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/ministers">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Prince Edward Island’s Executive Council and MLAs — DossierPEI">
-<meta property="og:description" content="Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party.">
+<meta property="og:description" content="Prince Edward Island’s Executive Council and MLAs. The list is not online yet: it will be added once read on an official Island source.">
 <meta property="og:url" content="https://dossierpei.ca/en/ministers">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prince Edward Island’s Executive Council and MLAs — DossierPEI">
-<meta name="twitter:description" content="Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party.">
+<meta name="twitter:description" content="Prince Edward Island’s Executive Council and MLAs. The list is not online yet: it will be added once read on an official Island source.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -106,8 +106,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -123,11 +123,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -183,7 +183,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -246,11 +246,11 @@ function goToFederal(evt){
         <span data-i18n="minhero.l1">Executive Council</span>
         <span class="hero-outline" data-i18n="minhero.l2">&amp; the whole Assembly.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="minhero.sub">The members of the Executive Council, then the MLAs from every party (<b>the MLAs are further down</b>) — <b>one search for both.</b></p>
+      <p class="view-hero-sub" data-i18n="minhero.vide">The list of ministers and MLAs is not online yet. It will be added once read on an official Island source.</p>
 
       <!-- Grande recherche façon maquette : loupe sur cellule jaune. Même rangée
            que sur Projets de loi (.projets-controls = flex + retour à la ligne). -->
-      <div class="projets-controls">
+      <div class="projets-controls" id="minRecherche" hidden="">
         <div class="brutal-search">
           <span class="bs-icon" aria-hidden="true">🔍</span>
           <input type="text" id="searchMinistres" data-i18n-placeholder="ph.searchMinistres" placeholder="Name, riding, party…">
@@ -260,13 +260,13 @@ function goToFederal(evt){
         <div class="search-retour" id="searchRetour" aria-live="polite" hidden=""></div>
         <!-- Tri par assiduité aux votes. La logique (toggleMinistresSort) existait
              depuis le début, mais AUCUN bouton ne la déclenchait. -->
-        <button class="sort-toggle" id="ministresSortToggle" onclick="toggleMinistresSort()">Trier : ordre par défaut</button>
+        <button class="sort-toggle" id="ministresSortToggle" onclick="toggleMinistresSort()">Sort: default order</button>
       </div>
     </div>
 
     <!-- Composition : bande BLANCHE (maquette) — barre empilée bordée,
          mêmes données réelles `seats`, rendu par renderHemicycle(). -->
-    <div class="band band-white bleed" id="band-composition">
+    <div class="band band-white bleed" id="band-composition" hidden="">
     <div class="section-head" id="sec-composition">
       <div>
         <h2 data-i18n="h.composition">Composition of the Assembly</h2>
@@ -284,7 +284,7 @@ function goToFederal(evt){
          du reste de l'Assemblée, en dessous. L'échelle et les chiffres (étendue, médiane) sont
          calculés par dq.js (renderLegendePresence) à partir de `presences`. Aucune couleur de
          jugement : le site ne donne pas de verdict. -->
-    <div class="legende-presence" id="legendePresence">
+    <div class="legende-presence" id="legendePresence" hidden="">
       <div class="lp-tete">
         <b class="lp-titre" data-i18n="lp.titre">How to read vote attendance</b>
         <a class="lp-lien" href="/en/glossary" data-i18n="lp.lien">Full definition → Glossary</a>
@@ -304,7 +304,7 @@ function goToFederal(evt){
 
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
 
-    <div class="section-head min-group-head" id="ministresTitle">
+    <div class="section-head min-group-head" id="ministresTitle" hidden="">
       <!-- La capsule « Votes ↑ ↓ » (Martin, 6 oct. 2026) : classe TOUT le monde, ministres et
            député·e·s, par présence aux votes. ↑ : les plus présents d'abord ; ↓ : les moins présents
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
@@ -313,28 +313,18 @@ function goToFederal(evt){
       <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> members of the Executive Council in office</span><br><span data-i18n="min.legende43">Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
-    <div class="prerendu" data-prerendu="ministers">
-      <ul aria-label="Executive Council">
-
-      </ul>
-      <p class="pr-note">The Executive Council is not listed here yet: we will only add it once read on an official Island source.</p>
-    </div>
+    <div class="prerendu" data-prerendu="ministers" hidden=""></div>
 
     <!-- N.-B. (Martin, 7 nov. 2026) : pas de bande « Finances publiques » : ses données sont celles de
          l'Assemblée nationale du Québec. Les boutons « $ » des fiches sont retirés avec elle (finBouton). -->
 
-    <div class="section-head min-group-head" id="deputesTitle">
+    <div class="section-head min-group-head" id="deputesTitle" hidden="">
       <div><h2 data-i18n="min.restTitle">The rest of the Assembly</h2></div>
       <span class="head-note" data-i18n="min.restNote">Every party</span>
     </div>
     <div class="grid" id="deputesList"></div>
-    <div class="prerendu" data-prerendu="deputesRaw">
-      <ul aria-label="The rest of the Assembly">
-
-      </ul>
-      <p class="pr-note">The other 0 MLAs. Official source: <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
-    </div>
-    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">These entries come from the Island’s public sources, read at each update — not from a live feed of the Assembly, whose own list is behind a bot wall. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.</div>
+    <div class="prerendu" data-prerendu="deputesRaw" hidden=""></div>
+    <div class="info-box" id="deputesInfoBox" hidden="" data-i18n="trouve.info">These entries come from the Island’s public sources, read at each update — not from a live feed of the Assembly, whose own list is behind a bot wall. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.</div>
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
@@ -406,7 +396,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -429,7 +419,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 

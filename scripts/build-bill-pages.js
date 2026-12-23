@@ -152,8 +152,8 @@ export function construirePagesProjets() {
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative de l’Île-du-Prince-Édouard.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Prince Edward Island.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr.replace(/\.$/, '')}.` : '', parrain ? `Parrainé par ${parrain}.` : '', 'Assemblée législative de l’Île-du-Prince-Édouard.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn.replace(/\.$/, '')}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Prince Edward Island.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
@@ -168,7 +168,7 @@ export function construirePagesProjets() {
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
       ...(parrain ? { author: { '@type': 'Person', name: parrain, ...(lienParrain ? { url: `${SITE}${en ? '/en' : ''}${lienParrain}` } : {}) } } : {}),
-      sameAs: en ? (b.urlEn || b.url) : b.url,
+      ...(b.url ? { sameAs: en ? (b.urlEn || b.url) : b.url } : {}),
       url: en ? urlEn : url,
     });
     const filAriane = (en) => ({
@@ -200,7 +200,7 @@ export function construirePagesProjets() {
     const affiche = (en) => `<div class="hero-h1 hero-h1-md">
         <h1 class="hero-sujet">${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h1>
         <span data-i18n="projhero.l1">${en ? 'Bills,' : 'Projets de loi,'}</span>
-        <span class="hero-outline" data-i18n="projhero.l2">${en ? 'translated plainly.' : 'traduits en clair.'}</span>
+        <span class="hero-outline" data-i18n="projhero.l2">${en ? 'step by step.' : 'suivis pas à pas.'}</span>
       </div>`;
     remplacer(/<h1 class="hero-h1 hero-h1-md">[\s\S]*?<\/h1>/, affiche(false));
     const fil = (en) => `<nav class="fil-ariane" aria-label="${en ? 'Breadcrumb' : 'Fil d’Ariane'}"><a href="${en ? '/en/' : '/'}" data-i18n="fil.accueil">${en ? 'Home' : 'Accueil'}</a><span class="sep" aria-hidden="true">›</span><a href="${en ? '/en' : ''}/${DOSSIER}" data-i18n="fil.projets">${en ? 'Bills' : 'Projets de loi'}</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${echapper(en ? nomEn : nomFr)}</span></nav>`;
@@ -210,7 +210,7 @@ export function construirePagesProjets() {
     const fiche = (en) => {
       const p = lienParrain ? `<a href="${en ? '/en' : ''}${lienParrain}">${echapper(parrain)}</a>` : echapper(parrain);
       const etape = echapper(en ? etapeEn : etapeFr);
-      const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
+      const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrainé par '}${p}` : '';
       // Le titre de la fiche : la phrase claire d'abord, le titre officiel dessous en petit, comme
       // billCard() et openBillFromQuery() dans commun/dq.js. L'étiquette « Titre officiel » ne porte
       // QUE sur l'anglais : l’Assemblée législative ne publie aucun titre français, celui du site est
@@ -225,7 +225,7 @@ export function construirePagesProjets() {
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (assembly.pe.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (assembly.pe.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}${b.url ? `<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (assembly.pe.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (assembly.pe.ca)'}</a></p>` : ''}
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));
@@ -235,7 +235,7 @@ ${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}"
     const autres = (en) => `<div class="prerendu" data-prerendu="bills">
       <h2>${en ? `Other bills of the ${ordEn(b.introSession)} session` : `Les autres projets de la ${ordFr(b.introSession)} session`}</h2>
       <ul aria-label="${en ? 'Bills' : 'Projets de loi'}">
-${memeSession.map((x) => `        <li><a href="${en ? '/en' : ''}/${DOSSIER}/${slugProjet(x)}">${echapper(en ? `Bill ${x.num}` : `Projet de loi ${x.num}`)}</a> — ${echapper(en ? (x.titleEn || x.title) : x.title)}</li>`).join('\n')}
+${memeSession.map((x) => `        <li><a href="${en ? '/en' : ''}/${DOSSIER}/${slugProjet(x)}">${echapper(en ? `Bill ${x.num}` : `Projet de loi ${x.num}`)}</a> — ${echapper(en ? (x.titleEn || x.title) : (x.title || x.titleEn))}</li>`).join('\n')}
       </ul>
       <p class="pr-note"><a href="${en ? '/en' : ''}/${DOSSIER}">${en ? 'All bills →' : 'Tous les projets de loi →'}</a></p>
     </div>`;

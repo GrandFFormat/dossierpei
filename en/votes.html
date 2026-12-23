@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Recorded divisions in Prince Edward Island — DossierPEI</title>
-<meta name="description" content="Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict.">
+<meta name="description" content="No recorded division of Prince Edward Island’s Legislative Assembly has been collected here yet: the Order Paper, this site’s only source, does not give votes.">
 <link rel="canonical" href="https://dossierpei.ca/en/votes">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/votes">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/votes">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Recorded divisions in Prince Edward Island — DossierPEI">
-<meta property="og:description" content="Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict.">
+<meta property="og:description" content="No recorded division of Prince Edward Island’s Legislative Assembly has been collected here yet: the Order Paper, this site’s only source, does not give votes.">
 <meta property="og:url" content="https://dossierpei.ca/en/votes">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Recorded divisions in Prince Edward Island — DossierPEI">
-<meta name="twitter:description" content="Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict.">
+<meta name="twitter:description" content="No recorded division of Prince Edward Island’s Legislative Assembly has been collected here yet: the Order Paper, this site’s only source, does not give votes.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -106,8 +106,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -123,11 +123,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -183,7 +183,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -246,10 +246,10 @@ function goToFederal(evt){
         <span data-i18n="votehero.l1">Who voted</span>
         <span class="hero-outline" data-i18n="votehero.l2">for or against.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="votehero.sub">The recorded divisions as read in the Hansard, as is. We don't interpret — we show. The Hansard names only those who rise: anyone in neither column may be on official business, ill, held up elsewhere, or may have chosen not to rise. Nothing tells them apart.</p>
+      <p class="view-hero-sub" data-i18n="votehero.vide">No recorded division has been collected here yet. The Order Paper, this site’s only source, does not give votes.</p>
     </div>
 
-    <div class="section-head">
+    <div class="section-head" id="votesTete" hidden="">
       <div>
         <h2 data-i18n="h.votes" class="visually-hidden-title">Vote registry</h2>
         <div class="sub" data-i18n="votes.sub">The current General Assembly — names are read in the Hansard, the word-for-word record of the debates</div>
@@ -262,13 +262,8 @@ function goToFederal(evt){
     </div>
 
     <div id="votesList"></div>
-    <div class="prerendu" data-prerendu="votes">
-      <ul aria-label="Recent recorded divisions">
-
-      </ul>
-      <p class="pr-note">The 0 most recent divisions, out of 0. Official source: the Assembly's Hansard, <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
-    </div>
-    <div class="info-box">
+    <div class="prerendu" data-prerendu="votes" hidden=""></div>
+    <div class="info-box" id="votesInfo" hidden="">
       <b data-i18n="votes.info.b">On the “who voted what” detail</b> <span data-i18n="votes.info.text">— names are read in the Hansard, the word-for-word record of the debates, during a recorded division, sitting by sitting.<br><br>Most bills are adopted on a voice vote, with no division: the absence of a recorded division does not mean the absence of a vote. We check the names against the Clerk's count. When they differ, the totals shown are the Clerk's and the card says so. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.</span>
     </div>
 
@@ -286,7 +281,7 @@ function goToFederal(evt){
         </div>
         <div class="lire-box hl">
           <h3 data-i18n="lire.3.h">Party line</h3>
-          <p data-i18n="lire.3.p">A recorded division shows who rose on each side, name by name. The site does not say whether a member followed their party: it shows the names and you read them.</p>
+          <p data-i18n="lire.3.p">A recorded division shows who rose on each side, name by name. It does not say whether a member followed their party.</p>
         </div>
       </div>
     </div>
@@ -361,7 +356,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -384,7 +379,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 

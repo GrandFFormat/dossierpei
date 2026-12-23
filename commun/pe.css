@@ -1156,3 +1156,11 @@ html:not([lang="en"]){
   --nb-hero-x:-20px;  --nb-hero-y:-46px;
 }
 html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
+
+/* Ce qui n'a pas encore de données (23 déc. 2026) : masqué par le build (hidden), et la charte pose
+   des display (flex, grid) qui l'emporteraient. */
+.stat-cell[hidden], #minRecherche[hidden], #band-composition[hidden], #legendePresence[hidden], #ministresTitle[hidden],
+#deputesTitle[hidden], #deputesInfoBox[hidden], #agirDepute[hidden], #votesTete[hidden], #votesInfo[hidden],
+#lienTousVotes[hidden], .prerendu[hidden]{display:none !important;}
+/* Une case visible après une case cachée est la première : pas de filet ni de retrait. */
+#view-apercu .stat-cell[hidden] + .stat-cell:not([hidden]){border:0; padding-left:0;}

@@ -114,6 +114,20 @@ export function construirePagesAnglaises() {
     $('#fontPlus').attr('aria-label', 'Larger text');
     $('#themeToggle').attr({ 'aria-label': 'Switch to dark theme', title: 'Switch to dark theme' });
     $('#hamburgerBtn').attr('aria-label', 'Open the menu');
+    // Les textes que commun/dq.js pose à l'écran (23 déc. 2026) : ils restaient en français dans le HTML
+    // que Google lit. Mêmes mots que dans dq.js.
+    for (const [sel, texteEn] of Object.entries({
+      '#challengedTitle': 'Most viewed bills', '#promoLienBtn': 'Get the link', '#magicLinkBtn': 'Send a sign-in link',
+      '#sortToggle': '↓ Recent activity', '#ministresSortToggle': 'Sort: default order', '#billsResultTitle': 'All bills',
+      '#accountStatusNote': 'Sign in to sync the ministers, MLAs and bills you follow across your devices.',
+    })) $(sel).text(texteEn);
+    $('.ticker-text').text('● DossierPEI — independent citizen site · real public data\u00a0\u00a0\u00a0');
+    $('#promoEmail').attr({ placeholder: 'Your email', 'aria-label': 'Your email' });
+    $('#accountEmailInput').attr('placeholder', 'Your email');
+    $('.footer-nav').attr('aria-label', 'Site map');
+    $('#backToTop').attr({ 'aria-label': 'Back to top', title: 'Back to top' });
+    $('#mapleFlip').attr('title', 'Go to the federal site — DossierCanada');
+    $('#langToggle').attr('aria-label', 'Version française');
 
     // L'en-tête.
     $('title').text(page.title);

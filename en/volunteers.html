@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Volunteers: bill summaries — DossierPEI</title>
-<meta name="description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now, and the Assembly’s own texts have no index.">
+<meta name="description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now.">
 <link rel="canonical" href="https://dossierpei.ca/en/volunteers">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/benevoles">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/volunteers">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Volunteers: bill summaries — DossierPEI">
-<meta property="og:description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now, and the Assembly’s own texts have no index.">
+<meta property="og:description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now.">
 <meta property="og:url" content="https://dossierpei.ca/en/volunteers">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Volunteers: bill summaries — DossierPEI">
-<meta name="twitter:description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now, and the Assembly’s own texts have no index.">
+<meta name="twitter:description" content="Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -106,8 +106,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierPEI — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierPEI — independent citizen site · real public data&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -123,11 +123,11 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">PEI</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p data-i18n="brand.devise">Who sits, who legislates, who votes what</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
-    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Aller au site fédéral — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0" title="Go to the federal site — DossierCanada" aria-label="Go to the federal site — DossierCanada" onclick="goToFederal(event)">
       <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"></path></svg>
     </a>
     <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
@@ -183,7 +183,7 @@
     <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
          vient donc entièrement de aria-label, que le JS tient à jour. -->
     <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
-    <button class="lang-toggle" id="langToggle">Français</button>
+    <button class="lang-toggle" id="langToggle" aria-label="Version française">Français</button>
     <button class="hamburger" id="hamburgerBtn" aria-label="Open the menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -250,19 +250,19 @@ function goToFederal(evt){
     <!-- Alberta (Martin, 5 déc. 2026) : l'icône Reddit a quitté l'en-tête ; cette page, ouverte par le V,
          explique comment s'impliquer, Reddit d'abord. -->
     <h2 class="benevoles-titre" data-i18n="benevoles.reddit.h">The easiest: r/DossierCanada</h2>
-    <p class="regles-suite" data-i18n="benevoles.reddit.p">On <a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener">r/DossierCanada</a>, you can ask a question about a bill, report an error in a summary or propose your own summary. A Reddit account is all you need.</p>
+    <p class="regles-suite" data-i18n="benevoles.reddit.p">On <a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener">r/DossierCanada</a>, you can ask a question about a bill, report an error or propose your own summary. A Reddit account is all you need.</p>
     <ol class="regles-liste">
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">1</span><span data-i18n="benevoles.1.h">Pick a bill</span></h2>
-        <p data-i18n="benevoles.1.p">Choose a bill you care about from the <a href="/en/bills">list of bills</a> and read its official text.</p>
+        <p data-i18n="benevoles.1.p">Choose a bill you care about from the <a href="/en/bills">list of bills</a>. The site has no link to its official text: you have to find it yourself.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="benevoles.2.h">Make a post on r/DossierCanada</span></h2>
-        <p data-i18n="benevoles.2.p">Put the province and the bill number in the title, for example “Prince Edward Island – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.</p>
+        <p data-i18n="benevoles.2.p">Put the province and the bill number in the title, for example “Prince Edward Island – Bill 12”. In the post, write your summary in a few short bullet points: what the bill changes and who it affects, without saying whether it is a good idea. Include the address of the official text.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="benevoles.3.h">We check it, then publish it</span></h2>
-        <p data-i18n="benevoles.3.p">Your text is checked by AI: every statement is compared with the official text of the bill. If it is accurate, it replaces the current summary on the site, with your username.</p>
+        <p data-i18n="benevoles.3.p">Your text is checked by AI: every statement is compared with the official text whose address you gave. If it is accurate, it is published on the site, with your username.</p>
       </li>
     </ol>
     <p class="benevoles-action"><a href="https://www.reddit.com/r/DossierCanada/" target="_blank" rel="noopener" data-i18n="benevoles.cta">Go to r/DossierCanada</a></p>
@@ -344,7 +344,7 @@ function goToFederal(evt){
 <!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
      lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
 <footer>
-  <nav class="footer-nav" aria-label="Plan du site">
+  <nav class="footer-nav" aria-label="Site map">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
     <a href="/en/ministers" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/bills" data-i18n="nav.projets">Bills</a>
@@ -367,7 +367,7 @@ function goToFederal(evt){
   </div>
 </footer>
 
-<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<button id="backToTop" class="dq-remonter" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
 </button>
 
