@@ -739,13 +739,14 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .rtv-archaique-puce{display:inline-block; width:12px; height:12px; background:var(--paper); border:1px solid var(--line-soft); vertical-align:-2px;}
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-néo-écossais (à fournir),
-   EN = drapeau de l'Alberta (Alberta, 3 déc. 2026). */
+   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau acadien et le mot,
+   EN = drapeau de l'Île seul, un peu plus grand (Martin, 23 déc. 2026). */
 .lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
 .lang-toggle.lang-drapeaux:hover{background:transparent;}
 .lang-drapeaux .lg{display:inline-flex; align-items:center; gap:4px; padding:4px 8px; color:var(--ink);}
 .lang-drapeaux .lg b{font-family:var(--nb-titre); font-weight:600; font-size:13px; letter-spacing:.04em; margin-left:2px;}
 .lang-drapeaux .lg-drapeau{display:block; height:14px; width:auto; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+.lang-drapeaux .lg[lang="en"] .lg-drapeau{height:18px;}
 .lang-drapeaux:hover{border-color:var(--gold);}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 
@@ -1135,12 +1136,33 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 .head-note{flex:0 1 auto; min-width:0;}
 
 
-/* ---------- L'AFFICHE EN ANGLAIS : UN APLAT D'ACCENT, SANS EMBLÈME (Î.-P.-É., 22 déc. 2026) ----------
-   L'affiche anglaise de la Nouvelle-Écosse (le sautoir et l'écusson au lion) est retirée : c'est son
-   drapeau et ses couleurs. Rien n'est choisi pour l'Île, donc l'anglais retombe sur les jetons de
-   base --nb-hero-* : un aplat d'accent, sans emblème. Le français, lui, garde le drapeau acadien
-   (voir plus bas).
-   Rappel de la charte : jamais les armoiries, le logo ni le drapeau officiel d'un gouvernement. */
+/* ---------- L'AFFICHE EN ANGLAIS : LE DRAPEAU DE L'ÎLE (Martin, 23 déc. 2026) ----------
+   Comme DossierYukon : le drapeau en un seul bloc, sur toute la largeur. Celui de l'Île n'a pas
+   d'aplat où poser un texte (le lion, les chênes) : le titre et le chiffre sont dans une bande rouge
+   collée au-dessus et rien ne couvre le drapeau. Image tirée de Flag_of_Prince_Edward_Island.svg,
+   Wikimedia Commons, domaine public. */
+html[lang="en"] #view-apercu .hero-poster::after{
+  content:''; display:block; aspect-ratio:1751 / 1200;
+  background:url(/commun/affiche-ipe.webp) center / 100% 100% no-repeat;
+}
+@media (min-width:901px){
+  html[lang="en"] #view-apercu > #avisIncomplet{grid-row:1;}
+  html[lang="en"] #view-apercu > .hero-poster{display:contents;}
+  html[lang="en"] #view-apercu .hero-session{display:none;}
+  html[lang="en"] #view-apercu .hero-h1,
+  html[lang="en"] #view-apercu .hero-session[hidden] + .hero-h1{grid-column:1; grid-row:2; margin:0; padding:32px 44px; font-size:clamp(34px, 4.4cqw, 54px); display:flex; align-items:center;}
+  html[lang="en"] #view-apercu .hero-h1 .hero-sujet{margin:0;}
+  html[lang="en"] #view-apercu > .stat-band{grid-column:2; grid-row:2; padding-block:24px; background:var(--nb-hero-fond); grid-template-rows:none; align-content:center;}
+  html[lang="en"] #view-apercu .hero-poster::after{grid-column:1 / -1; grid-row:3;}
+  html[lang="en"] #view-apercu .hero-row{grid-column:1 / -1; grid-row:4; padding:28px 0 8px;}
+}
+
+@media (max-width:900px){
+  /* Titre, chiffre, drapeau, texte : le même ordre que sur ordinateur, d'un bord à l'autre. */
+  html[lang="en"] #view-apercu .hero-h1.hero-h1{padding-bottom:12px; min-height:0;}
+  html[lang="en"] #view-apercu .hero-poster::after{order:4; margin-inline:calc(-1 * var(--nb-gouttiere));}
+  html[lang="en"] #view-apercu .hero-row{order:5;}
+}
 
 /* ---------- L'AFFICHE EN FRANÇAIS : LE DRAPEAU ACADIEN (Martin, 22 déc. 2026) ----------
    Décision de Martin : le drapeau francophone de l’Île-du-Prince-Édouard reste le drapeau acadien,
@@ -1148,7 +1170,7 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
    bleu, blanc, rouge, avec l'étoile d'or qui déborde du coin du bleu. Repris tel quel de la
    Nouvelle-Écosse : c'est le même drapeau, donc ses couleurs ne changent pas d'une province à
    l'autre. Seule l'affiche en français change ; le reste du site garde l'accent de l'Île.
-   En anglais, rien n'est choisi : l'affiche reste un aplat d'accent, sans emblème. */
+   En anglais : le drapeau de l'Île, voir juste au-dessus. */
 html:not([lang="en"]){
   --nb-hero-fond:#0033a0;
   --nb-hero-embleme:url('/commun/etoile-acadie.svg');
