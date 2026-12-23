@@ -256,6 +256,7 @@ const translations = {
     'hero.l1':"The Island’s",
     'hero.l2':"bills,",
     'hero.l3':"stage by stage.",
+    'apercu.incomplet':"<b>This site is incomplete for now.</b> The Legislative Assembly of Prince Edward Island blocks bots on its website’s pages. We do not work around that block. So you will find bill titles and stages here, but not yet the bill texts, summaries, votes or members. We have asked the Assembly for access to the texts and are waiting for its reply.",
     'hero.manifesto':"The bills before Prince Edward Island’s Legislative Assembly, tracked <b>stage by stage</b>, <b>with no judgment and no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
     'hero.cta':"Explore →",
     'hero.cta2':"The members",

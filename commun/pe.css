@@ -1164,3 +1164,6 @@ html:not([lang="en"]) #view-apercu .stat-band{background:#e4002b; color:#fff;}
 #lienTousVotes[hidden], .prerendu[hidden]{display:none !important;}
 /* Une case visible après une case cachée est la première : pas de filet ni de retrait. */
 #view-apercu .stat-cell[hidden] + .stat-cell:not([hidden]){border:0; padding-left:0;}
+
+/* Avis « site incomplet » en haut de l'accueil (Martin, 23 déc. 2026) : à retirer avec lui. */
+#view-apercu #avisIncomplet{order:-10; font-size:16px; line-height:1.5; color:var(--ink); border-left:6px solid var(--nb-rouge); margin:16px 0;}
