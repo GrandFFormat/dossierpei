@@ -148,7 +148,7 @@ export function construirePagesProjets() {
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
     const titre = `${nomFr} (Î.-P.-É.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierPEI`;
-    const titreEnPage = `${nomEn} (N.S.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierPEI`;
+    const titreEnPage = `${nomEn} (P.E.I.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierPEI`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);

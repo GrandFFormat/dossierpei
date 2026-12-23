@@ -17,7 +17,7 @@
 // Ce sont des `let`, pas des `const` : ils sont vides jusqu'à l'arrivée des fichiers. Toute
 // fonction de rendu tourne APRÈS chargerDonnees(), et celles dont la vue n'est pas sur la page
 // sortent immédiatement (voir les gardes en tête de chacune).
-let ministers = [], bills = [], votes = [], presences = {}, historiqueLeg = {}, deputesRaw = [],
+let ministers = [], bills = [], billsAvis = null, votes = [], presences = {}, historiqueLeg = {}, deputesRaw = [],
     deputeEmails = {}, newsItems = [], petitions = [], stats = null, journal = [];
 
 // Dérivés des précédents, recalculés une fois les fichiers arrivés.
@@ -29,6 +29,8 @@ let deputes = [], deputeById = new Map(), voteById = new Map();
 const _remplir = {
   ministers: (v) => { ministers = v; },
   bills: (v) => { bills = v; },
+  // La date du Feuillet des travaux qui a produit ces projets (voir scrapers/bills.js).
+  billsAvis: (v) => { billsAvis = v; poserAvisFeuillet(); },
   apercuBills: (v) => { bills = v; },
   billsTitres: (v) => { bills = v; },
   // Page Ministres : le parrain et son rôle, rien d'autre (« PL parrainés », billsSponsoredBy).
@@ -44,6 +46,20 @@ const _remplir = {
   stats: (v) => { stats = v; },
   journal: (v) => { journal = v; },
 };
+
+// L'avis du Feuillet des travaux, sous le titre de la vue des projets. Sa date vient des
+// données, pas d'une clé i18n : elle change à chaque séance. Il faut qu'elle s'affiche, parce
+// que le Feuillet est FIGÉ entre deux séances — sans elle, la page aurait l'air à jour.
+// Appelée deux fois : à l'arrivée des données et à chaque changement de langue.
+function poserAvisFeuillet(){
+  const a = billsAvis ? billsAvis[currentLang === 'en' ? 'en' : 'fr'] : null;
+  for(const id of ['proj-avis', 'apercu-avis']){
+    const e = document.getElementById(id);
+    if(!e) continue;
+    e.textContent = a || '';
+    e.hidden = !a;
+  }
+}
 
 // Presque tout sort de data/site/, que scripts/build-section-pages.js régénère. Le journal des
 // mises à jour, lui, est écrit À LA MAIN : il vit à part, pour que personne ne le croie fabriqué.
@@ -193,7 +209,7 @@ const translations = {
     'ph.searchVotes':"Mot-clé : sujet, numéro de projet de loi…",
     'btn.follow':"+ Suivre",'btn.following':"✓ Suivi",
     'btn.viewSummary':"+ Voir le résumé",'btn.hideSummary':"− Masquer le résumé",
-    'btn.viewFull':"Ouvrir le texte officiel (PDF) →",
+    'btn.viewFull':"Ouvrir le texte officiel (PDF) →",   // Î.-P.-É. : aucun projet n'a d'adresse (docs.assembly.pe.ca n'a pas d'index), le bouton ne s'affiche donc pas
     'footer.left':"Site non officiel — données publiques de l’Assemblée législative de l’Île-du-Prince-Édouard ·",
     'footer.right':"Une réalisation de",
     'footer.source':"Code source",
@@ -291,7 +307,9 @@ const translations = {
     'min.incomplete.pre':"These ",
     'min.incomplete.post':" ministers come directly from the official Council of Ministers page on quebec.ca, scraped live — not a hand-maintained list.",
     // Bills
-    'proj.sub':"43rd Legislature — real status as of June 12, 2026 (adjournment)",
+    // 'proj.sub' retirée (Î.-P.-É., 22 déc. 2026) : elle annonçait « 43rd Legislature — June 12, 2026 »,
+    // soit l'Assemblée nationale du Québec, héritée de copie en copie. Aucun endroit ne la lisait.
+    // La date réelle vient maintenant de billsAvis, écrite par les données à chaque passage du robot.
     // Votes
     'votes.sub':"The current General Assembly — names are read in the Hansard, the word-for-word record of the debates",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
@@ -348,7 +366,7 @@ const translations = {
     'apropos.claude.p':"I can write this backend and help you deploy it when you're ready — this is exactly the kind of project where <b style=\"color:var(--ink)\">Claude Code</b> is especially useful, because it can work directly inside a repository, run sync scripts, and iterate on deployment with you.",
     // Overview page
     'apercu.composition.sub':"Seats by party",
-    'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
+    'apercu.recent.sub':"Click a bill to see its stage and what the Order Paper says about it.",
     'maj.h':"Site updates",
     'sujet.apercu':"Prince Edward Island's Legislative Assembly in plain language",
     'sujet.ministres':"Prince Edward Island ministers and MLAs",
@@ -722,6 +740,7 @@ function traduireTextesFixes(){
   { const _e = document.getElementById('langToggle'); if(_e) poserBasculeLangue(_e); }   // N.-B. : les drapeaux, plus le mot
   document.body.classList.toggle('lang-en', currentLang === 'en');
   document.documentElement.lang = currentLang === 'en' ? 'en' : 'fr';
+  poserAvisFeuillet();
   { const _e = document.getElementById('footerLeft'); if(_e) _e.textContent = t('footer.left'); }
   { const _e = document.getElementById('footerRight'); if(_e) _e.textContent = t('footer.right'); }
   { const _e = document.getElementById('footerDafr'); if(_e) _e.href = currentLang === 'en' ? 'https://www.dafrsolution.com/en' : 'https://www.dafrsolution.com'; }
@@ -4086,8 +4105,13 @@ function billCard(b, ctx){
   const srcNote = isEn ? "Summary written from the official text published by the Legislative Assembly. It is not an excerpt of that text." : "Résumé rédigé à partir du texte officiel publié par l’Assemblée législative. Ce n'est pas un extrait du texte de loi.";
   const lastActivityLabel = isEn ? 'Last activity' : 'Dernière activité';
   const lastActivityValue = b.lastActivity ? b.lastActivity : (isEn ? 'not confirmed' : 'non confirmée');
-  const presentedOnLabel = isEn ? 'Tracked since' : 'Suivi depuis le';
-  const presentedOnValue = b.presentedOn || (isEn ? 'unknown' : 'inconnu');
+  // Î.-P.-É. : le Feuillet des travaux ne porte AUCUNE date de présentation, donc presentedOn
+  // est null partout. On montre alors le seul fait daté qu'on ait : depuis quel Feuillet le
+  // projet est suivi. « Suivi depuis le inconnu » n'était ni vrai ni français.
+  const auFeuillet = !b.presentedOn && b.vuDu;
+  const presentedOnLabel = auFeuillet ? (isEn ? 'On the Order Paper since' : 'Au Feuillet depuis le')
+                                      : (isEn ? 'Tracked since' : 'Suivi depuis le');
+  const presentedOnValue = b.presentedOn || b.vuDu || (isEn ? 'not stated' : 'non indiquée');
   const noSponsorLabel = isEn ? 'Not specified' : 'Non précisé';
   const party = sponsorParty(b.sponsor);
   const partyBadge = party ? `<span class="depute-party" style="background:${partyColors[party]}; color:${partyText(party)}">${sigleParti(party)}</span>` : '';
@@ -4218,7 +4242,7 @@ function billCard(b, ctx){
           <div class="bill-open-side">
             <div class="open-label side">${lastActivityLabel}</div>
             <div class="last-event-box">${lastActivityValue}${note ? ` — ${note}` : ''}</div>
-            <a class="bill-more" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t('btn.viewFull')}</a>
+            ${url ? `<a class="bill-more" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t('btn.viewFull')}</a>` : ''}
             ${followRow}
             ${flagRow}
             ${shareRow}

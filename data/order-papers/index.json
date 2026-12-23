@@ -1,0 +1,2630 @@
+{
+ "lu": "2026-12-22T19:35:06.332Z",
+ "echecs": [],
+ "feuillets": [
+  {
+   "legislature": 67,
+   "session": 3,
+   "annee": 2026,
+   "sessionBrute": "67/3 [2026]",
+   "date": "2026-12-01",
+   "dateBrute": "December 1, 2026",
+   "jour": 53,
+   "source": null,
+   "pages": 12,
+   "octets": 275376,
+   "empreinte": "sha256:fc04107d347ab019",
+   "projets": [
+    {
+     "ordre": 2,
+     "num": 34,
+     "titreEn": "An Act to Amend the Registered Health Professions Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 3,
+     "num": 33,
+     "titreEn": "An Act to Repeal the Denturists Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "num": 31,
+     "titreEn": "An Act to Amend the Gasoline Tax Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 5,
+     "num": 50,
+     "titreEn": "An Act to Amend the Municipal Government Act",
+     "parrain": "Kent Dollar",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 6,
+     "num": 45,
+     "titreEn": "An Act to Amend the Procurement of Goods Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 7,
+     "num": 44,
+     "titreEn": "An Act to Amend the Liquor Control Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 8,
+     "num": 52,
+     "titreEn": "Electricity Consumer Advocate Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 9,
+     "num": 51,
+     "titreEn": "Performance-based Regulation Review Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 10,
+     "num": 30,
+     "titreEn": "Public Libraries Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 11,
+     "num": 48,
+     "titreEn": "Technical Safety Omnibus Act",
+     "parrain": "Darlene Compton",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 12,
+     "num": 29,
+     "titreEn": "An Act to Amend the Education Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 13,
+     "num": 32,
+     "titreEn": "An Act to Amend the Combative Sport Commissioner Act",
+     "parrain": "Ernie Hudson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 14,
+     "num": 28,
+     "titreEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+     "parrain": "Hilton MacLennan",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 15,
+     "num": 36,
+     "titreEn": "An Act to Amend the Consumer Reporting Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 16,
+     "num": 37,
+     "titreEn": "Coroners Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 17,
+     "num": 38,
+     "titreEn": "Correctional Services Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 18,
+     "num": 41,
+     "titreEn": "Government Reorganization Act (No. 2)",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 19,
+     "num": 39,
+     "titreEn": "Entry and Search Warrant Procedures Amendment Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 20,
+     "num": 40,
+     "titreEn": "Good Samaritan Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 21,
+     "num": 42,
+     "titreEn": "An Act to Amend the Securities Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 22,
+     "num": 35,
+     "titreEn": "An Act to Amend the Health Information Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 23,
+     "num": 53,
+     "titreEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 24,
+     "num": 54,
+     "titreEn": "Health Facilities Licensing Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 25,
+     "num": 55,
+     "titreEn": "An Act to Amend the Residential Tenancy Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 26,
+     "num": 49,
+     "titreEn": "Appeals, Land and Regulatory Commissions Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 27,
+     "num": 101,
+     "titreEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 28,
+     "num": 110,
+     "titreEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "num": 111,
+     "titreEn": "An Act to Amend the Lands Protection Act (No. 2)",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "num": 114,
+     "titreEn": "An Act to Amend the Financial Administration Act",
+     "parrain": "Hal Perry",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "num": 116,
+     "titreEn": "National Anthem in Schools Act",
+     "parrain": "Tyler DesRoches",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    }
+   ],
+   "motions": [
+    {
+     "ordre": 42,
+     "texte": "Budgetary Policy Hon. Jill Burridge Hon. Rob Lantz 67. Encouraging participation in the 2026 municipal elections Hon. Kent Dollar Hon. Barb Ramsay",
+     "debatAjournePar": "Matthew MacFarlane",
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 68,
+     "texte": "Recognizing PEI tourism operators in record year for tourism in 2025 Hon. Ernie Hudson Hon. Zack Bell",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 69,
+     "texte": "Recognizing the economic success of Island industries Hon. Jenn Redmond Hon. Jill Burridge",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 70,
+     "texte": "Developing a new code of conduct for Island schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 88,
+     "texte": "Recognizing five years of restorative justice in PEI Hon. Bloyce Thompson Sidney MacEwen",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 89,
+     "texte": "Seasonal time change public engagement Hon. Rob Lantz Hon. Bloyce Thompson",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 90,
+     "texte": "Recognizing the importance of agricultural land in PEI Hon. Hilton MacLennan Brendan Curran",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 91,
+     "texte": "Continued training for artificial intelligence in schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 92,
+     "texte": "Bringing Fire Smart to PEI communities Hon. Darlene Compton Tyler DesRoches",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 93,
+     "texte": "Coastal erosion and flood awareness Hon. Darlene Compton Matt MacKay",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "texte": "Property tax reform for municipal revenue fairness Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 5,
+     "texte": "Strengthen conflict of interest rules for public appointees Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 6,
+     "texte": "Study the impact of social media use on youth in Prince Edward Island Carolyn Simpson Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 8,
+     "texte": "Improving accessibility in public infrastructure Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 9,
+     "texte": "Calling on the federal government to provide immediate support and relief to the Prince Edward Island oyster industry Hon. Hilton MacLennan Tyler DesRoches",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 11,
+     "texte": "Calling on government to take immediate action to secure control of on-island electrical capacity Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 12,
+     "texte": "A collaborative Maritime approach to reduce reliance on private agency (travel) nurses Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 13,
+     "texte": "Ending political interference and strengthening healthcare on PEI Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 14,
+     "texte": "Calling on government to create a water governance advisory board Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 15,
+     "texte": "Building public service capacity and reducing alliance on consultants Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 17,
+     "texte": "Supporting family doctors on Prince Edward Island Matthew MacFarlane Karla Bernard",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 19,
+     "texte": "Raise eligibility thresholds for aging at home programs Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 20,
+     "texte": "Annual public reporting on government promises Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 21,
+     "texte": "Limiting use of special warrants Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 22,
+     "texte": "Accessibility in community programs and services Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 23,
+     "texte": "Addressing the rising cost of living for Islanders Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 24,
+     "texte": "Raising and standardizing social program thresholds Carolyn Simpson Hon. Hal Perry",
+     "debatAjournePar": "Hon. Hal Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 25,
+     "texte": "Expand low-income energy assistance Robert Henderson Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 26,
+     "texte": "Improving early detection of colorectal cancer in Prince Edward Island Hon. Hilton MacLennan Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "texte": "Recognizing the efforts to support trade diversification and market expansion Brendan Curran Susie Dilllon",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "texte": "Recognizing the importance of Provincial Parks across the Province Susie Dillon Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. D. Compton",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "texte": "Celebrating the contributions and importance of small businesses to the PEI economy Susie Dillon Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "texte": "Enhancing infertility supports in Prince Edward Island Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": "G. McNeilly",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 34,
+     "texte": "Recruiting longitudinal family medicine specialists Gordon McNeilly Hon. Hal Perry 36. Holding government accountable Hon. Hal Perry Gordon McNeilly 37. Supporting the growth and sustainability of women-owned businesses Susie Dillon Hon. Jenn Redmond 38. Recognizing the contributions of First Responders on Prince Edward Island (debate adjourned by Hon. H. Perry) Tyler DesRoches Hon. Hilton MacLennan 39. Recognizing the importance of vital community infrastructure across Prince Edward Island (debate adjourned by B. Curran) Tyler DesRoches Brendan Curran 40. Supporting expansion and innovation in Prince Edward Island’s seafood industry Hon. Hilton MacLennan Tyler DesRoches 41. Promoting awareness of substitute health services for Islanders (debate adjourned by H. MacLennan) Hon. Hilton MacLennan Tyler DesRoches 43. Placing nurse practitioners in emergency departments to relieve ER pressures (debate adjourned by G. McNeilly) Tyler DesRoches Hon. Hilton MacLennan 44. Celebrating the heritage and cultural significance of Prince Edward Island’s rural landscapes Hon. Hilton MacLennan Brendan Curran 45. Recognizing the importance of sustainable land stewardship and the protection of Prince Edward Island’s unique landscapes Brendan Curran Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 46,
+     "texte": "Providing temporary relief on fuel prices Hon. Hal Perry Robert Henderson 47. Enhancing support and accessibility for seniors across Prince Edward Island Hon. Hilton MacLennan Susie Dillon 48. Enhancing public awareness of housing services and supports Susie Dillon Brendan Curran 49. Calling for a ban on the sale and use of glue traps on Prince Edward Islands Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 50,
+     "texte": "Upholding the Conflict of Interest Act Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 52,
+     "texte": "Supporting perinatal mental health Karla Bernard Peter Bevan-Baker 53. Recognizing PEI tourism operators in record year for tourism in 2025 Brendan Curran Hon. Ernie Hudson 54. Addressing the impacts of social media and educational technology on the well-being and development of Prince Edward Island youth (debate adjourned by K. Bernard) Susie Dillon Hon. Jill Burridge 55. Adopting a mental health-in-all-policies approach (debate adjourned by K. Bernard) Carolyn Simpson Karla Bernard 56. Maximizing the impact of existing affordability measures through inter- departmental collaboration Tyler DesRoches Brendan Curran 57. Strengthening provincial energy resilience through efficiency and collaborative planning Tyler DesRoches Brendan Curran 58. Enhancing cost-of-living supports through streamlined access to provincial programs Susie Dillon Tyler DesRoches 59. The importance of gender equality in sport on Prince Edward Island Susie Dillon Tyler DesRoches 60. Promoting local renewable energy integration and grid modernization Brendan Curran Tyler DesRoches 61. Safeguarding children and youth from the harms of social media (debate adjourned by M. MacFarlane) Karla Bernard Matthew MacFarlane 62. Calling on government to develop and implement a spay and neuter program Peter Bevan-Baker Matthew MacFarlane 63. Executive leadership, accountability and transparency Matthew MacFarlane Peter Bevan-Baker 64. Calling on government to reinstate the electricity rebate for Islanders and prioritize measures to reduce electricity costs Matthew MacFarlane Peter Bevan-Baker 65. Reducing administrative burden on healthcare providers to improve patient care Matthew MacFarlane Peter Bevan-Baker 66. Calling for government to dismantle the Island Regulatory and Appeals Commission (debate adjourned by Hon. D. Compton) Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 71,
+     "texte": "Standing up for Canada Hon. Hal Perry Carolyn Simpson 72. Urging the Federal Government to establish an independent military honours review board Brendan Curran Susie Dillon 73. Ending seasonal time change through a coordinated regional transition Tayte Willows Karla Bernard 74. Increasing Islanders access to care through nurse practitioners Tayte Willows Matthew MacFarlane 75. Calling for the establishment of an independent water governance body Peter Bevan-Baker Matthew MacFarlane 76. Calling on government to create an inventory of publicly owned buildings Matthew MacFarlane Peter Bevan-Baker 77. Siting of large-scale lithium battery energy storage facilities Tyler DesRoches Brendan Curran 78. Prioritizing critical school infrastructure projects Brendan Curran Tyler DesRoches",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 79,
+     "texte": "PEI’s energy future Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 80,
+     "texte": "Government advertising before an election Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 82,
+     "texte": "Public registry of government AI use Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 83,
+     "texte": "Investing in health care Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 84,
+     "texte": "Supporting Prince Edward Island nurses Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 85,
+     "texte": "Automatic publication of FOIPP responses Robert Henderson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 86,
+     "texte": "Capital project re-approval rule Hon. Hal Perry Carolyn Simpson 87. Government accountability on Auditor General recommendations Hon. Hal Perry Robert Henderson 94. The House has no confidence in the Premier and the government Matthew MacFarlane Peter Bevan-Baker 99. Establishing a moratorium on large scale data centres in Prince Edward Island Tayte Willows Karla Bernard 100. Improved cell service across Prince Edward Island Tayte Willows Peter Bevan-Baker 101. Establishing co-response crisis teams for mental health emergencies in Prince Edward Island Susie Dillon Tyler DesRoches 102. Recognizing the dedication of Prince Edward Island's first responder community and honoring fallen first responders Tyler DesRoches Susie Dillon 103. Developing an actionable energy plan Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": "S. MacEwen",
+     "origine": "deputes"
+    }
+   ],
+   "avertissements": [],
+   "fichier": "2026-12-01-jour-53.pdf",
+   "archiveLe": null
+  },
+  {
+   "legislature": 67,
+   "session": 3,
+   "annee": 2026,
+   "sessionBrute": "67/3 [2026]",
+   "date": "2026-12-02",
+   "dateBrute": "December 2, 2026",
+   "jour": 54,
+   "source": null,
+   "pages": 12,
+   "octets": 275069,
+   "empreinte": "sha256:ff6dc58268d3619a",
+   "projets": [
+    {
+     "ordre": 2,
+     "num": 34,
+     "titreEn": "An Act to Amend the Registered Health Professions Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 3,
+     "num": 33,
+     "titreEn": "An Act to Repeal the Denturists Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "num": 31,
+     "titreEn": "An Act to Amend the Gasoline Tax Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 5,
+     "num": 50,
+     "titreEn": "An Act to Amend the Municipal Government Act",
+     "parrain": "Kent Dollar",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 6,
+     "num": 45,
+     "titreEn": "An Act to Amend the Procurement of Goods Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 7,
+     "num": 44,
+     "titreEn": "An Act to Amend the Liquor Control Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 8,
+     "num": 52,
+     "titreEn": "Electricity Consumer Advocate Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 9,
+     "num": 51,
+     "titreEn": "Performance-based Regulation Review Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 10,
+     "num": 30,
+     "titreEn": "Public Libraries Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 11,
+     "num": 48,
+     "titreEn": "Technical Safety Omnibus Act",
+     "parrain": "Darlene Compton",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 12,
+     "num": 29,
+     "titreEn": "An Act to Amend the Education Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 13,
+     "num": 32,
+     "titreEn": "An Act to Amend the Combative Sport Commissioner Act",
+     "parrain": "Ernie Hudson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 14,
+     "num": 28,
+     "titreEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+     "parrain": "Hilton MacLennan",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 15,
+     "num": 36,
+     "titreEn": "An Act to Amend the Consumer Reporting Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 16,
+     "num": 37,
+     "titreEn": "Coroners Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 17,
+     "num": 38,
+     "titreEn": "Correctional Services Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 18,
+     "num": 41,
+     "titreEn": "Government Reorganization Act (No. 2)",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 19,
+     "num": 39,
+     "titreEn": "Entry and Search Warrant Procedures Amendment Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 20,
+     "num": 40,
+     "titreEn": "Good Samaritan Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 21,
+     "num": 42,
+     "titreEn": "An Act to Amend the Securities Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 22,
+     "num": 35,
+     "titreEn": "An Act to Amend the Health Information Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 23,
+     "num": 53,
+     "titreEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 24,
+     "num": 54,
+     "titreEn": "Health Facilities Licensing Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 25,
+     "num": 55,
+     "titreEn": "An Act to Amend the Residential Tenancy Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 26,
+     "num": 49,
+     "titreEn": "Appeals, Land and Regulatory Commissions Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 27,
+     "num": 101,
+     "titreEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 28,
+     "num": 110,
+     "titreEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "num": 111,
+     "titreEn": "An Act to Amend the Lands Protection Act (No. 2)",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "num": 114,
+     "titreEn": "An Act to Amend the Financial Administration Act",
+     "parrain": "Hal Perry",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "num": 116,
+     "titreEn": "National Anthem in Schools Act",
+     "parrain": "Tyler DesRoches",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    }
+   ],
+   "motions": [
+    {
+     "ordre": 42,
+     "texte": "Budgetary Policy Hon. Jill Burridge Hon. Rob Lantz 67. Encouraging participation in the 2026 municipal elections Hon. Kent Dollar Hon. Barb Ramsay",
+     "debatAjournePar": "Matthew MacFarlane",
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 68,
+     "texte": "Recognizing PEI tourism operators in record year for tourism in 2025 Hon. Ernie Hudson Hon. Zack Bell",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 69,
+     "texte": "Recognizing the economic success of Island industries Hon. Jenn Redmond Hon. Jill Burridge",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 70,
+     "texte": "Developing a new code of conduct for Island schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 88,
+     "texte": "Recognizing five years of restorative justice in PEI Hon. Bloyce Thompson Sidney MacEwen",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 89,
+     "texte": "Seasonal time change public engagement Hon. Rob Lantz Hon. Bloyce Thompson",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 90,
+     "texte": "Recognizing the importance of agricultural land in PEI Hon. Hilton MacLennan Brendan Curran",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 91,
+     "texte": "Continued training for artificial intelligence in schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 92,
+     "texte": "Bringing Fire Smart to PEI communities Hon. Darlene Compton Tyler DesRoches",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 93,
+     "texte": "Coastal erosion and flood awareness Hon. Darlene Compton Matt MacKay",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "texte": "Property tax reform for municipal revenue fairness Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 5,
+     "texte": "Strengthen conflict of interest rules for public appointees Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 6,
+     "texte": "Study the impact of social media use on youth in Prince Edward Island Carolyn Simpson Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 8,
+     "texte": "Improving accessibility in public infrastructure Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 9,
+     "texte": "Calling on the federal government to provide immediate support and relief to the Prince Edward Island oyster industry Hon. Hilton MacLennan Tyler DesRoches",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 11,
+     "texte": "Calling on government to take immediate action to secure control of on-island electrical capacity Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 12,
+     "texte": "A collaborative Maritime approach to reduce reliance on private agency (travel) nurses Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 13,
+     "texte": "Ending political interference and strengthening healthcare on PEI Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 14,
+     "texte": "Calling on government to create a water governance advisory board Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 15,
+     "texte": "Building public service capacity and reducing alliance on consultants Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 17,
+     "texte": "Supporting family doctors on Prince Edward Island Matthew MacFarlane Karla Bernard",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 19,
+     "texte": "Raise eligibility thresholds for aging at home programs Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 20,
+     "texte": "Annual public reporting on government promises Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 21,
+     "texte": "Limiting use of special warrants Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 22,
+     "texte": "Accessibility in community programs and services Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 23,
+     "texte": "Addressing the rising cost of living for Islanders Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 24,
+     "texte": "Raising and standardizing social program thresholds Carolyn Simpson Hon. Hal Perry",
+     "debatAjournePar": "Hon. Hal Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 25,
+     "texte": "Expand low-income energy assistance Robert Henderson Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 26,
+     "texte": "Improving early detection of colorectal cancer in Prince Edward Island Hon. Hilton MacLennan Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "texte": "Recognizing the efforts to support trade diversification and market expansion Brendan Curran Susie Dilllon",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "texte": "Recognizing the importance of Provincial Parks across the Province Susie Dillon Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. D. Compton",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "texte": "Celebrating the contributions and importance of small businesses to the PEI economy Susie Dillon Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "texte": "Enhancing infertility supports in Prince Edward Island Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": "G. McNeilly",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 34,
+     "texte": "Recruiting longitudinal family medicine specialists Gordon McNeilly Hon. Hal Perry 36. Holding government accountable Hon. Hal Perry Gordon McNeilly 37. Supporting the growth and sustainability of women-owned businesses Susie Dillon Hon. Jenn Redmond 38. Recognizing the contributions of First Responders on Prince Edward Island (debate adjourned by Hon. H. Perry) Tyler DesRoches Hon. Hilton MacLennan 39. Recognizing the importance of vital community infrastructure across Prince Edward Island (debate adjourned by B. Curran) Tyler DesRoches Brendan Curran 40. Supporting expansion and innovation in Prince Edward Island’s seafood industry Hon. Hilton MacLennan Tyler DesRoches 41. Promoting awareness of substitute health services for Islanders (debate adjourned by H. MacLennan) Hon. Hilton MacLennan Tyler DesRoches 43. Placing nurse practitioners in emergency departments to relieve ER pressures (debate adjourned by G. McNeilly) Tyler DesRoches Hon. Hilton MacLennan 44. Celebrating the heritage and cultural significance of Prince Edward Island’s rural landscapes Hon. Hilton MacLennan Brendan Curran 45. Recognizing the importance of sustainable land stewardship and the protection of Prince Edward Island’s unique landscapes Brendan Curran Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 46,
+     "texte": "Providing temporary relief on fuel prices Hon. Hal Perry Robert Henderson 47. Enhancing support and accessibility for seniors across Prince Edward Island Hon. Hilton MacLennan Susie Dillon 48. Enhancing public awareness of housing services and supports Susie Dillon Brendan Curran 49. Calling for a ban on the sale and use of glue traps on Prince Edward Islands Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 50,
+     "texte": "Upholding the Conflict of Interest Act Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 52,
+     "texte": "Supporting perinatal mental health Karla Bernard Peter Bevan-Baker 53. Recognizing PEI tourism operators in record year for tourism in 2025 Brendan Curran Hon. Ernie Hudson 54. Addressing the impacts of social media and educational technology on the well-being and development of Prince Edward Island youth (debate adjourned by K. Bernard) Susie Dillon Hon. Jill Burridge 55. Adopting a mental health-in-all-policies approach (debate adjourned by K. Bernard) Carolyn Simpson Karla Bernard 56. Maximizing the impact of existing affordability measures through inter- departmental collaboration Tyler DesRoches Brendan Curran 57. Strengthening provincial energy resilience through efficiency and collaborative planning Tyler DesRoches Brendan Curran 58. Enhancing cost-of-living supports through streamlined access to provincial programs Susie Dillon Tyler DesRoches 59. The importance of gender equality in sport on Prince Edward Island Susie Dillon Tyler DesRoches 60. Promoting local renewable energy integration and grid modernization Brendan Curran Tyler DesRoches 61. Safeguarding children and youth from the harms of social media (debate adjourned by M. MacFarlane) Karla Bernard Matthew MacFarlane 62. Calling on government to develop and implement a spay and neuter program Peter Bevan-Baker Matthew MacFarlane 63. Executive leadership, accountability and transparency Matthew MacFarlane Peter Bevan-Baker 64. Calling on government to reinstate the electricity rebate for Islanders and prioritize measures to reduce electricity costs Matthew MacFarlane Peter Bevan-Baker 65. Reducing administrative burden on healthcare providers to improve patient care Matthew MacFarlane Peter Bevan-Baker 66. Calling for government to dismantle the Island Regulatory and Appeals Commission (debate adjourned by Hon. D. Compton) Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 71,
+     "texte": "Standing up for Canada Hon. Hal Perry Carolyn Simpson 72. Urging the Federal Government to establish an independent military honours review board Brendan Curran Susie Dillon 73. Ending seasonal time change through a coordinated regional transition Tayte Willows Karla Bernard 74. Increasing Islanders access to care through nurse practitioners Tayte Willows Matthew MacFarlane 75. Calling for the establishment of an independent water governance body Peter Bevan-Baker Matthew MacFarlane 76. Calling on government to create an inventory of publicly owned buildings Matthew MacFarlane Peter Bevan-Baker 77. Siting of large-scale lithium battery energy storage facilities Tyler DesRoches Brendan Curran 78. Prioritizing critical school infrastructure projects Brendan Curran Tyler DesRoches",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 79,
+     "texte": "PEI’s energy future Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 80,
+     "texte": "Government advertising before an election Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 82,
+     "texte": "Public registry of government AI use Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 83,
+     "texte": "Investing in health care Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 84,
+     "texte": "Supporting Prince Edward Island nurses Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 85,
+     "texte": "Automatic publication of FOIPP responses Robert Henderson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 86,
+     "texte": "Capital project re-approval rule Hon. Hal Perry Carolyn Simpson 87. Government accountability on Auditor General recommendations Hon. Hal Perry Robert Henderson 94. The House has no confidence in the Premier and the government Matthew MacFarlane Peter Bevan-Baker 99. Establishing a moratorium on large scale data centres in Prince Edward Island Tayte Willows Karla Bernard 100. Improved cell service across Prince Edward Island Tayte Willows Peter Bevan-Baker 101. Establishing co-response crisis teams for mental health emergencies in Prince Edward Island Susie Dillon Tyler DesRoches 102. Recognizing the dedication of Prince Edward Island's first responder community and honoring fallen first responders Tyler DesRoches Susie Dillon 103. Developing an actionable energy plan (debate adjourned by B. Curran) Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": "S. MacEwen",
+     "origine": "deputes"
+    }
+   ],
+   "avertissements": [],
+   "fichier": "2026-12-02-jour-54.pdf",
+   "archiveLe": null
+  },
+  {
+   "legislature": 67,
+   "session": 3,
+   "annee": 2026,
+   "sessionBrute": "67/3 [2026]",
+   "date": "2026-12-03",
+   "dateBrute": "December 3, 2026",
+   "jour": 55,
+   "source": null,
+   "pages": 12,
+   "octets": 275195,
+   "empreinte": "sha256:1c8eecb393a4f562",
+   "projets": [
+    {
+     "ordre": 3,
+     "num": 34,
+     "titreEn": "An Act to Amend the Registered Health Professions Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "num": 33,
+     "titreEn": "An Act to Repeal the Denturists Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 5,
+     "num": 31,
+     "titreEn": "An Act to Amend the Gasoline Tax Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 6,
+     "num": 50,
+     "titreEn": "An Act to Amend the Municipal Government Act",
+     "parrain": "Kent Dollar",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 7,
+     "num": 45,
+     "titreEn": "An Act to Amend the Procurement of Goods Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 8,
+     "num": 44,
+     "titreEn": "An Act to Amend the Liquor Control Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 9,
+     "num": 52,
+     "titreEn": "Electricity Consumer Advocate Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 10,
+     "num": 51,
+     "titreEn": "Performance-based Regulation Review Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 11,
+     "num": 30,
+     "titreEn": "Public Libraries Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 12,
+     "num": 48,
+     "titreEn": "Technical Safety Omnibus Act",
+     "parrain": "Darlene Compton",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 13,
+     "num": 29,
+     "titreEn": "An Act to Amend the Education Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 14,
+     "num": 32,
+     "titreEn": "An Act to Amend the Combative Sport Commissioner Act",
+     "parrain": "Ernie Hudson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 15,
+     "num": 28,
+     "titreEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+     "parrain": "Hilton MacLennan",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 16,
+     "num": 36,
+     "titreEn": "An Act to Amend the Consumer Reporting Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 17,
+     "num": 37,
+     "titreEn": "Coroners Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 18,
+     "num": 38,
+     "titreEn": "Correctional Services Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 19,
+     "num": 41,
+     "titreEn": "Government Reorganization Act (No. 2)",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 20,
+     "num": 39,
+     "titreEn": "Entry and Search Warrant Procedures Amendment Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 21,
+     "num": 40,
+     "titreEn": "Good Samaritan Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 22,
+     "num": 42,
+     "titreEn": "An Act to Amend the Securities Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 23,
+     "num": 35,
+     "titreEn": "An Act to Amend the Health Information Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 24,
+     "num": 53,
+     "titreEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 25,
+     "num": 54,
+     "titreEn": "Health Facilities Licensing Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 26,
+     "num": 55,
+     "titreEn": "An Act to Amend the Residential Tenancy Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 27,
+     "num": 49,
+     "titreEn": "Appeals, Land and Regulatory Commissions Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 28,
+     "num": null,
+     "titreEn": "Appropriation Act (Capital Expenditures) 2027 Hon. Jill Burridge",
+     "parrain": "Appropriation Act (Capital Expenditures) 2027 Hon. Jill Burridge",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 29,
+     "num": null,
+     "titreEn": "Supplementary Appropriation Act (No. 2) 2026 Hon. Jill Burridge",
+     "parrain": "Supplementary Appropriation Act (No. 2) 2026 Hon. Jill Burridge",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 30,
+     "num": 101,
+     "titreEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "num": 110,
+     "titreEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 32,
+     "num": 111,
+     "titreEn": "An Act to Amend the Lands Protection Act (No. 2)",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "num": 114,
+     "titreEn": "An Act to Amend the Financial Administration Act",
+     "parrain": "Hal Perry",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "deputes"
+    }
+   ],
+   "motions": [
+    {
+     "ordre": 42,
+     "texte": "Budgetary Policy Hon. Jill Burridge Hon. Rob Lantz 67. Encouraging participation in the 2026 municipal elections Hon. Kent Dollar Hon. Barb Ramsay",
+     "debatAjournePar": "Matthew MacFarlane",
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 68,
+     "texte": "Recognizing PEI tourism operators in record year for tourism in 2025 Hon. Ernie Hudson Hon. Zack Bell",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 69,
+     "texte": "Recognizing the economic success of Island industries Hon. Jenn Redmond Hon. Jill Burridge",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 70,
+     "texte": "Developing a new code of conduct for Island schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 88,
+     "texte": "Recognizing five years of restorative justice in PEI Hon. Bloyce Thompson Sidney MacEwen",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 89,
+     "texte": "Seasonal time change public engagement Hon. Rob Lantz Hon. Bloyce Thompson",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 90,
+     "texte": "Recognizing the importance of agricultural land in PEI Hon. Hilton MacLennan Brendan Curran",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 91,
+     "texte": "Continued training for artificial intelligence in schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 92,
+     "texte": "Bringing Fire Smart to PEI communities Hon. Darlene Compton Tyler DesRoches",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 93,
+     "texte": "Coastal erosion and flood awareness Hon. Darlene Compton Matt MacKay",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "texte": "Property tax reform for municipal revenue fairness Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 5,
+     "texte": "Strengthen conflict of interest rules for public appointees Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 6,
+     "texte": "Study the impact of social media use on youth in Prince Edward Island Carolyn Simpson Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 8,
+     "texte": "Improving accessibility in public infrastructure Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 9,
+     "texte": "Calling on the federal government to provide immediate support and relief to the Prince Edward Island oyster industry Hon. Hilton MacLennan Tyler DesRoches",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 11,
+     "texte": "Calling on government to take immediate action to secure control of on-island electrical capacity Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 12,
+     "texte": "A collaborative Maritime approach to reduce reliance on private agency (travel) nurses Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 13,
+     "texte": "Ending political interference and strengthening healthcare on PEI Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 14,
+     "texte": "Calling on government to create a water governance advisory board Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 15,
+     "texte": "Building public service capacity and reducing alliance on consultants Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 17,
+     "texte": "Supporting family doctors on Prince Edward Island Matthew MacFarlane Karla Bernard",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 19,
+     "texte": "Raise eligibility thresholds for aging at home programs Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 20,
+     "texte": "Annual public reporting on government promises Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 21,
+     "texte": "Limiting use of special warrants Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 22,
+     "texte": "Accessibility in community programs and services Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 23,
+     "texte": "Addressing the rising cost of living for Islanders Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 24,
+     "texte": "Raising and standardizing social program thresholds Carolyn Simpson Hon. Hal Perry",
+     "debatAjournePar": "Hon. Hal Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 25,
+     "texte": "Expand low-income energy assistance Robert Henderson Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 26,
+     "texte": "Improving early detection of colorectal cancer in Prince Edward Island Hon. Hilton MacLennan Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "texte": "Recognizing the efforts to support trade diversification and market expansion Brendan Curran Susie Dilllon",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "texte": "Recognizing the importance of Provincial Parks across the Province Susie Dillon Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. D. Compton",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "texte": "Celebrating the contributions and importance of small businesses to the PEI economy Susie Dillon Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "texte": "Enhancing infertility supports in Prince Edward Island Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": "G. McNeilly",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 34,
+     "texte": "Recruiting longitudinal family medicine specialists Gordon McNeilly Hon. Hal Perry 36. Holding government accountable Hon. Hal Perry Gordon McNeilly 37. Supporting the growth and sustainability of women-owned businesses Susie Dillon Hon. Jenn Redmond 38. Recognizing the contributions of First Responders on Prince Edward Island (debate adjourned by Hon. H. Perry) Tyler DesRoches Hon. Hilton MacLennan 39. Recognizing the importance of vital community infrastructure across Prince Edward Island (debate adjourned by B. Curran) Tyler DesRoches Brendan Curran 40. Supporting expansion and innovation in Prince Edward Island’s seafood industry Hon. Hilton MacLennan Tyler DesRoches 41. Promoting awareness of substitute health services for Islanders (debate adjourned by H. MacLennan) Hon. Hilton MacLennan Tyler DesRoches 43. Placing nurse practitioners in emergency departments to relieve ER pressures (debate adjourned by G. McNeilly) Tyler DesRoches Hon. Hilton MacLennan 44. Celebrating the heritage and cultural significance of Prince Edward Island’s rural landscapes Hon. Hilton MacLennan Brendan Curran 45. Recognizing the importance of sustainable land stewardship and the protection of Prince Edward Island’s unique landscapes Brendan Curran Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 46,
+     "texte": "Providing temporary relief on fuel prices Hon. Hal Perry Robert Henderson 47. Enhancing support and accessibility for seniors across Prince Edward Island Hon. Hilton MacLennan Susie Dillon 48. Enhancing public awareness of housing services and supports Susie Dillon Brendan Curran 49. Calling for a ban on the sale and use of glue traps on Prince Edward Islands Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 50,
+     "texte": "Upholding the Conflict of Interest Act Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 52,
+     "texte": "Supporting perinatal mental health Karla Bernard Peter Bevan-Baker 53. Recognizing PEI tourism operators in record year for tourism in 2025 Brendan Curran Hon. Ernie Hudson 54. Addressing the impacts of social media and educational technology on the well-being and development of Prince Edward Island youth (debate adjourned by K. Bernard) Susie Dillon Hon. Jill Burridge 55. Adopting a mental health-in-all-policies approach (debate adjourned by K. Bernard) Carolyn Simpson Karla Bernard 56. Maximizing the impact of existing affordability measures through inter- departmental collaboration Tyler DesRoches Brendan Curran 57. Strengthening provincial energy resilience through efficiency and collaborative planning Tyler DesRoches Brendan Curran 58. Enhancing cost-of-living supports through streamlined access to provincial programs Susie Dillon Tyler DesRoches 59. The importance of gender equality in sport on Prince Edward Island Susie Dillon Tyler DesRoches 60. Promoting local renewable energy integration and grid modernization Brendan Curran Tyler DesRoches 61. Safeguarding children and youth from the harms of social media (debate adjourned by M. MacFarlane) Karla Bernard Matthew MacFarlane 62. Calling on government to develop and implement a spay and neuter program Peter Bevan-Baker Matthew MacFarlane 63. Executive leadership, accountability and transparency Matthew MacFarlane Peter Bevan-Baker 64. Calling on government to reinstate the electricity rebate for Islanders and prioritize measures to reduce electricity costs Matthew MacFarlane Peter Bevan-Baker 65. Reducing administrative burden on healthcare providers to improve patient care Matthew MacFarlane Peter Bevan-Baker 66. Calling for government to dismantle the Island Regulatory and Appeals Commission (debate adjourned by Hon. D. Compton) Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 71,
+     "texte": "Standing up for Canada Hon. Hal Perry Carolyn Simpson 72. Urging the Federal Government to establish an independent military honours review board Brendan Curran Susie Dillon 73. Ending seasonal time change through a coordinated regional transition Tayte Willows Karla Bernard 74. Increasing Islanders access to care through nurse practitioners Tayte Willows Matthew MacFarlane 75. Calling for the establishment of an independent water governance body Peter Bevan-Baker Matthew MacFarlane 76. Calling on government to create an inventory of publicly owned buildings Matthew MacFarlane Peter Bevan-Baker 77. Siting of large-scale lithium battery energy storage facilities Tyler DesRoches Brendan Curran 78. Prioritizing critical school infrastructure projects Brendan Curran Tyler DesRoches",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 79,
+     "texte": "PEI’s energy future Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 80,
+     "texte": "Government advertising before an election Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 82,
+     "texte": "Public registry of government AI use Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 83,
+     "texte": "Investing in health care Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 84,
+     "texte": "Supporting Prince Edward Island nurses Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 85,
+     "texte": "Automatic publication of FOIPP responses Robert Henderson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 86,
+     "texte": "Capital project re-approval rule Hon. Hal Perry Carolyn Simpson 87. Government accountability on Auditor General recommendations Hon. Hal Perry Robert Henderson 94. The House has no confidence in the Premier and the government Matthew MacFarlane Peter Bevan-Baker 99. Establishing a moratorium on large scale data centres in Prince Edward Island Tayte Willows Karla Bernard 100. Improved cell service across Prince Edward Island Tayte Willows Peter Bevan-Baker 101. Establishing co-response crisis teams for mental health emergencies in Prince Edward Island (debate adjourned by T. DesRoches) Susie Dillon Tyler DesRoches 102. Recognizing the dedication of Prince Edward Island's first responder community and honoring fallen first responders Tyler DesRoches Susie Dillon",
+     "debatAjournePar": "S. MacEwen",
+     "origine": "deputes"
+    }
+   ],
+   "avertissements": [],
+   "fichier": "2026-12-03-jour-55.pdf",
+   "archiveLe": null
+  },
+  {
+   "legislature": 67,
+   "session": 3,
+   "annee": 2026,
+   "sessionBrute": "67/3 [2026]",
+   "date": "2026-12-04",
+   "dateBrute": "December 4, 2026",
+   "jour": 56,
+   "source": null,
+   "pages": 12,
+   "octets": 248688,
+   "empreinte": "sha256:5e08e515959c24fd",
+   "projets": [
+    {
+     "ordre": 3,
+     "num": 34,
+     "titreEn": "An Act to Amend the Registered Health Professions Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "num": 33,
+     "titreEn": "An Act to Repeal the Denturists Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 5,
+     "num": 31,
+     "titreEn": "An Act to Amend the Gasoline Tax Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 6,
+     "num": 50,
+     "titreEn": "An Act to Amend the Municipal Government Act",
+     "parrain": "Kent Dollar",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 7,
+     "num": 45,
+     "titreEn": "An Act to Amend the Procurement of Goods Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 8,
+     "num": 44,
+     "titreEn": "An Act to Amend the Liquor Control Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 9,
+     "num": 52,
+     "titreEn": "Electricity Consumer Advocate Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 10,
+     "num": 51,
+     "titreEn": "Performance-based Regulation Review Act",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 11,
+     "num": 30,
+     "titreEn": "Public Libraries Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 12,
+     "num": 48,
+     "titreEn": "Technical Safety Omnibus Act",
+     "parrain": "Darlene Compton",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 13,
+     "num": 29,
+     "titreEn": "An Act to Amend the Education Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 14,
+     "num": 32,
+     "titreEn": "An Act to Amend the Combative Sport Commissioner Act",
+     "parrain": "Ernie Hudson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 15,
+     "num": 28,
+     "titreEn": "An Act to Amend the Farm Registration and Farm Organizations Funding Act",
+     "parrain": "Hilton MacLennan",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 16,
+     "num": 36,
+     "titreEn": "An Act to Amend the Consumer Reporting Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 17,
+     "num": 37,
+     "titreEn": "Coroners Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 18,
+     "num": 38,
+     "titreEn": "Correctional Services Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 19,
+     "num": 41,
+     "titreEn": "Government Reorganization Act (No. 2)",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 20,
+     "num": 39,
+     "titreEn": "Entry and Search Warrant Procedures Amendment Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 21,
+     "num": 40,
+     "titreEn": "Good Samaritan Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 22,
+     "num": 42,
+     "titreEn": "An Act to Amend the Securities Act",
+     "parrain": "Bloyce Thompson",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 23,
+     "num": 35,
+     "titreEn": "An Act to Amend the Health Information Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 24,
+     "num": 53,
+     "titreEn": "An Act to Amend the Medical and Hospital Services Insurance Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 25,
+     "num": 54,
+     "titreEn": "Health Facilities Licensing Act",
+     "parrain": "Cory Deagle",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 26,
+     "num": 55,
+     "titreEn": "An Act to Amend the Residential Tenancy Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "in committee",
+     "etapeAttendue": "comite",
+     "etapeFranchie": "deuxieme",
+     "step": 2,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 27,
+     "num": 49,
+     "titreEn": "Appeals, Land and Regulatory Commission Act",
+     "parrain": "Robin Croucher",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 28,
+     "num": 43,
+     "titreEn": "Appropriation Act (Capital Expenditures) 2027",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 29,
+     "num": 56,
+     "titreEn": "Supplementary Appropriation Act (No. 2) 2026",
+     "parrain": "Jill Burridge",
+     "honorable": true,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 30,
+     "num": 101,
+     "titreEn": "An Act to Amend the Community Care Facilities and Nursing Home Act",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "num": 110,
+     "titreEn": "An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66",
+     "parrain": "Matthew MacFarlane",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 32,
+     "num": 114,
+     "titreEn": "An Act to Amend the Financial Administration Act",
+     "parrain": "Hal Perry",
+     "honorable": true,
+     "etapeBrute": "3rd reading",
+     "etapeAttendue": "troisieme",
+     "etapeFranchie": "comite",
+     "step": 3,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "num": 113,
+     "titreEn": "An Act to Amend the Audit Act",
+     "parrain": "Susie Dillon",
+     "honorable": false,
+     "etapeBrute": "2nd reading",
+     "etapeAttendue": "deuxieme",
+     "etapeFranchie": "premiere",
+     "step": 1,
+     "origine": "deputes"
+    }
+   ],
+   "motions": [
+    {
+     "ordre": 42,
+     "texte": "Budgetary Policy Hon. Jill Burridge Hon. Rob Lantz 67. Encouraging participation in the 2026 municipal elections Hon. Kent Dollar Hon. Barb Ramsay",
+     "debatAjournePar": "Matthew MacFarlane",
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 68,
+     "texte": "Recognizing PEI tourism operators in record year for tourism in 2025 Hon. Ernie Hudson Hon. Zack Bell",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 69,
+     "texte": "Recognizing the economic success of Island industries Hon. Jenn Redmond Hon. Jill Burridge",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 70,
+     "texte": "Developing a new code of conduct for Island schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 88,
+     "texte": "Recognizing five years of restorative justice in PEI Hon. Bloyce Thompson Sidney MacEwen",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 89,
+     "texte": "Seasonal time change public engagement Hon. Rob Lantz Hon. Bloyce Thompson",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 90,
+     "texte": "Recognizing the importance of agricultural land in PEI Hon. Hilton MacLennan Brendan Curran",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 91,
+     "texte": "Continued training for artificial intelligence in schools Hon. Robin Croucher Susie Dillon",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 92,
+     "texte": "Bringing Fire Smart to PEI communities Hon. Darlene Compton Tyler DesRoches",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 93,
+     "texte": "Coastal erosion and flood awareness Hon. Darlene Compton Matt MacKay",
+     "debatAjournePar": null,
+     "origine": "gouvernement"
+    },
+    {
+     "ordre": 4,
+     "texte": "Property tax reform for municipal revenue fairness Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 5,
+     "texte": "Strengthen conflict of interest rules for public appointees Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 6,
+     "texte": "Study the impact of social media use on youth in Prince Edward Island Carolyn Simpson Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 8,
+     "texte": "Improving accessibility in public infrastructure Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 9,
+     "texte": "Calling on the federal government to provide immediate support and relief to the Prince Edward Island oyster industry Hon. Hilton MacLennan Tyler DesRoches",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 11,
+     "texte": "Calling on government to take immediate action to secure control of on-island electrical capacity Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 12,
+     "texte": "A collaborative Maritime approach to reduce reliance on private agency (travel) nurses Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 13,
+     "texte": "Ending political interference and strengthening healthcare on PEI Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 14,
+     "texte": "Calling on government to create a water governance advisory board Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 15,
+     "texte": "Building public service capacity and reducing alliance on consultants Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 17,
+     "texte": "Supporting family doctors on Prince Edward Island Matthew MacFarlane Karla Bernard",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 19,
+     "texte": "Raise eligibility thresholds for aging at home programs Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 20,
+     "texte": "Annual public reporting on government promises Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 21,
+     "texte": "Limiting use of special warrants Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 22,
+     "texte": "Accessibility in community programs and services Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 23,
+     "texte": "Addressing the rising cost of living for Islanders Hon. Hal Perry Carolyn Simpson",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 24,
+     "texte": "Raising and standardizing social program thresholds Carolyn Simpson Hon. Hal Perry",
+     "debatAjournePar": "Hon. Hal Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 25,
+     "texte": "Expand low-income energy assistance Robert Henderson Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 26,
+     "texte": "Improving early detection of colorectal cancer in Prince Edward Island Hon. Hilton MacLennan Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 29,
+     "texte": "Recognizing the efforts to support trade diversification and market expansion Brendan Curran Susie Dilllon",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 30,
+     "texte": "Recognizing the importance of Provincial Parks across the Province Susie Dillon Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. D. Compton",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 31,
+     "texte": "Celebrating the contributions and importance of small businesses to the PEI economy Susie Dillon Hon. Kent Dollar",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 33,
+     "texte": "Enhancing infertility supports in Prince Edward Island Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": "G. McNeilly",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 34,
+     "texte": "Recruiting longitudinal family medicine specialists Gordon McNeilly Hon. Hal Perry 36. Holding government accountable Hon. Hal Perry Gordon McNeilly 37. Supporting the growth and sustainability of women-owned businesses Susie Dillon Hon. Jenn Redmond 38. Recognizing the contributions of First Responders on Prince Edward Island (debate adjourned by Hon. H. Perry) Tyler DesRoches Hon. Hilton MacLennan 39. Recognizing the importance of vital community infrastructure across Prince Edward Island (debate adjourned by B. Curran) Tyler DesRoches Brendan Curran 40. Supporting expansion and innovation in Prince Edward Island’s seafood industry Hon. Hilton MacLennan Tyler DesRoches 41. Promoting awareness of substitute health services for Islanders (debate adjourned by H. MacLennan) Hon. Hilton MacLennan Tyler DesRoches 43. Placing nurse practitioners in emergency departments to relieve ER pressures (debate adjourned by G. McNeilly) Tyler DesRoches Hon. Hilton MacLennan 44. Celebrating the heritage and cultural significance of Prince Edward Island’s rural landscapes Hon. Hilton MacLennan Brendan Curran 45. Recognizing the importance of sustainable land stewardship and the protection of Prince Edward Island’s unique landscapes Brendan Curran Hon. Hilton MacLennan",
+     "debatAjournePar": "Hon. H. Perry",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 46,
+     "texte": "Providing temporary relief on fuel prices Hon. Hal Perry Robert Henderson 47. Enhancing support and accessibility for seniors across Prince Edward Island Hon. Hilton MacLennan Susie Dillon 48. Enhancing public awareness of housing services and supports Susie Dillon Brendan Curran 49. Calling for a ban on the sale and use of glue traps on Prince Edward Islands Peter Bevan-Baker Matthew MacFarlane",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 50,
+     "texte": "Upholding the Conflict of Interest Act Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 52,
+     "texte": "Supporting perinatal mental health Karla Bernard Peter Bevan-Baker 53. Recognizing PEI tourism operators in record year for tourism in 2025 Brendan Curran Hon. Ernie Hudson 54. Addressing the impacts of social media and educational technology on the well-being and development of Prince Edward Island youth (debate adjourned by K. Bernard) Susie Dillon Hon. Jill Burridge 55. Adopting a mental health-in-all-policies approach (debate adjourned by K. Bernard) Carolyn Simpson Karla Bernard 56. Maximizing the impact of existing affordability measures through inter- departmental collaboration Tyler DesRoches Brendan Curran 57. Strengthening provincial energy resilience through efficiency and collaborative planning Tyler DesRoches Brendan Curran 58. Enhancing cost-of-living supports through streamlined access to provincial programs Susie Dillon Tyler DesRoches 59. The importance of gender equality in sport on Prince Edward Island Susie Dillon Tyler DesRoches 60. Promoting local renewable energy integration and grid modernization Brendan Curran Tyler DesRoches 61. Safeguarding children and youth from the harms of social media (debate adjourned by M. MacFarlane) Karla Bernard Matthew MacFarlane 62. Calling on government to develop and implement a spay and neuter program Peter Bevan-Baker Matthew MacFarlane 63. Executive leadership, accountability and transparency Matthew MacFarlane Peter Bevan-Baker 64. Calling on government to reinstate the electricity rebate for Islanders and prioritize measures to reduce electricity costs Matthew MacFarlane Peter Bevan-Baker 65. Reducing administrative burden on healthcare providers to improve patient care Matthew MacFarlane Peter Bevan-Baker 66. Calling for government to dismantle the Island Regulatory and Appeals Commission (debate adjourned by Hon. D. Compton) Matthew MacFarlane Peter Bevan-Baker",
+     "debatAjournePar": "Hon. E. Hudson",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 71,
+     "texte": "Standing up for Canada Hon. Hal Perry Carolyn Simpson 72. Urging the Federal Government to establish an independent military honours review board Brendan Curran Susie Dillon 73. Ending seasonal time change through a coordinated regional transition Tayte Willows Karla Bernard 74. Increasing Islanders access to care through nurse practitioners Tayte Willows Matthew MacFarlane 75. Calling for the establishment of an independent water governance body Peter Bevan-Baker Matthew MacFarlane 76. Calling on government to create an inventory of publicly owned buildings Matthew MacFarlane Peter Bevan-Baker 77. Siting of large-scale lithium battery energy storage facilities Tyler DesRoches Brendan Curran 78. Prioritizing critical school infrastructure projects Brendan Curran Tyler DesRoches",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    },
+    {
+     "ordre": 79,
+     "texte": "PEI’s energy future Hon. Hal Perry Robert Henderson",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 80,
+     "texte": "Government advertising before an election Hon. Hal Perry Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 82,
+     "texte": "Public registry of government AI use Carolyn Simpson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 83,
+     "texte": "Investing in health care Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 84,
+     "texte": "Supporting Prince Edward Island nurses Gordon McNeilly Hon. Hal Perry",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 85,
+     "texte": "Automatic publication of FOIPP responses Robert Henderson Gordon McNeilly",
+     "debatAjournePar": null,
+     "origine": "deputes"
+    },
+    {
+     "ordre": 86,
+     "texte": "Capital project re-approval rule Hon. Hal Perry Carolyn Simpson 87. Government accountability on Auditor General recommendations Hon. Hal Perry Robert Henderson 99. Establishing a moratorium on large scale data centres in Prince Edward Island Tayte Willows Karla Bernard 100. Improved cell service across Prince Edward Island Tayte Willows Peter Bevan-Baker 101. Establishing co-response crisis teams for mental health emergencies in Prince Edward Island (debate adjourned by T. DesRoches) Susie Dillon Tyler DesRoches 102. Recognizing the dedication of Prince Edward Island's first responder community and honoring fallen first responders Tyler DesRoches Susie Dillon",
+     "debatAjournePar": "P. Bevan-Baker",
+     "origine": "deputes"
+    }
+   ],
+   "avertissements": [],
+   "fichier": "2026-12-04-jour-56.pdf",
+   "archiveLe": null
+  }
+ ]
+}

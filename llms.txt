@@ -12,7 +12,7 @@
 
 ## Assemblée législative de l’Île-du-Prince-Édouard
 
-- [Projets de loi](https://dossierpei.ca/projets-de-loi): les 0 projets de loi de la 0e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Projets de loi](https://dossierpei.ca/projets-de-loi): les 33 projets de loi de la 67e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
 - [Votes nominatifs](https://dossierpei.ca/votes): 0 votes par appel nominal, député·e par député·e, sans interprétation.
 - [Ministres et député·e·s](https://dossierpei.ca/ministres): les 0 membres du Conseil exécutif, les 0 député·e·s, leur circonscription et leur présence aux votes.
 - [Lexique](https://dossierpei.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
@@ -23,6 +23,7 @@
 
 Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
 
+- [Exemple : projet de loi n° 28](https://dossierpei.ca/projets-de-loi/28-67-3): An Act to Amend the Farm Registration and Farm Organizations Funding Act
 - [Plan du site](https://dossierpei.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
 
 ## Optional

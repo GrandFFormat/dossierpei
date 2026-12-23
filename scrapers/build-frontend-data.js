@@ -82,10 +82,11 @@ function omnibusToHtml(text, en) {
 
 function summaryToHtml(bill) {
   if (bill.omnibus && bill.summary) return omnibusToHtml(bill.summary, false);
-  // Deux cas à ne pas confondre : « pas encore résumé » et « l'Assemblée n'a pas publié de texte ».
-  // Renvoyer au texte officiel d'un projet qui n'en a pas serait faux (n° 37 et 44 au 16 déc. 2026).
-  const sansTexte = '<p><em>L’Assemblée n’a pas encore publié le texte de ce projet de loi. Rien à résumer tant que le texte n’est pas publié.</em></p>';
-  const pasResume = '<p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur assembly.pe.ca, fait foi.</em></p>';
+  // Î.-P.-É. (22 déc. 2026) : le texte EST publié — dire le contraire serait faux. Ce qui manque,
+  // c'est le moyen de le TROUVER : docs.assembly.pe.ca sert les PDF de l'Assemblée, mais sans
+  // index, donc sans l'adresse on ne peut pas l'atteindre. Et on ne devine pas une adresse.
+  const sansTexte = '<p><em>Pas de résumé : le texte de ce projet est bien publié par l’Assemblée, mais sans index qui permette de le retrouver à coup sûr. Ce que vous lisez ici vient du Feuillet des travaux.</em></p>';
+  const pasResume = sansTexte;
   return bulletsToHtml(bill.summary, bill.sansTexte ? sansTexte : pasResume);
 }
 
@@ -115,9 +116,12 @@ function main() {
     urlEn: b.urlEn || null,
     titleEn: b.titleEn || null,
     noteEn: b.noteEn || null,
-    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No plain-language summary for this bill yet: the official text, on assembly.pe.ca, is the reference.</em></p>',   // N.-B. : le message existe aussi en anglais
+    summaryEn: b.summaryEn ? (b.omnibus ? omnibusToHtml(b.summaryEn, true) : bulletsToHtml(b.summaryEn, null)) : '<p><em>No summary: the Assembly does publish this bill’s text, but with no index to find it reliably. What you see here comes from the Order Paper.</em></p>',   // N.-B. : le message existe aussi en anglais
     lastActivity: b.lastActivity,
     presentedOn: b.presentedOn || null,
+    // Î.-P.-É. : sans date de présentation, vuDu (le premier Feuillet où le projet apparaît)
+    // est la seule date vérifiable à montrer sur la carte.
+    vuDu: b.vuDu ?? null,
     // La législature et la session de dépôt : l'adresse de la page du projet (/projets-de-loi/3-43-3,
     // scripts/build-bill-pages.js) et le choix de l'archive (commun/dq.js). Le numéro seul ne suffit
     // pas : il recommence à 1 à chaque session. Absents jusqu'au 4 oct. 2026 : le partage retombait
@@ -274,7 +278,8 @@ function main() {
     throw new Error(`Marqueurs BILLS_DATA_START/END introuvables dans ${HTML_PATH}`);
   }
 
-  const block = `${START_MARKER} — généré automatiquement par scrapers/build-frontend-data.js à partir de\n   data/bills.json (voir scrapers/bills.js et scrapers/ns-resumes.js). Ne pas éditer\n   ce bloc à la main : relancer \`node scrapers/build-frontend-data.js\` à la place.\n   Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent\n   au premier dépliement de carte ou à la première recherche.\n   Généré le ${new Date().toISOString()} */\nconst bills = ${JSON.stringify(allege, null, 2)};\n`;
+  const avis = JSON.stringify({ fr: data.avis ?? null, en: data.avisEn ?? null });
+  const block = `${START_MARKER} — généré automatiquement par scrapers/build-frontend-data.js à partir de\n   data/bills.json, lui-même tiré de l'archive des Feuillets (scrapers/order-papers.js). Ne pas éditer\n   ce bloc à la main : relancer \`node scrapers/build-frontend-data.js\` à la place.\n   Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent\n   au premier dépliement de carte ou à la première recherche.\n   Généré le ${new Date().toISOString()} */\nconst bills = ${JSON.stringify(allege, null, 2)};\nconst billsAvis = ${avis};\n`;
 
   const updated = html.slice(0, startIdx) + block + html.slice(endIdx);
   writeFileSync(HTML_PATH, updated);

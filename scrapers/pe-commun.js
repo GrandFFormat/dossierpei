@@ -4,20 +4,30 @@
 // pour ce qu'il est (USER_AGENT). Un 403, un 404 ou un défi anti-robot est une réponse : lire()
 // lève une erreur, le scraper s'arrête sans écrire et les données de la veille restent.
 //
-// assembly.pe.ca : robots.txt relu le 21 déc. 2026 — Crawl-delay: 10, et il n'interdit que les
-// dossiers techniques de Drupal (/includes/, /misc/, /modules/, /search/, /user/…). Les dix
-// secondes sont tenues en file, pour tous les scrapers à la fois.
+// www.assembly.pe.ca : robots.txt relu le 22 déc. 2026 — un Drupal standard, qui n'interdit que
+// /admin, /search, /user, /core et /profiles. Il NE DEMANDE AUCUN Crawl-delay : les dix secondes
+// qu'on tient en file sont de notre fait, par politesse, pas une obligation.
 //
-// ⚠ LE SITE SERT DES PAGES EN HTTP 500 AVEC LEUR CONTENU (21 déc. 2026). Le 19 sept. 2026, 180
-// lectures sur 180 étaient en 200. Le 21 déc., 8 pages sur 17 arrivaient en 500 : le contenu est
-// là, suivi de « The website encountered an unexpected error ». On ne lit PAS une page en 500 : on
-// ne peut pas prouver qu'elle est complète (celle du comité plénier se coupe sur le message
-// d'erreur). Une seule reprise après le délai, puis l'erreur. Les pages qui échouent sont listées
-// dans la sortie de chaque scraper, jamais remplacées par une supposition.
+// ⚠ LA PARTIE VIVANTE DU SITE EST DERRIÈRE UN PARE-ROBOT (Radware). La page des projets de loi
+// répond 302 vers validate.perfdrive.com, avec un hCaptcha. ON NE LA CONTOURNE PAS. Ce qui reste
+// lisible honnêtement, et d'où vient tout ce que ce site affiche :
+//   • le Feuillet des travaux (Order Paper), quatre PDF statiques dans /sites/www.assembly.pe.ca/files/
+//   • docs.assembly.pe.ca, qui sert les PDF de l'Assemblée — mais sans index : on ne peut pas
+//     trouver un document, seulement ouvrir celui dont on connaît déjà l'adresse.
+//
+// ⚠ UNE REDIRECTION EST UN REFUS, PAS UN CHEMIN (22 déc. 2026). Radware répond par un 302 vers
+// sa page de défi. lire() ne suit donc AUCUNE redirection : tout 3xx lève une erreur. Et comme un
+// défi peut aussi arriver en 200, lirePdf() exige en plus le type application/pdf et les octets
+// magiques %PDF- au début du fichier.
 //
 // ⚠ USAGE : les conditions de assembly.pe.ca permettent la reproduction pour un usage NON
 // COMMERCIAL seulement ; le reste demande l'accord écrit de la présidence. Les textes de loi sont
 // un droit exclusif de la Province : on résume et on lie, on ne republie pas le texte.
+//
+// ⚠ LE FEUILLET EST L'ORDRE DU JOUR IMPRIMÉ AVANT LA SÉANCE, pas un compte rendu. Il dit ce qui
+// « est inscrit pour », jamais ce qui a été fait. Et l'Assemblée ÉCRASE chaque fichier à la
+// séance suivante : hors session, les quatre PDF restent figés sur la dernière semaine de
+// séance. Toute donnée qui en sort porte la date écrite DANS le PDF, jamais celle du jour.
 //
 // Deux garde-fous, parce qu'une erreur de programmation ne doit pas pouvoir lire le mauvais site
 // ni violer un robots.txt en silence :
@@ -28,10 +38,14 @@
 import { load } from 'cheerio';
 
 export const USER_AGENT =
-  'dossier-novascotia-scraper/0.1 (projet citoyen independant; +https://dossierpei.ca)';
-export const HOTE = 'https://assembly.pe.ca';
-export const LEGISLATURE = 65;   // ⚠ lu aussi dans la page des projets : voir bills.js, qui vérifie
-const DELAI_MS = 10_000;         // le Crawl-delay du robots.txt, jamais moins
+  'dossier-pei-scraper/0.1 (projet citoyen independant; +https://dossierpei.ca)';
+export const HOTE = 'https://www.assembly.pe.ca';
+// 67e Assemblée générale, 3e session. ⚠ N'est PAS la vérité : ce n'est qu'un défaut. La vraie
+// valeur est lue dans l'en-tête de chaque Feuillet (« Session: 67/3 [2026] ») ; order-papers.js
+// prévient quand elle diffère, et c'est celle du PDF qui gagne.
+export const LEGISLATURE = 67;
+export const SESSION = 3;
+const DELAI_MS = 10_000;         // de notre fait : le robots.txt ne demande rien
 
 // Les seuls domaines que les scrapers de ce site ont le droit de lire.
 const HOTES_PERMIS = {
@@ -81,7 +95,7 @@ function interdit(regles, chemin) {
 /**
  * Lit une adresse de assembly.pe.ca, en file, au rythme du robots.txt.
  * @param {string} chemin  chemin absolu sur assembly.pe.ca, ou adresse complète
- * @param {{ binaire?: boolean }} options
+ * @param {{ binaire?: boolean, typeAttendu?: string }} options
  */
 export function lire(chemin, options = {}) {
   const url = new URL(chemin.startsWith('http') ? chemin : HOTE + chemin);
@@ -99,7 +113,7 @@ export function lire(chemin, options = {}) {
       if (attente > 0) await dormir(attente);
       derniere = Date.now();
       try {
-        res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, redirect: 'follow' });
+        res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, redirect: 'manual' });
         octets = Buffer.from(await res.arrayBuffer());
       } catch (e) {
         if (essai > 1) throw new Error(`${url} : ${e.message}`);
@@ -109,10 +123,23 @@ export function lire(chemin, options = {}) {
       if (res.status >= 500 && essai === 1) continue;
       break;
     }
+    // Une redirection n'est pas un chemin : c'est ainsi que Radware refuse (302 vers
+    // validate.perfdrive.com). On ne la suit pas, et on ne cherche pas où elle mène.
+    if (res.status >= 300 && res.status < 400) {
+      throw new Error(`${url} : HTTP ${res.status}, redirigé — c'est un refus, on ne le suit pas`);
+    }
     const debut = octets.subarray(0, 4000).toString('latin1');
-    const defi = Boolean(res.headers.get('cf-mitigated')) || /Just a moment\.\.\.|cf-chl|challenge-platform|Attention Required/i.test(debut);
+    const defi = Boolean(res.headers.get('cf-mitigated'))
+      || /rdwr|stormcaster|perfdrive|hcaptcha/i.test(String(res.headers.get('server') || '') + debut)
+      || /Just a moment\.\.\.|cf-chl|challenge-platform|Attention Required|Radware/i.test(debut);
     if (!res.ok || defi) {
       throw new Error(`${url} : HTTP ${res.status}${defi ? ' (défi anti-robot — on ne le contourne pas)' : ''}`);
+    }
+    if (options.typeAttendu) {
+      const type = String(res.headers.get('content-type') || '').toLowerCase();
+      if (!type.includes(options.typeAttendu)) {
+        throw new Error(`${url} : le serveur annonce \u00ab ${type || 'rien'} \u00bb, pas ${options.typeAttendu}`);
+      }
     }
     if (options.binaire) return octets;
     const latin = /charset=(iso-8859-1|windows-1252)/i.test(res.headers.get('content-type') || '')
@@ -124,6 +151,30 @@ export function lire(chemin, options = {}) {
 }
 
 export const lirePage = async (chemin) => load(await lire(chemin));
+
+/**
+ * Lit un PDF de l'Assemblée et rend ses octets. Un défi anti-robot peut revenir en HTTP 200,
+ * avec une page HTML : on exige donc DEUX preuves que c'est bien un PDF, le type annoncé et les
+ * octets magiques. Sans les deux, on lève plutôt que d'écrire n'importe quoi sur le disque.
+ */
+export async function lirePdf(chemin) {
+  const octets = await lire(chemin, { binaire: true, typeAttendu: 'application/pdf' });
+  if (octets.subarray(0, 5).toString('latin1') !== '%PDF-') {
+    const apercu = octets.subarray(0, 120).toString('latin1').replace(/\s+/g, ' ');
+    throw new Error(`${chemin} : ce n'est pas un PDF (début : ${apercu})`);
+  }
+  return octets;
+}
+
+/**
+ * Le texte d'un PDF, avec pdf-parse. Pur JS, donc identique en local et sur le CI — pdftotext
+ * n'est pas installé sur les machines de GitHub, et son option -table n'existe que chez Xpdf.
+ */
+export async function textePdf(octets) {
+  const { default: pdfParse } = await import('pdf-parse/lib/pdf-parse.js');
+  const { text, numpages } = await pdfParse(octets);
+  return { texte: String(text).replace(/\r/g, ''), pages: numpages };
+}
 
 /** Texte lisible d'un bout de HTML : une seule espace, entités résolues. */
 export function texte(html) {

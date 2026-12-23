@@ -37,7 +37,7 @@
 })();
 </script>
 <title>L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI</title>
-<meta name="description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.">
+<meta name="description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
 <link rel="canonical" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/">
@@ -52,7 +52,7 @@
 <meta property="og:site_name" content="DossierPEI">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI">
-<meta property="og:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.">
+<meta property="og:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
 <meta property="og:url" content="https://dossierpei.ca/">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -62,7 +62,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI">
-<meta name="twitter:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.">
+<meta name="twitter:description" content="Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -81,7 +81,7 @@
       "@id": "https://dossierpei.ca/#site",
       "name": "DossierPEI",
       "url": "https://dossierpei.ca/",
-      "description": "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
+      "description": "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.",
       "inLanguage": "fr-CA",
       "publisher": {
         "@id": "https://dossierpei.ca/#organisation"
@@ -110,7 +110,7 @@
      (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/pe.css">
 </head>
-<body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,deputesRaw,stats">
+<body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,billsAvis,deputesRaw,stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
 
 <!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
@@ -281,7 +281,7 @@ function goToFederal(evt){
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
       <div class="stat-cell"><b id="statMinistres">0</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
-      <div class="stat-cell"><b id="statProjets">0</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
+      <div class="stat-cell"><b id="statProjets">33</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
       <div class="stat-cell"><b id="statVotes">0</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
     </div>
 
@@ -289,8 +289,11 @@ function goToFederal(evt){
          lit .calendar-box .status : la classe reste. -->
     <div class="calendar-box nb-etat">
       <div class="status" data-i18n="cal.status">● Assemblée législative de l’Île-du-Prince-Édouard</div>
-      <!-- Drapeaux (21 déc. 2026) : Île-du-Prince-Édouard = Wikimedia Commons, Flag_of_Nova_Scotia.svg, domaine
-           public ; Acadie = dessin de DossierNBrunswick. Aucun crédit exigé. -->
+      <!-- Drapeaux (22 déc. 2026) : le seul drapeau servi ici est celui de l'ACADIE
+           (commun/drapeau-acadie.svg et commun/etoile-acadie.svg, dessins de DossierNBrunswick,
+           aucun crédit exigé) — décision de Martin le 22 déc. : à l'Île, le drapeau francophone
+           reste l'acadien. Aucun fichier de drapeau néo-écossais n'est livré ; l'ancienne note
+           qui citait Flag_of_Nova_Scotia.svg était un reste de la copie. -->
     </div>
 
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), avec ce qu'il faut
@@ -321,12 +324,18 @@ function goToFederal(evt){
       </div>
       <a class="nb-voir-tout" href="/projets-de-loi" data-i18n="apercu.voirtout">Voir tout →</a>
     </div>
-    <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Cliquez un projet pour voir son étape, les votes et son résumé en langage clair.</div>
+    <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Cliquez un projet pour voir son étape et ce que le Feuillet des travaux en dit.</div>
+    <!-- Même avis que sur la page des projets : l'accueil aussi affiche un compte, il doit dire
+         de quelle date il est. Posé par poserAvisFeuillet() dans commun/dq.js. -->
+    <div class="nb-recents-sub" id="apercu-avis" hidden></div>
     <div id="body-projets-recents">
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
       <ul aria-label="Projets de loi récemment actifs">
-
+        <li><b><a href="/projets-de-loi/28-67-3">Projet de loi n° 28</a></b> — An Act to Amend the Farm Registration and Farm Organizations Funding Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/29-67-3">Projet de loi n° 29</a></b> — An Act to Amend the Education Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/30-67-3">Projet de loi n° 30</a></b> — Public Libraries Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
+        <li><b><a href="/projets-de-loi/31-67-3">Projet de loi n° 31</a></b> — An Act to Amend the Gasoline Tax Act <span class="pr-meta">· Inscrit pour la troisième lecture au Feuillet des travaux du 4 décembre 2026 (jour de séance 56).</span></li>
       </ul>
       <p class="pr-note">Source officielle : <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
     </div>

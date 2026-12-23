@@ -1,0 +1,140 @@
+# Rafraîchissement automatique des données de DossierPEI.
+#
+# CE QUE LE ROBOT LIT, ET RIEN D'AUTRE
+# Quatre PDF statiques sur www.assembly.pe.ca, le Feuillet des travaux (Order Paper) d'un jour de
+# séance chacun :
+#   /sites/www.assembly.pe.ca/files/{Tuesday,Wednesday,Thursday,Friday}-Order-Paper.pdf
+# (la Chambre siège du mardi au vendredi ; Monday rend 404). C'est la SEULE source lisible
+# honnêtement : la page des projets de loi est derrière un pare-robot (Radware) qui répond 302
+# vers un hCaptcha, et on ne le contourne pas. Le garde-fou est dans le code, pas seulement ici :
+# scrapers/pe-commun.js refuse tout hôte hors liste, lit le robots.txt avant la première page, ne
+# suit AUCUNE redirection, et exige qu'un PDF soit vraiment un PDF.
+#
+# POURQUOI TOUS LES JOURS, ET PAS LE LUNDI
+# L'Assemblée ÉCRASE chaque fichier à la séance suivante : Tuesday-Order-Paper.pdf, c'est le
+# dernier mardi de séance, pas le mardi de cette semaine. Un jour de séance qu'on ne garde pas est
+# perdu pour toujours — aucune archive publique n'existe. Un passage par semaine suffirait en
+# théorie (un mardi par semaine), mais un seul échec effacerait la semaine entière. Tous les jours,
+# on a sept chances d'attraper chaque séance. Ça ne coûte rien : quatre PDF de 250 ko, et rien
+# n'est poussé quand rien n'a changé (voir le garde-fou des horodatages plus bas).
+#
+# 03:00 UTC = 23:00 heure de l'Atlantique la veille : la séance du jour est finie, son Feuillet est
+# publié depuis le matin. Les heures des sites sœurs : N.-É. 11:00, Manitoba 13:00, Alberta 14:00.
+#
+# AUCUNE CLÉ D'API N'EST NÉCESSAIRE. DossierPEI part sans résumés IA (22 déc. 2026) : les textes
+# des projets sont bien publiés, mais docs.assembly.pe.ca n'a pas d'index, donc on ne peut pas les
+# retrouver. Sans texte, rien à résumer. Pas de secret ANTHROPIC_API_KEY à poser sur ce dépôt.
+#
+# Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages
+# dont le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans <clé>.txt).
+
+name: Rafraîchissement des données (horaire à décider)
+
+on:
+  # HORAIRE ÉTEINT, EN ATTENTE DE LA DÉCISION DE MARTIN (22 déc. 2026). Le guide prévoit un robot
+  # DU LUNDI pour une nouvelle province. Je propose plutôt tous les jours (raison ci-dessus : une
+  # source qui s'efface, et un seul échec qui coûterait la semaine), mais c'est son appel, pas le
+  # mien. Rien n'est perdu en attendant : au 22 déc., les quatre PDF en ligne sont encore ceux du
+  # 1er au 4 déc. — la Chambre n'a pas siégé depuis.
+  #   tous les jours    : - cron: '0 3 * * *'
+  #   le lundi seulement: - cron: '0 3 * * 1'
+  # schedule:
+  #   - cron: '0 3 * * *'
+  workflow_dispatch: {} # lancement à la main (bouton « Run workflow ») — le seul actif pour l'instant
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-assemblee
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Quatre lectures espacées de 10 s : une minute de travail. 20 minutes laissent large.
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v5
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # --omit=dev : les scrapers n'ont besoin que de pdf-parse. Playwright (devDependency) ne sert
+      # qu'à fabriquer l'icône, à la main.
+      - name: Installer les dépendances
+        run: npm ci --omit=dev
+
+      - name: Rafraîchir toutes les données
+        id: refresh
+        run: npm run refresh
+
+      # `git add -A` et pas `git add -u` : un projet de loi inscrit la veille crée des fichiers
+      # NEUFS (projets-de-loi/N-67-3.html, en/bills/N-67-3.html). Vercel ne construit rien pour ce
+      # dépôt : une page non commitée n'existe pas en ligne, et elle serait quand même annoncée
+      # dans sitemap.xml, donc un 404 offert à Google.
+      - name: Committer et pousser s'il y a des changements
+        id: publication
+        run: |
+          git config user.name "dossier-pei-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement — rien à committer."
+          else
+            # LE GARDE-FOU DES HORODATAGES (Martin, 5 déc. 2026, posé au Manitoba). Un matin sans
+            # séance change quand même quelques lignes : le « lu » de l'index des Feuillets, le
+            # « genereLe » de bills.json, le « Généré le » en tête des blocs de gabarit.html, et le
+            # <lastBuildDate> du flux. Les committer ferait pousser le robot TOUS les matins, donc
+            # une construction Vercel facturée par jour pour des lignes que personne ne voit.
+            # On relit donc le diff en retirant ces lignes-là : s'il ne reste rien, il ne s'est rien
+            # passé à la Chambre, et on remet l'arbre comme il était.
+            # Si le filtre rate (encodage, ligne renommée), il ne retire rien et le robot committe
+            # comme avant : la panne va du bon côté.
+            SUBSTANCE=$(git diff --cached -U0 \
+              | grep -E '^[+-]' \
+              | grep -Ev '^(\+\+\+|---)' \
+              | grep -Evc '"scrapedAt"|"genereLe"|"lu":|Généré le|lastBuildDate' || true)
+            if [ "${SUBSTANCE:-0}" -eq 0 ]; then
+              echo "Rien de neuf à la Chambre : seuls les horodatages ont bougé."
+              echo "Pas de commit, pas de poussée, pas de construction."
+              git reset --hard
+              exit 0
+            fi
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "Rafraîchissement auto des Feuillets des travaux ($TODAY)"
+            for essai in 1 2 3; do
+              git pull --rebase && git push && break
+              [ "$essai" = 3 ] && { echo "::error::Push refusé trois fois — rien n'est publié aujourd'hui."; exit 1; }
+              echo "Push refusé (essai $essai) — nouvel essai dans $((essai * 10)) s."
+              sleep $((essai * 10))
+            done
+            echo "publie=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Annoncer les pages changées (IndexNow)
+        if: ${{ steps.publication.outputs.publie == 'oui' }}
+        continue-on-error: true
+        run: |
+          sleep 120   # le temps que Vercel mette la nouvelle version en ligne
+          node scripts/indexnow.js --du-jour
+
+      # Si un Feuillet n'a pas pu être lu, on marque le run en échec APRÈS le commit : les autres
+      # sont publiés quand même, et on est alerté que la source bouge. Un seul des quatre en échec
+      # n'efface rien — l'archive garde ce qu'elle avait.
+      - name: Alerter si des Feuillets n'ont pas pu être lus
+        if: ${{ !cancelled() && steps.refresh.outputs.failed != '' }}
+        env:
+          FAILED: ${{ steps.refresh.outputs.failed }}
+          PUBLICATION: ${{ steps.publication.outcome }}
+        run: |
+          echo "::warning::Étapes en échec (l'archive de la veille est conservée) : $FAILED"
+          if [ "$PUBLICATION" = "success" ]; then
+            echo "Le reste a été publié. Vérifier si le Feuillet a changé de forme ou d'adresse."
+          else
+            echo "Rien n'a été publié : la poussée n'a pas abouti. Voir l'étape plus haut."
+          fi
+          exit 1

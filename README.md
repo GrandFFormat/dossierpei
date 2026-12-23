@@ -54,9 +54,42 @@ les quatre jetons d'accent, comme la charte le demande.
 - **Parti vert** ajouté ; aucun rôle de gouvernement n'est accolé, faute de source lisible.
 - La construction complète passe : 12 pages françaises, 10 anglaises, sitemap, llms.txt.
 
+## Les scrapers sont écrits (22 décembre 2026)
+
+Le site lit le **Feuillet des travaux** (Order Paper), et rien d'autre. Deux fichiers :
+
+- **`scrapers/order-papers.js`** va chercher les quatre PDF (mardi à vendredi), les lit avec
+  `pdf-parse` — du JavaScript pur, donc identique en local et sur le CI, où `pdftotext` n'existe
+  pas — et les **archive sous la date écrite DEDANS**. L'Assemblée écrase chaque fichier à la
+  séance suivante : un jour de séance qu'on ne garde pas aujourd'hui est perdu pour toujours.
+  `npm run relire:feuillets` refait l'index depuis l'archive, sans réseau, après toute correction
+  du parseur.
+- **`scrapers/bills.js`** relit toute l'archive à chaque passage et réécrit `data/bills.json`.
+  Aucun état conservé : une correction se propage à tout l'historique d'un coup.
+
+**Ce que ces données peuvent dire** : le numéro, le titre anglais, le parrain, l'origine
+(gouvernement ou député·e), l'étape franchie (déduite de l'étape à venir), et depuis quel Feuillet
+le projet est suivi. **Ce qu'elles ne diront jamais** : une date de lecture, un vote, une sanction,
+un lien vers le texte. Le Feuillet est un ordre du jour, pas un compte rendu.
+
+**Un projet qui sort du Feuillet n'est pas adopté pour autant.** Le 3 décembre, le projet 111 a
+disparu alors qu'il était inscrit « In committee ». Il reste « en cours », avec une note qui dit
+depuis quand il est absent et pour quelle étape il était inscrit.
+
+**Le Feuillet est figé entre deux séances.** La page des projets de loi l'écrit, dans les deux
+langues, sous son titre : « Dernier Feuillet des travaux lu : celui du 4 décembre 2026 ».
+
+Supprimés : `deputes.js`, `textes.js`, `votes.js` — des analyseurs néo-écossais que le renommage
+avait pointés sur un hôte protégé. Ils restent dans l'historique git.
+
+Le robot (`.github/workflows/refresh.yml`) passe **tous les jours** à 03:00 UTC, et non le lundi :
+un passage par semaine suffirait en théorie, mais un seul échec effacerait la semaine. Aucun secret
+à poser sur le dépôt — il n'y a pas de résumés IA.
+
 ## Ce qui reste
 
-1. **Les scrapers.** `scripts/refresh.js` **refuse de tourner** (`SCRAPERS_PRETS = false`) : ceux
+1. ~~Les scrapers.~~ **Faits le 22 décembre 2026** (voir la section juste au-dessus). Ce qui suit
+   remplace l'ancien point : `scripts/refresh.js` tourne au vert, de bout en bout. Pour mémoire, ceux
    qui sont là viennent de la Nouvelle-Écosse et lisent des pages qui n'existent pas à l'Île.
    À réécrire autour des Order Papers (voir plus bas). Lever le garde-fou ensuite.
 2. **Les municipalités** : la liste de l'Île, leurs populations au recensement de 2021, puis le

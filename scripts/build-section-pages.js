@@ -36,7 +36,9 @@ const src = readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n');
 // constante devient le nom du fichier : commun/dq.js sait ainsi quoi remplir.
 const JEUX = [
   { marqueur: 'MINISTERS_DATA', consts: ['ministers'] },
-  { marqueur: 'BILLS_DATA', consts: ['bills'] },
+  // billsAvis voyage avec les projets : c'est la date du Feuillet qui les a produits, et elle
+  // doit suivre les données partout, sinon la page affiche des chiffres sans dire de quand ils sont.
+  { marqueur: 'BILLS_DATA', consts: ['bills', 'billsAvis'] },
   { marqueur: 'VOTES_DATA', consts: ['votes', 'presences', 'historiqueLeg'] },
   { marqueur: 'DEPUTES_DATA', consts: ['deputesRaw'] },
   { marqueur: 'DEPUTE_EMAILS', consts: ['deputeEmails'] },
@@ -193,9 +195,9 @@ function extraireDonnees() {
 const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
-    donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
+    donnees: ['newsItems', 'petitions', 'apercuBills', 'billsAvis', 'deputesRaw', 'stats'],
     title: "L’Assemblée législative de l’Î.-P.-É. en clair — DossierPEI",
-    desc: "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : projets de loi et leurs étapes, votes nominatifs, Conseil exécutif.",
+    desc: "Suivez l’Assemblée législative de l’Île-du-Prince-Édouard en langage clair : les projets de loi à l’étude, leur parrain et leur prochaine étape.",
     frequence: 'daily', priorite: '1.0',
   },
   {
@@ -207,9 +209,10 @@ const PAGES = [
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
-    donnees: ['bills', 'deputesRaw'],
+    // billsAvis : la date du Feuillet qui a produit ces projets, affichée sous le titre.
+    donnees: ['bills', 'billsAvis', 'deputesRaw'],
     title: 'Projets de loi de l’Île-du-Prince-Édouard — DossierPEI',
-    desc: "Les projets de loi de l’Assemblée législative de l’Île-du-Prince-Édouard, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    desc: "Les projets de loi à l’étude à l’Assemblée législative de l’Île-du-Prince-Édouard : numéro, parrain et prochaine étape, lus dans le Feuillet des travaux.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -237,7 +240,7 @@ const PAGES = [
     fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
     title: "Nouvelles lois de l’Î.-P.-É., mois par mois — DossierPEI",
-    desc: "Chaque loi de l’Île-du-Prince-Édouard sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    desc: "Les lois sanctionnées à l’Île-du-Prince-Édouard. Aucune n'est listée ici : le Feuillet des travaux, seule source du site, ne dit jamais qu'un projet est sanctionné.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -281,7 +284,7 @@ const PAGES = [
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
     title: 'Bénévoles : résumés de projets de loi — DossierPEI',
-    desc: "Aidez à remplacer les résumés IA des projets de loi de l’Île-du-Prince-Édouard par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    desc: "Aidez à écrire, en langage clair, les résumés des projets de loi de l’Île-du-Prince-Édouard, sur r/DossierCanada. Le site n'en publie aucun pour l'instant.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
@@ -719,7 +722,10 @@ for (const { page, html } of produites) {
 // abîmées ne doit pas empêcher la publication des votes et des projets de loi du jour.
 // Lévis, Longueuil et Laval sont en pause depuis le 7 oct. 2026 (commun/navigation.js, VILLES_EN_PAUSE) :
 // leurs pages restent en ligne, avec un avis, mais sortent du sitemap. Les rendre ici pour les y remettre.
-const VILLES = ['quebec', 'montreal'];
+// Î.-P.-É. : aucun volet de ville. Québec et Montréal étaient ceux de DossierQuébec, recopiés de
+// site en site ; ils faisaient avertir le sitemap sur des fichiers qui n'existent pas ici. Une
+// ville de l'Île s'ajoutera ici le jour où elle aura son volet.
+const VILLES = [];
 const PAGES_VILLE = [
   { page: 'index', frequence: 'daily', priorite: '0.8', jeu: 'decisions' },
   // Chaque ville a son adresse : « Décisions de la Ville de Québec » donne decisions-de-la-ville-de-quebec.
@@ -813,14 +819,14 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Prince Edward Island’s Legislative Assembly in plain language — DossierPEI", "Follow Prince Edward Island’s Legislative Assembly in plain language: bills and their stages, how each MLA voted, and the Executive Council."],
+  "/": ["Prince Edward Island’s Legislative Assembly in plain language — DossierPEI", "Follow Prince Edward Island’s Legislative Assembly in plain language: the bills under consideration, who promotes them and what comes next."],
   "/ministres": ["Prince Edward Island’s Executive Council and MLAs — DossierPEI", "Who sits on Prince Edward Island’s Executive Council: each minister and their portfolios, then the 56 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Prince Edward Island bills — DossierPEI", "Bills before Prince Edward Island’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.pe.ca."],
+  "/projets-de-loi": ["Prince Edward Island bills — DossierPEI", "Bills before Prince Edward Island’s Legislative Assembly: number, promoter and next stage, read off the Assembly’s Order Paper."],
   "/votes": ["Recorded divisions in Prince Edward Island — DossierPEI", "Recorded divisions of Prince Edward Island’s Legislative Assembly: who voted for or against, MLA by MLA, without interpretation or verdict."],
   "/represente-ta-ville": ["Represent your city — DossierPEI", "Put your city council’s decisions in plain language on DossierPEI: how it works, what it costs, and the price for every Prince Edward Island city."],
-  "/nouvelles-lois": ["New laws in Prince Edward Island, month by month — DossierPEI", "Every Prince Edward Island law given Royal Assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/nouvelles-lois": ["New laws in Prince Edward Island, month by month — DossierPEI", "Prince Edward Island laws given Royal Assent. None are listed here: the Order Paper, this site’s only source, never says that a bill has received assent."],
   "/lexique": ["Legislative Assembly glossary — DossierPEI", "First reading, royal assent, recorded division: the vocabulary of Prince Edward Island’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help replace AI summaries of Prince Edward Island bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/benevoles": ["Volunteers: bill summaries — DossierPEI", "Help write plain-language summaries of Prince Edward Island bills on r/DossierCanada. The site publishes none for now, and the Assembly’s own texts have no index."],
   "/regles": ["DossierPEI’s sourcing rules — DossierPEI", "DossierPEI’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
   "/sources": ["Site updates — DossierPEI", "What changes on DossierPEI, an independent citizen site that makes Prince Edward Island’s Legislative Assembly readable, and who is behind it."],
 };

@@ -35,7 +35,7 @@
 })();
 </script>
 <title>Prince Edward Island bills — DossierPEI</title>
-<meta name="description" content="Bills before Prince Edward Island’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.pe.ca.">
+<meta name="description" content="Bills before Prince Edward Island’s Legislative Assembly: number, promoter and next stage, read off the Assembly’s Order Paper.">
 <link rel="canonical" href="https://dossierpei.ca/en/bills">
 <link rel="alternate" hreflang="fr-CA" href="https://dossierpei.ca/projets-de-loi">
 <link rel="alternate" hreflang="en-CA" href="https://dossierpei.ca/en/bills">
@@ -54,7 +54,7 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:title" content="Prince Edward Island bills — DossierPEI">
-<meta property="og:description" content="Bills before Prince Edward Island’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.pe.ca.">
+<meta property="og:description" content="Bills before Prince Edward Island’s Legislative Assembly: number, promoter and next stage, read off the Assembly’s Order Paper.">
 <meta property="og:url" content="https://dossierpei.ca/en/bills">
 <meta property="og:image" content="https://dossierpei.ca/dossierpei-partage.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prince Edward Island bills — DossierPEI">
-<meta name="twitter:description" content="Bills before Prince Edward Island’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.pe.ca.">
+<meta name="twitter:description" content="Bills before Prince Edward Island’s Legislative Assembly: number, promoter and next stage, read off the Assembly’s Order Paper.">
 <meta name="twitter:image" content="https://dossierpei.ca/dossierpei-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/pe.svg">
@@ -99,7 +99,7 @@
      (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/pe.css">
 </head>
-<body data-page="projets" data-donnees="bills,deputesRaw,stats" class="lang-en">
+<body data-page="projets" data-donnees="bills,billsAvis,deputesRaw,stats" class="lang-en">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
 
 <!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
@@ -247,6 +247,10 @@ function goToFederal(evt){
         <span class="hero-outline" data-i18n="projhero.l2">translated plainly.</span>
       </h1>
       <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its number, its promoter and the next stage written on the Assembly’s Order Paper. <b>The full text is not one click away: the Assembly publishes it as a PDF at addresses with no index.</b></p>
+      <!-- La date du dernier Feuillet des travaux lu. Écrite par scrapers/build-frontend-data.js
+           (billsAvis) et posée par dq.js : le Feuillet est figé entre deux séances, donc tout
+           chiffre de cette page décrit cette date-là, pas aujourd'hui. -->
+      <p class="view-hero-sub" id="proj-avis" hidden=""></p>
 
       <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
       <div class="projets-controls">
@@ -286,9 +290,41 @@ function goToFederal(evt){
     <div id="billsList"></div>
     <div class="prerendu" data-prerendu="bills">
       <ul aria-label="Bills">
-
+        <li><b><a href="/en/bills/28-67-3">Bill 28</a></b> — An Act to Amend the Farm Registration and Farm Organizations Funding Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/29-67-3">Bill 29</a></b> — An Act to Amend the Education Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/30-67-3">Bill 30</a></b> — Public Libraries Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/31-67-3">Bill 31</a></b> — An Act to Amend the Gasoline Tax Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/32-67-3">Bill 32</a></b> — An Act to Amend the Combative Sport Commissioner Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/33-67-3">Bill 33</a></b> — An Act to Repeal the Denturists Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/34-67-3">Bill 34</a></b> — An Act to Amend the Registered Health Professions Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/35-67-3">Bill 35</a></b> — An Act to Amend the Health Information Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/36-67-3">Bill 36</a></b> — An Act to Amend the Consumer Reporting Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/37-67-3">Bill 37</a></b> — Coroners Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/38-67-3">Bill 38</a></b> — Correctional Services Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/39-67-3">Bill 39</a></b> — Entry and Search Warrant Procedures Amendment Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/40-67-3">Bill 40</a></b> — Good Samaritan Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/41-67-3">Bill 41</a></b> — Government Reorganization Act (No. 2) <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/42-67-3">Bill 42</a></b> — An Act to Amend the Securities Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/43-67-3">Bill 43</a></b> — Appropriation Act (Capital Expenditures) 2027 <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/44-67-3">Bill 44</a></b> — An Act to Amend the Liquor Control Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/45-67-3">Bill 45</a></b> — An Act to Amend the Procurement of Goods Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/48-67-3">Bill 48</a></b> — Technical Safety Omnibus Act <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/49-67-3">Bill 49</a></b> — Appeals, Land and Regulatory Commission Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/50-67-3">Bill 50</a></b> — An Act to Amend the Municipal Government Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/51-67-3">Bill 51</a></b> — Performance-based Regulation Review Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/52-67-3">Bill 52</a></b> — Electricity Consumer Advocate Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/53-67-3">Bill 53</a></b> — An Act to Amend the Medical and Hospital Services Insurance Act <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/54-67-3">Bill 54</a></b> — Health Facilities Licensing Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/55-67-3">Bill 55</a></b> — An Act to Amend the Residential Tenancy Act <span class="pr-meta">· Ordered for committee stage on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/56-67-3">Bill 56</a></b> — Supplementary Appropriation Act (No. 2) 2026 <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/101-67-3">Bill 101</a></b> — An Act to Amend the Community Care Facilities and Nursing Home Act <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/110-67-3">Bill 110</a></b> — An Act to Amend the Employment Standards Act S.P.E.I. 2024, c. 66 <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/113-67-3">Bill 113</a></b> — An Act to Amend the Audit Act <span class="pr-meta">· Ordered for second reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/114-67-3">Bill 114</a></b> — An Act to Amend the Financial Administration Act <span class="pr-meta">· Ordered for third reading on the Order Paper dated December 4, 2026 (sitting day 56).</span></li>
+        <li><b><a href="/en/bills/111-67-3">Bill 111</a></b> — An Act to Amend the Lands Protection Act (No. 2) <span class="pr-meta">· Off the Order Paper since the one dated December 4, 2026. On the last one it appeared on, dated December 3, 2026, it was ordered for committee stage. The Order Paper does not say why a bill drops off: assent, withdrawal, defeat, or simply being set aside.</span></li>
+        <li><b><a href="/en/bills/116-67-3">Bill 116</a></b> — National Anthem in Schools Act <span class="pr-meta">· Off the Order Paper since the one dated December 3, 2026. On the last one it appeared on, dated December 2, 2026, it was ordered for second reading. The Order Paper does not say why a bill drops off: assent, withdrawal, defeat, or simply being set aside.</span></li>
       </ul>
-      <p class="pr-note">The 0 bills, most recently active first. Full text of each: <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
+      <p class="pr-note">The 33 bills, most recently active first. Full text of each: <a href="https://www.assembly.pe.ca/" rel="noopener">assembly.pe.ca</a>.</p>
     </div>
 
 

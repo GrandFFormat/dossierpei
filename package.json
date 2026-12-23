@@ -6,14 +6,10 @@
   "type": "module",
   "scripts": {
     "refresh": "node scripts/refresh.js",
-    "scrape:deputes": "node scrapers/deputes.js",
+    "scrape:feuillets": "node scrapers/order-papers.js",
+    "relire:feuillets": "node scrapers/order-papers.js --relire",
     "scrape:bills": "node scrapers/bills.js",
-    "scrape:votes": "node scrapers/votes.js",
     "build:frontend": "node scrapers/build-frontend-data.js",
-    "build:deputes": "node scrapers/build-deputes-data.js",
-    "build:depute-emails": "node scrapers/build-depute-emails-data.js",
-    "build:votes": "node scrapers/build-votes-data.js",
-    "build:ministers": "node scrapers/build-ministers-data.js",
     "build:pages": "node scripts/build-section-pages.js"
   },
   "dependencies": {

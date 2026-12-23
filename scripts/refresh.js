@@ -41,60 +41,30 @@ const doPetitions = false;
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
 // Î.-P.-É. (22 déc. 2026) : le robots.txt d'assembly.pe.ca ne demande AUCUN délai — les 10 secondes
 // étaient celles de la Nouvelle-Écosse. On garde un rythme lent par politesse, pas par obligation.
+// LES SCRAPERS DE L'ÎLE : LE FEUILLET DES TRAVAUX, ET RIEN D'AUTRE (22 déc. 2026)
+//
+// Ce qui est lisible honnêtement à l'Île tient en quatre PDF. La partie vivante de
+// assembly.pe.ca est derrière un pare-robot (Radware, 302 vers un hCaptcha) et on ne le
+// contourne pas. Les scrapers de la Nouvelle-Écosse qui étaient ici — deputes.js, textes.js,
+// votes.js — ont été SUPPRIMÉS : renommés pour l'Île, ils cognaient sur des chemins qui
+// n'existent pas, sur un hôte protégé. Ils restent dans l'historique git si un index s'ouvre.
+//
+// Ce qu'on N'A PAS, et qui reste vide tant qu'une source honnête n'existe pas :
+//   • la liste des député·e·s et le Conseil exécutif (profils derrière Radware). Le Feuillet
+//     donne des noms de parrains, pas une liste : on ne la fabrique pas à partir de 12 noms.
+//   • les votes nominatifs (dans le Hansard, en PDF, sans index — et le vote nominal y est rare)
+//   • le texte des projets (docs.assembly.pe.ca sert les PDF, mais sans index)
+//   • donc ni résumés IA ni « En bref » : sans texte à lire, il n'y a rien à résumer.
 // ======================================================================================
-// LES SCRAPERS NE SONT PAS ENCORE CEUX DE L'ÎLE (22 déc. 2026). GARDE-FOU VOLONTAIRE.
-//
-// Tout ce qui suit a été copié de DossierNovaScotia : ce sont des analyseurs écrits pour les pages
-// HTML de nslegislature.ca. Le renommage a changé l'hôte pour assembly.pe.ca, mais PAS les chemins
-// ni la façon de lire. Les lancer tels quels, ce serait cogner sur un site protégé par un pare-robot
-// (Radware) avec des chemins qui n'existent pas chez lui, et écrire n'importe quoi dans data/.
-//
-// L'Île se lit autrement : le Feuillet des travaux (Order Paper) en PDF, un fichier par jour de
-// séance, à l'adresse
-//   https://www.assembly.pe.ca/sites/www.assembly.pe.ca/files/{Tuesday,Wednesday,Thursday,Friday}-Order-Paper.pdf
-// (la Chambre siège du mardi au vendredi ; Monday rend 404). Le fichier est ÉCRASÉ à chaque séance :
-// il faut se fier à la DATE ÉCRITE DANS LE PDF, pas au nom du fichier, et garder nos copies
-// (data/order-papers/). Un projet sanctionné SORT du Feuillet : la liste n'est jamais complète à elle
-// seule. « Ordered for » donne l'étape À VENIR, sans date : toute date déduite doit être marquée
-// comme déduite.
-//
-// Pour lever le garde-fou : réécrire les scrapers, puis mettre SCRAPERS_PRETS à true.
-// ======================================================================================
-const SCRAPERS_PRETS = false;
-if (!SCRAPERS_PRETS) {
-  console.error([
-    '',
-    'ARRÊT : les scrapers de DossierPEI ne sont pas écrits.',
-    'Ceux qui sont ici viennent de la Nouvelle-Écosse et lisent des pages qui n’existent pas à l’Île.',
-    'Les lancer donnerait des données fausses, ou rien du tout.',
-    'Voir le commentaire juste au-dessus dans scripts/refresh.js.',
-    '',
-  ].join('\n'));
-  process.exit(1);
-}
 
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (assembly.pe.ca)', ['scrapers/deputes.js']],
-  ['Scrape : projets de loi (assembly.pe.ca)', ['scrapers/bills.js']],
-  // Le parrain vient de la FICHE de chaque projet (bills.js). textes.js lit le texte officiel pour la
-  // note explicative et la longueur, et joint les parrains qui manqueraient encore. Doux : si la
-  // forme du texte change, le reste du rafraîchissement continue.
-  ['Textes officiels : parrain, titre long, note explicative', ['scrapers/textes.js'], { soft: true }],
-  // PAS DE RÉSUMÉS IA NI DE « En bref » (Î.-P.-É., 22 déc. 2026). Décision de Martin : on part sans.
-  // La raison tient à la source : les textes des projets sont servis ouvertement sur
-  // docs.assembly.pe.ca, mais leurs adresses sont des UUID sans index, donc on ne peut pas les
-  // récolter de façon fiable. Sans texte, pas de résumé ; et sans résumé, pas de « En bref »,
-  // qui n'en est que le récap. Les deux étapes de l’Île-du-Prince-Édouard ont été retirées, avec leurs
-  // scrapers (ns-resumes.js, ns-enbref.js). À remettre si l'Assemblée nous ouvre un index.
-  ['Scrape : votes nominatifs (Hansard, assembly.pe.ca)', ['scrapers/votes.js']],
-  // PAS DE LOBBYING ICI (17 déc. 2026). L'Alberta lit son registre des lobbyistes le lundi et affiche
-  // les inscriptions sur ses pages de projets de loi. Le scraper était arrivé tel quel avec le reste du
-  // cadre albertain et pointait encore sur albertalobbyistregistry.ca : un passage du robot aurait
-  // publié des déclarations ALBERTAINES sous dossierpei.ca. Le fichier est supprimé.
-  // Le registre de l’Île-du-Prince-Édouard existe, mais sa recherche n'offre aucun champ de projet de
-  // loi : la méthode albertaine ne s'y transpose pas. Le lexique dit déjà qu'aucune inscription n'est
-  // affichée sur les pages de projets de loi, et c'est l'état voulu. remplirLobby (commun/dq.js) reste
-  // en place et ne montre rien tant que data/site/lobby-projets.json est absent.
+  // 1. Va chercher les quatre PDF et les archive par la date ÉCRITE DEDANS. Cette étape est la
+  //    plus importante du site : l'Assemblée ÉCRASE chaque fichier à la séance suivante, donc
+  //    un jour de séance qu'on rate est perdu pour toujours.
+  ['Archive : Feuillets des travaux (4 PDF, assembly.pe.ca)', ['scrapers/order-papers.js']],
+  // 2. Relit TOUTE l'archive et réécrit data/bills.json. Aucun réseau, aucun état conservé :
+  //    une correction du parseur se propage à tout l'historique d'un seul coup.
+  ['Projets de loi, depuis l’archive des Feuillets', ['scrapers/bills.js']],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
@@ -114,39 +84,37 @@ for (const [label, args, opts = {}] of SCRAPERS) {
 // Seuils très bas : on n'attrape que les effondrements évidents. Un scraper qui
 // a ÉCHOUÉ garde ses données de la veille → il passe ce garde-fou (normal).
 function sanityCheck() {
-  const arr = (path, key) => {
-    try { return JSON.parse(readFileSync(path, 'utf-8'))[key] || []; }
-    catch { return []; }
-  };
-  const deputes = arr('data/deputes.json', 'deputes');
-  // Projets de loi : scrapers/bills.js ne garde que la législature la plus récente. Au premier
-  // projet de la 44e (après le 17 nov. 2026), la liste passe de ~143 à 1, puis grandit : un
-  // plancher fixe de 50 bloquerait TOUT le rafraîchissement pendant des semaines. Le plancher
-  // suit donc la veille (git HEAD) : 1 le jour où la législature change, sinon min(50, veille).
-  // Une législature qui recule, ou absente, reste suspecte.
-  const bills = arr('data/bills.json', 'bills');
-  let plancherBills = 50;
-  let plancherParrains = 0;
+  const json = (chemin) => { try { return JSON.parse(readFileSync(chemin, 'utf-8')); } catch { return {}; } };
+  const bills = json('data/bills.json').bills || [];
+  const feuillets = json('data/order-papers/index.json').feuillets || [];
+
+  // Le plancher suit la veille (git HEAD) plutôt qu'un chiffre fixe : le nombre de projets au
+  // Feuillet monte et descend au fil de la session, et tombe à presque rien entre deux sessions.
+  // Un plancher fixe bloquerait tout le rafraîchissement pendant des semaines.
+  let plancher = 1;
   try {
-    const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
-    const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
-    if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
-    else if (legVeille && leg > legVeille) plancherBills = 1;
-    else plancherBills = Math.max(1, Math.min(50, veille.length));
-    // Les parrains suivent la veille, avec 3 de jeu : un projet tout neuf dont le PDF n'est pas
-    // encore publié n'a pas de parrain, et c'est normal. Une chute plus franche veut dire que
-    // textes.js n'a pas tourné ou ne sait plus lire le PDF. Législature neuve : on repart à 0.
-    const veilleParrains = veille.filter((x) => x.sponsor).length;
-    if (!(legVeille && leg > legVeille)) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
-  } catch { /* pas de veille lisible : on garde 50 */ }
+    const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'],
+      { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }));
+    const legV = veille.legislature, leg = json('data/bills.json').legislature;
+    // Une législature qui RECULE veut dire qu'on lit un vieux PDF : suspect, on bloque.
+    if (leg && legV && leg < legV) plancher = Infinity;
+    // Nouvelle législature ou nouvelle session : la liste repart à zéro, c'est normal.
+    else if (leg && legV && leg > legV) plancher = 0;
+    else plancher = Math.max(0, Math.floor((veille.bills || []).length * 0.5));
+  } catch { /* pas de veille lisible : on garde 1 */ }
+
+  // L'archive ne doit JAMAIS rétrécir : on n'efface pas un jour de séance déjà gardé.
+  let plancherArchive = 1;
+  try {
+    plancherArchive = (JSON.parse(execFileSync('git', ['show', 'HEAD:data/order-papers/index.json'],
+      { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })).feuillets || []).length;
+  } catch { /* première fois */ }
+
   const checks = [
-    ['projets de loi', bills.length, plancherBills],
-    // Île-du-Prince-Édouard : 56 sièges (quelques-uns peuvent être vacants), pas de régions. 48, soit
-    // 8 sièges vacants tolérés. Le Conseil exécutif compte une vingtaine de personnes.
-    ['député·e·s', deputes.length, 48],
-    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 48],
-    ['ministres', arr('data/ministers.json', 'ministers').length, 12],
-    ['projets avec parrain', bills.filter((b) => b.sponsor).length, plancherParrains],
+    ['projets de loi', bills.length, plancher],
+    ['Feuillets archivés', feuillets.length, plancherArchive],
+    ['projets avec parrain', bills.filter((x) => x.sponsor).length, Math.max(0, bills.length - 2)],
+    ['projets avec titre', bills.filter((x) => x.titleEn).length, bills.length],
   ];
   const failures = checks.filter(([, n, min]) => n < min);
   if (failures.length) {
@@ -163,10 +131,10 @@ try {
   sanityCheck();
   const BUILDS = [
     ['Build : projets de loi -> gabarit.html', ['scrapers/build-frontend-data.js']],
-    ['Build : députés -> gabarit.html', ['scrapers/build-deputes-data.js']],
-    ['Build : courriels -> gabarit.html', ['scrapers/build-depute-emails-data.js']],
-    ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
-    ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
+    // Les quatre injecteurs de la N.-É. (députés, courriels, votes, ministres) ne tournent pas :
+    // leurs data/*.json sont vides et le resteront tant qu'une source honnête n'existera pas.
+    // Les lancer n'écrirait que des listes vides par-dessus des listes vides. Les fichiers restent,
+    // prêts pour le jour où l'Assemblée ouvrira un index.
     ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
