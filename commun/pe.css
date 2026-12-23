@@ -1136,31 +1136,30 @@ html:not([lang="en"]) #view-apercu .stat-band::after{ content:none; }
 .head-note{flex:0 1 auto; min-width:0;}
 
 
-/* ---------- L'AFFICHE EN ANGLAIS : LE DRAPEAU DE L'ÎLE (Martin, 23 déc. 2026) ----------
-   Comme DossierYukon : le drapeau en un seul bloc, sur toute la largeur. Celui de l'Île n'a pas
-   d'aplat où poser un texte (le lion, les chênes) : le titre et le chiffre sont dans une bande rouge
-   collée au-dessus et rien ne couvre le drapeau. Image tirée de Flag_of_Prince_Edward_Island.svg,
-   Wikimedia Commons, domaine public. */
+/* ---------- L'AFFICHE EN ANGLAIS : ROUGE, L'ÎLE VERTE, ROUGE (Martin, 23 déc. 2026) ----------
+   Trois panneaux : le titre sur le rouge, l'île et ses chênes sur le blanc, le chiffre sur le rouge.
+   Le drapeau entier, essayé le même jour, était trop gros. L'image est le bas du drapeau de l'Île
+   (Flag_of_Prince_Edward_Island.svg, Wikimedia Commons, domaine public). */
 html[lang="en"] #view-apercu .hero-poster::after{
-  content:''; display:block; aspect-ratio:1751 / 1200;
-  background:url(/commun/affiche-ipe.webp) center / 100% 100% no-repeat;
+  content:''; display:block; background:#fff url(/commun/ile-arbres-ipe.webp) center / 88% auto no-repeat;
 }
 @media (min-width:901px){
+  html[lang="en"] #view-apercu{grid-template-columns:2fr 3fr 2fr;}
   html[lang="en"] #view-apercu > #avisIncomplet{grid-row:1;}
   html[lang="en"] #view-apercu > .hero-poster{display:contents;}
   html[lang="en"] #view-apercu .hero-session{display:none;}
   html[lang="en"] #view-apercu .hero-h1,
-  html[lang="en"] #view-apercu .hero-session[hidden] + .hero-h1{grid-column:1; grid-row:2; margin:0; padding:32px 44px; font-size:clamp(34px, 4.4cqw, 54px); display:flex; align-items:center;}
+  html[lang="en"] #view-apercu .hero-session[hidden] + .hero-h1{grid-column:1; grid-row:2; margin:0; padding:36px clamp(20px, 2.8vw, 36px); font-size:3.7cqw; min-height:36cqw;}
   html[lang="en"] #view-apercu .hero-h1 .hero-sujet{margin:0;}
-  html[lang="en"] #view-apercu > .stat-band{grid-column:2; grid-row:2; padding-block:24px; background:var(--nb-hero-fond); grid-template-rows:none; align-content:center;}
-  html[lang="en"] #view-apercu .hero-poster::after{grid-column:1 / -1; grid-row:3;}
-  html[lang="en"] #view-apercu .hero-row{grid-column:1 / -1; grid-row:4; padding:28px 0 8px;}
+  html[lang="en"] #view-apercu .hero-poster::after{grid-column:2; grid-row:2;}
+  html[lang="en"] #view-apercu > .stat-band{grid-column:3; grid-row:2; padding:24px clamp(20px, 2.8vw, 36px); background:var(--nb-hero-fond); grid-template-rows:none; align-content:center;}
+  html[lang="en"] #view-apercu .hero-row{grid-column:1 / -1; grid-row:3; padding:28px 0 8px;}
 }
-
 @media (max-width:900px){
-  /* Titre, chiffre, drapeau, texte : le même ordre que sur ordinateur, d'un bord à l'autre. */
-  html[lang="en"] #view-apercu .hero-h1.hero-h1{padding-bottom:12px; min-height:0;}
-  html[lang="en"] #view-apercu .hero-poster::after{order:4; margin-inline:calc(-1 * var(--nb-gouttiere));}
+  /* Téléphone : les trois mêmes panneaux, l'un sous l'autre, d'un bord à l'autre. */
+  html[lang="en"] #view-apercu .hero-h1.hero-h1{padding-bottom:28px; min-height:0;}
+  html[lang="en"] #view-apercu .hero-poster::after{order:3; aspect-ratio:2 / 1; background-size:auto 88%; margin-inline:calc(-1 * var(--nb-gouttiere));}
+  html[lang="en"] #view-apercu > .stat-band{order:4; background:var(--nb-hero-fond);}
   html[lang="en"] #view-apercu .hero-row{order:5;}
 }
 
