@@ -739,14 +739,14 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .rtv-archaique-puce{display:inline-block; width:12px; height:12px; background:var(--paper); border:1px solid var(--line-soft); vertical-align:-2px;}
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau acadien et le mot,
+   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau acadien seul,
    EN = drapeau de l'Île seul, un peu plus grand (Martin, 23 déc. 2026). */
 .lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
 .lang-toggle.lang-drapeaux:hover{background:transparent;}
 .lang-drapeaux .lg{display:inline-flex; align-items:center; gap:4px; padding:4px 8px; color:var(--ink);}
 .lang-drapeaux .lg b{font-family:var(--nb-titre); font-weight:600; font-size:13px; letter-spacing:.04em; margin-left:2px;}
 .lang-drapeaux .lg-drapeau{display:block; height:14px; width:auto; box-shadow:0 0 0 1px rgba(0,0,0,.15);}
-.lang-drapeaux .lg[lang="en"] .lg-drapeau{height:18px;}
+.lang-drapeaux .lg .lg-drapeau{height:18px;}
 .lang-drapeaux:hover{border-color:var(--gold);}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 

@@ -904,9 +904,9 @@ function applyAssemblyState(){
 // LA BASCULE DE LANGUE (Î.-P.-É., 22 déc. 2026) : FR = drapeau acadien, le drapeau francophone de
 // l’Île-du-Prince-Édouard (décision de Martin). La bascule montre le drapeau de l'AUTRE langue :
 // l'acadien paraît donc quand on est en anglais. Pour l'anglais, le drapeau de l'Île prend
-// la place du mot « EN » (Martin, 23 déc. 2026) ; le nom du bouton reste dans aria-label et title.
+// la place du mot « EN » et l'acadien celle du mot « FR » (Martin, 23 déc. 2026) ; le nom du bouton reste dans aria-label et title.
 const DRAPEAUX_LANGUE = {
-  fr: { src: '/commun/drapeau-acadie.svg', l: 21, h: 14 },   // dessin de DossierNBrunswick
+  fr: { src: '/commun/drapeau-acadie.svg', l: 27, h: 18 },   // dessin de DossierNBrunswick
   en: { src: '/commun/drapeau-ipe.png', l: 27, h: 18 },   // Wikimedia Commons, Flag_of_Prince_Edward_Island.svg, domaine public
 };
 function poserBasculeLangue(b){
@@ -915,7 +915,7 @@ function poserBasculeLangue(b){
   const img = d ? '<img class="lg-drapeau" src="' + d.src + '" alt="" width="' + d.l + '" height="' + d.h + '">' : '';
   if(d) b.classList.add('lang-drapeaux'); else b.classList.remove('lang-drapeaux');
   b.innerHTML = fr ? '<span class="lg" lang="en">' + img + '</span>'
-                  : '<span class="lg" lang="fr">' + img + '<b>FR</b></span>';
+                  : '<span class="lg" lang="fr">' + img + '</span>';
   const t = fr ? 'English version' : 'Version française';
   b.setAttribute('aria-label', t);
   b.setAttribute('title', t);
