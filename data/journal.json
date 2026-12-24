@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "date": "2026-12-23",
+    "volet": "site",
+    "fr": {
+      "titre": "DossierPEI démarre",
+      "texte": "Le site présente les 33 projets de loi inscrits aux Feuillets des travaux du 1er au 4 décembre 2026 de l’Assemblée législative de l’Île-du-Prince-Édouard, avec leur titre et leur étape. L’Assemblée bloque les robots sur les pages de son site : les textes, les résumés, les votes et les député·e·s ne sont pas encore là."
+    },
+    "en": {
+      "titre": "DossierPEI is starting up",
+      "texte": "The site presents the 33 bills listed on the December 1 to 4, 2026 Order Papers of the Legislative Assembly of Prince Edward Island, with their title and stage. The Assembly blocks robots on its web pages: bill texts, summaries, votes and MLAs are not here yet."
+    }
+  }
+]
